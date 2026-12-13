@@ -79,6 +79,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     ShowWindow(App->MainHwnd, SW_SHOWMAXIMIZED);
     UpdateWindow(App->MainHwnd);
 
+    App->CL_Views_Com->Init_Map_Views();
+
     HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CHERYL3DMODELER));
 
     MSG msg;

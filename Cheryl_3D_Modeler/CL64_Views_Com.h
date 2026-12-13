@@ -29,5 +29,14 @@ class CL64_Views_Com
 public:
 	CL64_Views_Com();
 	~CL64_Views_Com();
+
+	void Init_Map_Views();
+	void Create_Views();
+
+	HWND Main_View_Dlg_Hwnd; // Background of MDI
+
+private:
+	static LRESULT CALLBACK Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
+
 };
 
