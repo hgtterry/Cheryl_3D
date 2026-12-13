@@ -33,6 +33,12 @@ public:
 	void Create_Top_Left_Window();
 	void Set_VCam_TL_Defaults();
 
+	HWND Top_Left_Window_Hwnd;
+
 	ViewVars* VCam_TL;
+
+private:
+	static LRESULT CALLBACK Proc_Top_Left_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
+
 };
 

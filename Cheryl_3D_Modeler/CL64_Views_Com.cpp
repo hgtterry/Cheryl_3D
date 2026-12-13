@@ -46,14 +46,14 @@ void CL64_Views_Com::Init_Map_Views()
 
 	Create_Views();
 
-	/*App->CL_Interface->Show_Grid_Windows(false);
+	//App->CL_Interface->Show_Grid_Windows(false);
 
 	RECT rcl;
 	GetClientRect(App->MainHwnd, &rcl);
 	MoveWindow(Main_View_Dlg_Hwnd, 0, 75, rcl.right, rcl.bottom - 75, TRUE);
 
-	Init_Views(Enums::Selected_Map_View_None);
-	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);*/
+	//Init_Views(Enums::Selected_Map_View_None);
+	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 
 }
 

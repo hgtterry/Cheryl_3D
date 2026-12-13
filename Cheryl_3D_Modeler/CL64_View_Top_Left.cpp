@@ -23,11 +23,13 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
+#include "resource.h"
 #include "CL64_App.h"
 #include "CL64_View_Top_Left.h"
 
 CL64_View_Top_Left::CL64_View_Top_Left()
 {
+	Top_Left_Window_Hwnd = nullptr;
 	VCam_TL = { 0 };
 }
 
@@ -44,10 +46,264 @@ void CL64_View_Top_Left::Create_Top_Left_Window()
 
 	Set_VCam_TL_Defaults();
 
-	/*Top_Left_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_TOP_LEFT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Top_Left_Window);
+	Top_Left_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_TOP_LEFT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Top_Left_Window);
 
-	VCam_TL->hDlg = Top_Left_Window_Hwnd;*/
+	VCam_TL->hDlg = Top_Left_Window_Hwnd;
 
+	//App->Say_Win("here");
+}
+
+// *************************************************************************
+// *		  Proc_Top_Left_Window:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+{
+	switch (message)
+	{
+
+	case WM_INITDIALOG:
+	{
+		//SendDlgItemMessage(hDlg, IDC_ST_TL_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
+		//App->CL_View_Top_Left->Top_Left_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_TL_TITLE);
+
+		return TRUE;
+	}
+
+	case WM_ERASEBKGND:
+	{
+		return (LRESULT)1;
+	}
+
+	case WM_CTLCOLORSTATIC:
+	{
+		/*if (GetDlgItem(hDlg, IDC_ST_TL_TITLE) == (HWND)lParam)
+		{
+			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
+			{
+				SetBkColor((HDC)wParam, RGB(0, 255, 0));
+				SetTextColor((HDC)wParam, RGB(0, 0, 0));
+				SetBkMode((HDC)wParam, TRANSPARENT);
+				return (UINT)App->Brush_Green;
+			}
+			else
+			{
+				SetBkColor((HDC)wParam, RGB(0, 255, 0));
+				SetTextColor((HDC)wParam, RGB(0, 0, 0));
+				SetBkMode((HDC)wParam, TRANSPARENT);
+				return (UINT)App->Brush_But_Test;
+			}
+		}*/
+
+		return FALSE;
+	}
+
+	/*case WM_CTLCOLORDLG:
+	{
+		return (LONG)App->AppBackground;
+	}*/
+
+	case WM_NOTIFY:
+	{
+		return CDRF_DODEFAULT;
+	}
+
+	case WM_SETCURSOR:
+	{
+		auto& Views_Com = App->CL_Views_Com;
+
+		/*if (Views_Com->flag_Context_Menu_Active == true)
+		{
+			return false;
+		}
+
+		if (Views_Com->flag_Right_Button_Down == true || Views_Com->flag_Left_Button_Down == true)
+		{
+			return true;
+		}
+		else if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_MOVEROTATEBRUSH)
+		{
+			SetCursor(Views_Com->hcBoth);
+			return true;
+		}
+		else if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_SCALEBRUSH)
+		{
+			return true;
+		}
+		else
+		{
+			return false;
+		}*/
+
+		return false;
+	}
+
+	case WM_MOUSEWHEEL:
+	{
+		auto& Views_Com = App->CL_Views_Com;
+
+		//if (Views_Com->flag_Left_Button_Down == true)
+		//{
+		//	return 1;
+		//}
+
+		//if (Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
+		//{
+		//	Views_Com->flag_Wheel_Active = true;
+
+		//	if (Views_Com->flag_Left_Button_Down == false)
+		//	{
+		//		int zDelta = static_cast<short>(HIWORD(wParam)); // wheel rotation
+
+		//		auto& View_Zoom = App->CL_View_Top_Left->VCam_TL->ZoomFactor;
+
+		//		if (zDelta > 0)
+		//		{
+		//			View_Zoom += +App->CL_View_Top_Left->m_Zoom_Amount;
+		//			App->CL_View_Top_Left->Redraw_Window_TL();
+		//		}
+
+		//		if (zDelta < 0)
+		//		{
+		//			View_Zoom += -App->CL_View_Top_Left->m_Zoom_Amount;
+		//			App->CL_View_Top_Left->Redraw_Window_TL();
+		//		}
+
+		//	}
+
+		//	return 1;
+		//}
+
+		//Views_Com->flag_Wheel_Active = false;
+
+		return 1;
+	}
+
+	case WM_MOUSEMOVE:
+	{
+		POINT		RealCursorPosition;
+		GetCursorPos(&RealCursorPosition);
+		ScreenToClient(hDlg, &RealCursorPosition);
+
+		auto& Views_Com = App->CL_Views_Com;
+
+		//Views_Com->On_Mouse_Move(RealCursorPosition, hDlg);
+
+		return 1;
+	}
+
+	// Left Mouse Down
+	case WM_LBUTTONDOWN:
+	{
+		POINT		RealCursorPosition;
+		GetCursorPos(&RealCursorPosition);
+		ScreenToClient(hDlg, &RealCursorPosition);
+
+		auto& Views_Com = App->CL_Views_Com;
+
+		/*Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+
+		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
+		{
+			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
+		}
+
+		Views_Com->flag_Right_Button_Down = false;
+		Views_Com->flag_Left_Button_Down = true;
+
+		Views_Com->On_Left_Button_Down(RealCursorPosition, hDlg);*/
+
+		return 1;
+	}
+
+	case WM_LBUTTONUP:
+	{
+		POINT		RealCursorPosition;
+		GetCursorPos(&RealCursorPosition);
+		ScreenToClient(hDlg, &RealCursorPosition);
+
+		auto& Views_Com = App->CL_Views_Com;
+
+		/*Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+
+		Views_Com->flag_Left_Button_Down = false;
+		Views_Com->flag_Right_Button_Down = false;
+
+		Views_Com->On_Left_Button_Up(RealCursorPosition);*/
+
+		return 1;
+	}
+
+	// Right Mouse Down
+	case WM_RBUTTONDOWN:
+	{
+		auto& Views_Com = App->CL_Views_Com;
+
+		/*Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+
+		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
+		{
+			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
+		}
+
+		GetCursorPos(&Views_Com->mStartPoint);
+		ScreenToClient(hDlg, &Views_Com->mStartPoint);
+
+		Views_Com->flag_Right_Button_Down = true;
+		Views_Com->flag_Left_Button_Down = false;
+
+		App->CUR = SetCursor(NULL);
+
+		App->CL_View_Top_Left->Saved_Cam_Position = App->CL_View_Top_Left->VCam_TL->CamPos;*/
+
+		return 1;
+	}
+
+	// Right Mouse Up
+	case WM_RBUTTONUP:
+	{
+		auto& Views_Com = App->CL_Views_Com;
+
+		/*Views_Com->flag_Right_Button_Down = false;
+		Views_Com->flag_Left_Button_Down = false;
+
+		App->CUR = SetCursor(App->CUR);
+
+
+		int cameraComparison = App->CL_X_Maths->Vector3_Compare(&App->CL_View_Top_Left->VCam_TL->CamPos, &App->CL_View_Top_Left->Saved_Cam_Position, 0);
+
+		if (cameraComparison == 1)
+		{
+			Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+			Views_Com->Context_Grids_Menu(hDlg);
+		}*/
+
+		return 1;
+	}
+
+	case WM_COMMAND:
+	{
+		/*if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
+		{
+			return TRUE;
+		}*/
+
+		break;
+	}
+
+	case WM_PAINT:
+	{
+		/*if (App->flag_3D_Started == true)
+		{
+			App->CL_Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+			App->CL_View_Top_Left->Draw_Screen_TL(hDlg);
+		}*/
+
+		return 0;
+	}
+
+	}
+
+	return FALSE;
 }
 
 // *************************************************************************
