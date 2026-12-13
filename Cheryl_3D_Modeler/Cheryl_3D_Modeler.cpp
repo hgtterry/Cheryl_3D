@@ -56,6 +56,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     // Get current working directory
     char* a_cwd = _getcwd(App->App_Directory_FullPath, MAX_PATH);
 
+    // Initialize application
+    App->InitApp();
+
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
 

@@ -27,6 +27,8 @@ THE SOFTWARE.
 
 CL64_App::CL64_App(void)
 {
+	CL_Views_Com =		nullptr;
+
 	hInst = nullptr;
 	MainHwnd = nullptr;
 
@@ -35,6 +37,14 @@ CL64_App::CL64_App(void)
 
 CL64_App::~CL64_App(void)
 {
+}
+
+// *************************************************************************
+// *				InitApp:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_App::InitApp(void)
+{
+	CL_Views_Com = new CL64_Views_Com();
 }
 
 // *************************************************************************
@@ -52,4 +62,12 @@ void CL64_App::SetMainWinCentre(void) const
 	int AllY = (ClientHeight_Y / 2) - (Control.bottom / 2) - 30;
 
 	SetWindowPos(MainHwnd, NULL, AllX, AllY, 0, 0, SWP_NOSIZE);
+}
+
+// *************************************************************************
+// *			Say_Win:- Terry and Hazel Flanigan 2026					   *
+// *************************************************************************
+void CL64_App::Say_Win(const char* Message)
+{
+	MessageBox(App->MainHwnd, Message, "Message", MB_OK);
 }

@@ -23,13 +23,20 @@ THE SOFTWARE.
 */
 
 #pragma once
+
+#include "CL64_Views_Com.h"
+
 class CL64_App
 {
 public:
 	CL64_App(void);
 	~CL64_App(void);
 
+	CL64_Views_Com* CL_Views_Com;
+
+	void InitApp(void);
 	void SetMainWinCentre(void) const;
+	void Say_Win(const char* Message);
 
 	HINSTANCE hInst;
 	HWND MainHwnd;
