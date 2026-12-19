@@ -42,6 +42,15 @@
     <ClInclude Include="CL64_Render_Map.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CL64_View_Top_Right.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CL64_View_Bottom_Left.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CL64_View_3D.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Cheryl_3D_Modeler.cpp">
@@ -60,6 +69,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CL64_Render_Map.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CL64_View_Top_Right.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CL64_View_Bottom_Left.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CL64_View_3D.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
