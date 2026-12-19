@@ -34,10 +34,14 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 
 	VCam_TL = { 0 };
 
+	m_GridSize = 128;
 	m_GridSnapSize = 8;
 
 	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
+
 	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
+	m_Pen_Grid = CreatePen(PS_SOLID, 0, RGB(0, 112, 112));
+
 	m_MemoryhDC_TL = nullptr;
 }
 
@@ -372,13 +376,13 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	}
 
 	// ---------------------- Draw Grid
-	/*if (VCam_TL->ZoomFactor < 0.1)
+	if (VCam_TL->ZoomFactor < 0.1)
 	{
-		VCam_TL->ZoomFactor = 0.1;
-	}*/
+		VCam_TL->ZoomFactor = (float)0.1;
+	}
 
-	/*SelectObject(m_MemoryhDC_TL, m_Pen_Grid);
-	App->CL_Render->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSize), m_MemoryhDC_TL, Rect);*/
+	SelectObject(m_MemoryhDC_TL, m_Pen_Grid);
+	App->CL_Render_Map->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSize), m_MemoryhDC_TL, Rect);
 
 	bool test = 0;
 	if (test == 0)
@@ -483,7 +487,7 @@ void CL64_View_Top_Left::Set_VCam_TL_Defaults()
 {
 	strcpy(VCam_TL->Name, "Top_Left");
 	VCam_TL->ViewType = TOP_LEFT_VIEW;
-	VCam_TL->ZoomFactor = 1.5;
+	VCam_TL->ZoomFactor = 0.5;
 
 	VCam_TL->XCenter = 310;
 	VCam_TL->YCenter = 174;
@@ -494,7 +498,7 @@ void CL64_View_Top_Left::Set_VCam_TL_Defaults()
 	VCam_TL->Width = 310;
 	VCam_TL->Height = 174;
 
-	//App->CL_X_Maths->Vector3_Set(&VCam_TL->CamPos, 0, 0, 0);
+	App->CL_X_Maths->Vector3_Set(&VCam_TL->CamPos, 0, 0, 0);
 
 	VCam_TL->MaxScreenScaleInv = 100;
 }

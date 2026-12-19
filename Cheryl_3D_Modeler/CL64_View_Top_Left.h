@@ -40,7 +40,9 @@ public:
 	HBRUSH BackGround_Brush;
 
 	HPEN Pen_Fine_Grid;
+	HPEN m_Pen_Grid;
 
+	float m_GridSize;
 	float m_GridSnapSize;
 
 	HDC	m_MemoryhDC_TL;
