@@ -33,6 +33,7 @@ public:
 	void Set_VCam_3D_Defaults();
 
 	HWND Bottom_Right_Window_Hwnd;
+	HWND Bottom_3D_Banner;
 
 	ViewVars* VCam_3D;
 

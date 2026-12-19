@@ -30,7 +30,9 @@ THE SOFTWARE.
 CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 {
 	VCam_BL = { 0 };
+
 	Bottom_Left_Window_Hwnd = nullptr;
+	Bottom_Left_Banner_Hwnd = nullptr;
 }
 
 CL64_View_Bottom_Left::~CL64_View_Bottom_Left()
@@ -61,8 +63,8 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 	case WM_INITDIALOG:
 	{
-		//SendDlgItemMessage(hDlg, IDC_ST_BL_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
-		//App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_BL_TITLE);
+		SendDlgItemMessage(hDlg, IDC_ST_BL_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
+		App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_BL_TITLE);
 
 		return TRUE;
 	}
@@ -74,9 +76,9 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 	case WM_CTLCOLORSTATIC:
 	{
-		/*if (GetDlgItem(hDlg, IDC_ST_BL_TITLE) == (HWND)lParam)
+		if (GetDlgItem(hDlg, IDC_ST_BL_TITLE) == (HWND)lParam)
 		{
-			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_BL)
+			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_BL)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
@@ -84,13 +86,13 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 				return (UINT)App->Brush_Green;
 			}
 			else
-			{
+			{*/
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_But_Test;
-			}
-		}*/
+				return (LRESULT)App->Brush_But_Test;
+			//}
+		}
 
 		return FALSE;
 	}

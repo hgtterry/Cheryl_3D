@@ -30,7 +30,9 @@ THE SOFTWARE.
 CL64_View_3D::CL64_View_3D()
 {
 	VCam_3D = { 0 };
+
 	Bottom_Right_Window_Hwnd = nullptr;
+	Bottom_3D_Banner = nullptr;
 }
 
 CL64_View_3D::~CL64_View_3D()
@@ -63,18 +65,18 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 
 	case WM_INITDIALOG:
 	{
-		/*SendDlgItemMessage(hDlg, IDC_ST_3D_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
+		SendDlgItemMessage(hDlg, IDC_ST_3D_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
 		App->CL_View_3D->Bottom_3D_Banner = GetDlgItem(hDlg, IDC_ST_3D_TITLE);
 
-		App->CL_View_3D->RenderWin3D_hWnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_RENDER_WINDOW, hDlg, (DLGPROC)Proc_3D_Window);*/
+		//App->CL_View_3D->RenderWin3D_hWnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_RENDER_WINDOW, hDlg, (DLGPROC)Proc_3D_Window);
 		return TRUE;
 	}
 
 	case WM_CTLCOLORSTATIC:
 	{
-		/*if (GetDlgItem(hDlg, IDC_ST_3D_TITLE) == (HWND)lParam)
+		if (GetDlgItem(hDlg, IDC_ST_3D_TITLE) == (HWND)lParam)
 		{
-			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_3D)
+			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_3D)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
@@ -82,13 +84,13 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 				return (UINT)App->Brush_Green;
 			}
 			else
-			{
+			{*/
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_But_Test;
-			}
-		}*/
+				return (LRESULT)App->Brush_But_Test;
+			//}
+		}
 
 		return FALSE;
 	}

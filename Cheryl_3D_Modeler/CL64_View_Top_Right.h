@@ -31,11 +31,16 @@ public:
 
 	void Create_Top_Right_Window();
 	void Set_VCam_TR_Defaults();
+	void Draw_Screen_TR(HWND hwnd);
 
 	HWND Top_Right_Window_Hwnd;
 	HWND Top_Right_Banner_Hwnd;
 
 	ViewVars* VCam_TR;
+
+	HBRUSH BackGround_Brush;
+
+	HDC	m_MemoryhDC_TR;
 
 private:
 	static LRESULT CALLBACK Proc_Top_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);

@@ -33,6 +33,10 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 	Top_Left_Banner_Hwnd = nullptr;
 
 	VCam_TL = { 0 };
+
+	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
+
+	m_MemoryhDC_TL = nullptr;
 }
 
 CL64_View_Top_Left::~CL64_View_Top_Left()
@@ -200,9 +204,9 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		auto& Views_Com = App->CL_Views_Com;
 
-		/*Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+		Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 
-		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
+		/*if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
 		}
@@ -223,9 +227,9 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		auto& Views_Com = App->CL_Views_Com;
 
-		/*Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+		Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 
-		Views_Com->flag_Left_Button_Down = false;
+		/*Views_Com->flag_Left_Button_Down = false;
 		Views_Com->flag_Right_Button_Down = false;
 
 		Views_Com->On_Left_Button_Up(RealCursorPosition);*/
@@ -238,9 +242,9 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
-		/*Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
+		Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 
-		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
+		/*if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
 		}
@@ -295,7 +299,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 		//if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
-			//App->CL_View_Top_Left->Draw_Screen_TL(hDlg);
+			App->CL_View_Top_Left->Draw_Screen_TL(hDlg);
 		}
 
 		return 0;
@@ -304,6 +308,170 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 	}
 
 	return FALSE;
+}
+
+// *************************************************************************
+// *			Draw_Screen_TL:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
+{
+	// Initialize variables
+
+	auto& Views_Com = App->CL_Views_Com;
+
+	int			inidx = 0;
+	HDC RealhDC = GetDC(hwnd);
+	m_MemoryhDC_TL = CreateCompatibleDC(RealhDC);
+
+	RECT		Rect;
+
+	// Get client rectangle and set current view dimensions
+	GetClientRect(hwnd, &Rect);
+	Rect.left--;
+	Rect.bottom--;
+	VCam_TL->Width = Rect.left;
+	VCam_TL->Height = Rect.bottom;
+	VCam_TL->XScreenScale = (float)Rect.left;
+	VCam_TL->YScreenScale = (float)Rect.bottom;
+
+	// Set up view box
+	/*T_Vec3 XTemp;
+	Box3d ViewBox;
+	inidx = App->CL_Render->Render_GetInidx(VCam_TL);
+	App->CL_X_Box->Box3d_SetBogusBounds(&ViewBox);
+	App->CL_Render->Render_ViewToWorld(VCam_TL, 0, 0, &XTemp);
+	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	App->CL_Render->Render_ViewToWorld(VCam_TL, App->CL_Render->Render_GetWidth(VCam_TL), App->CL_Render->Render_GetHeight(VCam_TL), &XTemp);
+	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	VectorToSUB(ViewBox.Min, inidx) = -FLT_MAX;
+	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;*/
+
+	// Prepare brush draw data
+	/*m_brushDrawData_TL.pViewBox = &ViewBox;
+	m_brushDrawData_TL.pDC = m_MemoryhDC_TL;
+	m_brushDrawData_TL.v = VCam_TL;
+	m_brushDrawData_TL.pDoc = App->CL_Doc;
+	m_brushDrawData_TL.GroupId = 0;
+	m_brushDrawData_TL.FlagTest = NULL;*/
+
+	GetClipBox(RealhDC, &Rect);
+
+	//SetDCBrushColor(m_MemoryhDC_TL, (RGB(Views_Com->Background_Colour.R, Views_Com->Background_Colour.G, Views_Com->Background_Colour.B)));
+
+	HBITMAP OffScreenBitmap = CreateCompatibleBitmap(RealhDC, Rect.right - Rect.left, Rect.bottom - Rect.top);
+	SelectObject(m_MemoryhDC_TL, OffScreenBitmap);
+	FillRect(m_MemoryhDC_TL, &Rect, (HBRUSH)BackGround_Brush); // BackGround
+
+	// ---------------------- Draw Grid Fine
+	/*if (VCam_TL->ZoomFactor > 0.1)
+	{
+		SelectObject(m_MemoryhDC_TL, Pen_Fine_Grid);
+		App->CL_Render->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSnapSize), m_MemoryhDC_TL, Rect);
+	}*/
+
+	// ---------------------- Draw Grid
+	/*if (VCam_TL->ZoomFactor < 0.1)
+	{
+		VCam_TL->ZoomFactor = 0.1;
+	}*/
+
+	/*SelectObject(m_MemoryhDC_TL, m_Pen_Grid);
+	App->CL_Render->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSize), m_MemoryhDC_TL, Rect);*/
+
+	bool test = 0;
+	if (test == 0)
+	{
+		// ------------------------------------------ Draw Brushes
+		// Draw Template Brush
+		/*bool Draw_Template = false;
+		if (Draw_Template == true)
+		{
+			if (App->CL_Doc->mModeTool == ID_TOOLS_TEMPLATE)
+			{
+				SelectObject(m_MemoryhDC_TL, Views_Com->PenTemplate);
+
+				if (App->CL_X_Brush->Brush_IsMulti(App->CL_Doc->CurBrush))
+				{
+
+					App->CL_X_Brush->BrushList_EnumLeafBrushes(App->CL_X_Brush->Brush_GetBrushList(App->CL_Doc->CurBrush), &m_brushDrawData_TL, Draw_Brush_2D);
+				}
+				else
+				{
+					Draw_Faces_TL(App->CL_Doc->CurBrush);
+				}
+			}
+		}*/
+
+		//SelectObject(m_MemoryhDC_TL, PenBrushes);
+		//// Iterate through all brushes
+		//int brushCount = App->CL_X_Brush->Get_Brush_Count();
+
+		//for (int count = 0; count < brushCount; ++count)
+		//{
+		//	Brush* sb = App->CL_X_Brush->Get_By_Index(count);
+
+		//	if (App->CL_X_Brush->Brush_IsMulti(sb))
+		//	{
+		//		App->CL_X_Brush->BrushList_EnumLeafBrushes(App->CL_X_Brush->Brush_GetBrushList(sb), &m_brushDrawData_TL, Draw_Brush_2D);
+		//	}
+		//	else
+		//	{
+		//		Draw_Faces_TL(sb);
+		//	}
+		//}
+
+		bool Draw_Sel = true;
+		if (Draw_Sel == true)
+		{
+			//// Draw selected brushes
+			//SelectObject(m_MemoryhDC_TL, Views_Com->PenSelected);
+			//int NumSelBrushes = App->CL_X_SelBrushList->SelBrushList_GetSize(App->CL_Doc->pSelBrushes);
+
+			//int i = 0;
+			//for (i = 0; i < NumSelBrushes; i++)
+			//{
+			//	Brush* pBrush;
+
+			//	pBrush = App->CL_X_SelBrushList->SelBrushList_GetBrush(App->CL_Doc->pSelBrushes, i);
+			//	{
+			//		if (App->CL_X_Brush->Brush_IsMulti(pBrush))
+			//		{
+			//			App->CL_X_Brush->BrushList_EnumLeafBrushes(App->CL_X_Brush->Brush_GetBrushList(pBrush), &m_brushDrawData_TL, Draw_Brush_2D);
+			//		}
+			//		else
+			//		{
+			//			Draw_Faces_TL(pBrush);
+			//			//Views_Com->Render_RenderBrushFacesOrtho(VCam_TL, App->CL_Doc->CurBrush, m_MemoryhDC_TL);
+			//		}
+			//	}
+			//}
+		}
+
+		// Draw selected faces
+		//BrushList* BList = App->CL_Level->Level_Get_Main_Brushes();
+		//SelectObject(m_MemoryhDC_TL, Views_Com->PenSelectedFaces);
+		//App->CL_X_Brush->BrushList_EnumLeafBrushes(BList, &m_brushDrawData_TL, BrushDrawSelFacesOrtho);
+
+
+		//// Draw camera if tracking
+		//if (App->CL_Doc->flag_Track_Camera == true)
+		//{
+		//	SelectObject(m_MemoryhDC_TL, Pen_Camera);
+		//	App->CL_Render->Render_Camera(m_MemoryhDC_TL);
+		//}
+
+	}
+
+	// BitBlt to the real device context
+	BitBlt(RealhDC, Rect.left, Rect.top + 17, Rect.right - Rect.left, Rect.bottom - Rect.top, m_MemoryhDC_TL, 0, 0, SRCCOPY);
+
+	// Clean up
+	//SetDCBrushColor(m_MemoryhDC_TL, (RGB(255, 255, 255)));
+
+	DeleteObject(OffScreenBitmap);
+	DeleteDC(m_MemoryhDC_TL);
+	ReleaseDC(hwnd, RealhDC);
+
 }
 
 // *************************************************************************

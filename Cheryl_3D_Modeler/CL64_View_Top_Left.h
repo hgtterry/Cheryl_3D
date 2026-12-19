@@ -32,9 +32,14 @@ public:
 
 	void Create_Top_Left_Window();
 	void Set_VCam_TL_Defaults();
+	void Draw_Screen_TL(HWND hwnd);
 
 	HWND Top_Left_Window_Hwnd;
 	HWND Top_Left_Banner_Hwnd;
+
+	HBRUSH BackGround_Brush;
+
+	HDC	m_MemoryhDC_TL;
 
 	ViewVars* VCam_TL;
 

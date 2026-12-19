@@ -33,6 +33,7 @@ public:
 	void Set_VCam_BL_Defaults();
 
 	HWND Bottom_Left_Window_Hwnd;
+	HWND Bottom_Left_Banner_Hwnd;
 
 	ViewVars* VCam_BL;
 
