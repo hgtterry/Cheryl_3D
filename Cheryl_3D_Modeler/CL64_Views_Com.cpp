@@ -375,5 +375,5 @@ void CL64_Views_Com::Create_Views()
 	App->CL_View_Bottom_Left->Create_Bottom_Left_Window();
 
 	// Create the 3D view window
-	//App->CL_View_3D->Create_Ogre_Bottom_Right();
+	App->CL_View_3D->Create_3D_Bottom_Right();
 }
