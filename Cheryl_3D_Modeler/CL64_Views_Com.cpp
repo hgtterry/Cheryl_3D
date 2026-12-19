@@ -369,7 +369,7 @@ void CL64_Views_Com::Create_Views()
 	App->CL_View_Top_Left->Create_Top_Left_Window();
 
 	// Create the top right view window
-	//App->CL_View_Top_Right->Create_Top_Right_Window();
+	App->CL_View_Top_Right->Create_Top_Right_Window();
 
 	// Create the bottom left view window
 	//App->CL_View_Bottom_Left->Create_Bottom_Left_Window();

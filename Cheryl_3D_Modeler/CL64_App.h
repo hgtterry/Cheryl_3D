@@ -27,9 +27,9 @@ THE SOFTWARE.
 #include "CL64_Render_Map.h"
 #include "CL64_Views_Com.h"
 #include "CL64_View_Top_Left.h"
-//#include "CL64_View_Top_Right.h"
-//#include "CL64_View_Bottom_Left.h"
-//#include "CL64_View_3D.h"
+#include "CL64_View_Top_Right.h"
+#include "CL64_View_Bottom_Left.h"
+#include "CL64_View_3D.h"
 
 class CL64_App
 {
@@ -40,9 +40,9 @@ public:
 	CL64_Render_Map*		CL_Render_Map;
 	CL64_Views_Com*			CL_Views_Com;
 	CL64_View_Top_Left*		CL_View_Top_Left;
-	//CL64_View_Top_Right* CL_View_Top_Right;
-	//CL64_View_Bottom_Left* CL_View_Bottom_Left;
-	//CL64_View_3D* CL_View_3D;
+	CL64_View_Top_Right*	CL_View_Top_Right;
+	CL64_View_Bottom_Left*	CL_View_Bottom_Left;
+	CL64_View_3D*			CL_View_3D;
 
 	void InitApp(void);
 	void SetMainWinCentre(void) const;

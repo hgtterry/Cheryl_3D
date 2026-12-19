@@ -13,8 +13,9 @@
 #define IDC_CHERYL3DMODELER             109
 #define IDR_MAINFRAME                   128
 #define IDD_MAPEDITOR                   129
-#define IDD_DIALOG1                     130
 #define IDD_MAP_TOP_LEFT                130
+#define IDD_MAP_TOP_LEFT1               131
+#define IDD_MAP_TOP_RIGHT               131
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
 #define IDC_STATIC                      -1
