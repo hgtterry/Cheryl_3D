@@ -34,6 +34,7 @@ public:
 	void Set_VCam_TL_Defaults();
 
 	HWND Top_Left_Window_Hwnd;
+	HWND Top_Left_Banner_Hwnd;
 
 	ViewVars* VCam_TL;
 

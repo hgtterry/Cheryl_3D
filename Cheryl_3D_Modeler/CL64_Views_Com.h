@@ -32,11 +32,34 @@ public:
 
 	void Init_Map_Views();
 	void Create_Views();
+	void Init_Views(int View);
+	void Reset_Views_All();
+	void Resize_Windows(HWND hDlg, int newWidth, int newDepth);
 
 	HWND Main_View_Dlg_Hwnd; // Background of MDI
+
+	HCURSOR	hcSizeEW;
+	HCURSOR	hcSizeNS;
+	HCURSOR	hcBoth;
+
+	ViewVars* Current_View;
 
 private:
 	static LRESULT CALLBACK Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
+	int LEFT_WINDOW_WIDTH;
+
+	int LEFT_WINDOW_DEPTH;
+	int TOP_POS_BOTLEFT;
+
+	int RIGHT_MINIMUM_SPACE;
+	int LEFT_MINIMUM_SPACE;
+
+	int nleftWnd_width;
+	int nleftWnd_Depth;
+
+	bool flag_Do_Width;
+	bool flag_Do_Depth;
+	bool flag_Do_All;
 };
 

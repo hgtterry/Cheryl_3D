@@ -38,6 +38,31 @@ CL64_App::CL64_App(void)
 	MainHwnd = nullptr;
 
 	App_Directory_FullPath[0] = 0;
+
+	AppBackground = 0;
+	DM_Background = 0;
+	Brush_But_Pressed = 0;
+	Brush_But_Normal = 0;
+	Brush_But_Normal_DM = 0;
+	Brush_But_Hover = 0;
+	Brush_Tabs_UnSelected = 0;
+	Brush_Tabs = 0;
+
+	GreenPen = 0;
+	WhitePen = 0;
+
+	BlackBrush = 0;
+	Brush_White = 0;
+	Brush_Red = 0;
+	Brush_Green = 0;
+	Brush_Blue = 0;
+	Brush_But_Test = 0;
+
+	Font_CB10 = 0;
+	Font_CB15 = 0;
+	Font_CB18 = 0;
+	Font_Arial20 = 0;
+	Font_Banner = 0;
 }
 
 CL64_App::~CL64_App(void)
@@ -55,6 +80,45 @@ void CL64_App::InitApp(void)
 	CL_View_Top_Right =		new CL64_View_Top_Right();
 	CL_View_Bottom_Left =	new CL64_View_Bottom_Left();
 	CL_View_3D =			new CL64_View_3D();
+
+	Set_Brushes_Fonts();
+}
+
+// *************************************************************************
+// *		Set_Brushes_Fonts:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_App::Set_Brushes_Fonts(void)
+{
+	// Initialize brushes
+	AppBackground = CreateSolidBrush(RGB(213, 222, 242));
+	DM_Background = CreateSolidBrush(RGB(77, 77, 77));
+
+	BlackBrush = CreateSolidBrush(RGB(0, 0, 0));
+	Brush_White = CreateSolidBrush(RGB(255, 255, 255));
+
+	GreenPen = CreatePen(PS_INSIDEFRAME, 0, RGB(0, 255, 0));
+	WhitePen = CreatePen(PS_INSIDEFRAME, 0, RGB(255, 255, 255));
+
+	Brush_Red = CreateSolidBrush(RGB(255, 0, 0));
+	Brush_Green = CreateSolidBrush(RGB(0, 255, 0));
+	Brush_Blue = CreateSolidBrush(RGB(0, 0, 255));
+
+	Brush_Tabs = CreateSolidBrush(RGB(255, 255, 255));
+	Brush_Tabs_UnSelected = CreateSolidBrush(RGB(240, 240, 240));
+
+	Brush_But_Normal = CreateSolidBrush(RGB(255, 255, 180));
+	Brush_But_Normal_DM = CreateSolidBrush(RGB(46, 89, 148));
+
+	Brush_But_Hover = CreateSolidBrush(RGB(255, 255, 230));
+	Brush_But_Pressed = CreateSolidBrush(RGB(240, 240, 190));
+	Brush_But_Test = CreateSolidBrush(RGB(240, 240, 190));
+
+	// Initialize fonts
+	Font_CB10 = CreateFont(-12, 0, 0, 0, FW_NORMAL, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Courier Black");
+	Font_CB15 = CreateFont(-15, 0, 0, 0, FW_NORMAL, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Courier Black");
+	Font_CB18 = CreateFont(-18, 0, 0, 0, FW_NORMAL, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Courier Black");
+	Font_Arial20 = CreateFont(-20, 0, 0, 0, FW_NORMAL, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Arial");
+	Font_Banner = CreateFont(-30, 0, 0, 0, FW_BOLD, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Arial Black");
 
 }
 

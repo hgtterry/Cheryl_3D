@@ -32,6 +32,7 @@ CL64_View_Top_Right::CL64_View_Top_Right()
 	VCam_TR = { 0 };
 
 	Top_Right_Window_Hwnd = nullptr;
+	Top_Right_Banner_Hwnd = nullptr;
 }
 
 CL64_View_Top_Right::~CL64_View_Top_Right()
@@ -62,8 +63,8 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 
 	case WM_INITDIALOG:
 	{
-		//SendDlgItemMessage(hDlg, IDC_ST_TR_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
-		//App->CL_View_Top_Right->Top_Right_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_TR_TITLE);
+		SendDlgItemMessage(hDlg, IDC_ST_TR_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
+		App->CL_View_Top_Right->Top_Right_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_TR_TITLE);
 
 		return TRUE;
 	}
@@ -75,9 +76,9 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 
 	case WM_CTLCOLORSTATIC:
 	{
-		/*if (GetDlgItem(hDlg, IDC_ST_TR_TITLE) == (HWND)lParam)
+		if (GetDlgItem(hDlg, IDC_ST_TR_TITLE) == (HWND)lParam)
 		{
-			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TR)
+			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TR)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
@@ -85,13 +86,13 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 				return (UINT)App->Brush_Green;
 			}
 			else
-			{
+			{*/
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_But_Test;
-			}
-		}*/
+				return (LRESULT)App->Brush_But_Test;
+			//}
+		}
 
 		return FALSE;
 	}

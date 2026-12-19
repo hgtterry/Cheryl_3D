@@ -47,11 +47,36 @@ public:
 	void InitApp(void);
 	void SetMainWinCentre(void) const;
 	void Say_Win(const char* Message);
+	void Set_Brushes_Fonts(void);
 
 	HINSTANCE hInst;
 	HWND MainHwnd;
 
 	char App_Directory_FullPath[MAX_PATH];
+
+	HBRUSH AppBackground;
+	HBRUSH DM_Background;
+	HBRUSH Brush_But_Pressed;
+	HBRUSH Brush_But_Normal;
+	HBRUSH Brush_But_Normal_DM;
+	HBRUSH Brush_But_Hover;
+	HBRUSH Brush_Tabs_UnSelected;
+	HBRUSH Brush_Tabs;
+	HBRUSH BlackBrush;
+	HBRUSH Brush_White;
+	HBRUSH Brush_Red;
+	HBRUSH Brush_Green;
+	HBRUSH Brush_Blue;
+	HBRUSH Brush_But_Test;
+
+	HPEN GreenPen;
+	HPEN WhitePen;
+
+	HFONT Font_CB10;
+	HFONT Font_CB15;
+	HFONT Font_CB18;
+	HFONT Font_Arial20;
+	HFONT Font_Banner;
 };
 
 extern CL64_App* App;

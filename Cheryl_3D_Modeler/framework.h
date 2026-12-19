@@ -19,3 +19,15 @@
 #include <direct.h>
 #include <Commctrl.h>   // includes the Common control header
 #include <string>
+
+namespace Enums
+{
+	enum Selected_Map_View
+	{
+		Selected_Map_View_None = 0,
+		Selected_Map_View_3D = 1,
+		Selected_Map_View_TL = 2,
+		Selected_Map_View_TR = 3,
+		Selected_Map_View_BL = 4
+	};
+}

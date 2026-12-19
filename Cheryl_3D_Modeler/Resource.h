@@ -16,10 +16,11 @@
 #define IDD_MAP_TOP_LEFT                130
 #define IDD_MAP_TOP_RIGHT               131
 #define IDD_MAP_BOTTOM_LEFT             132
-#define IDD_MAP_TOP_RIGHT1              133
 #define IDD_MAP_BOTTOM_RIGHT            133
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
+#define IDC_ST_TL_TITLE                 1001
+#define IDC_ST_TR_TITLE                 1002
 #define IDC_STATIC                      -1
 
 // Next default values for new objects
@@ -29,7 +30,7 @@
 #define _APS_NO_MFC                     1
 #define _APS_NEXT_RESOURCE_VALUE        131
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         1001
+#define _APS_NEXT_CONTROL_VALUE         1003
 #define _APS_NEXT_SYMED_VALUE           110
 #endif
 #endif

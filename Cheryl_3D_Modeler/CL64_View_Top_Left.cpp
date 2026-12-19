@@ -30,6 +30,8 @@ THE SOFTWARE.
 CL64_View_Top_Left::CL64_View_Top_Left()
 {
 	Top_Left_Window_Hwnd = nullptr;
+	Top_Left_Banner_Hwnd = nullptr;
+
 	VCam_TL = { 0 };
 }
 
@@ -49,8 +51,6 @@ void CL64_View_Top_Left::Create_Top_Left_Window()
 	Top_Left_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_TOP_LEFT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Top_Left_Window);
 
 	VCam_TL->hDlg = Top_Left_Window_Hwnd;
-
-	//App->Say_Win("here");
 }
 
 // *************************************************************************
@@ -63,8 +63,8 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 	case WM_INITDIALOG:
 	{
-		//SendDlgItemMessage(hDlg, IDC_ST_TL_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
-		//App->CL_View_Top_Left->Top_Left_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_TL_TITLE);
+		SendDlgItemMessage(hDlg, IDC_ST_TL_TITLE, WM_SETFONT, (WPARAM)App->Font_CB10, MAKELPARAM(TRUE, 0));
+		App->CL_View_Top_Left->Top_Left_Banner_Hwnd = GetDlgItem(hDlg, IDC_ST_TL_TITLE);
 
 		return TRUE;
 	}
@@ -76,31 +76,31 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 	case WM_CTLCOLORSTATIC:
 	{
-		/*if (GetDlgItem(hDlg, IDC_ST_TL_TITLE) == (HWND)lParam)
+		if (GetDlgItem(hDlg, IDC_ST_TL_TITLE) == (HWND)lParam)
 		{
-			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
+			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
 				return (UINT)App->Brush_Green;
 			}
-			else
+			else*/
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_But_Test;
+				return (LRESULT)App->Brush_But_Test;
 			}
-		}*/
+		}
 
 		return FALSE;
 	}
 
-	/*case WM_CTLCOLORDLG:
+	case WM_CTLCOLORDLG:
 	{
-		return (LONG)App->AppBackground;
-	}*/
+		return (LRESULT)App->AppBackground;
+	}
 
 	case WM_NOTIFY:
 	{
@@ -292,11 +292,11 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 	case WM_PAINT:
 	{
-		/*if (App->flag_3D_Started == true)
+		//if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
-			App->CL_View_Top_Left->Draw_Screen_TL(hDlg);
-		}*/
+			//App->CL_View_Top_Left->Draw_Screen_TL(hDlg);
+		}
 
 		return 0;
 	}
