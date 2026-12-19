@@ -31,9 +31,13 @@ public:
 
 	void Create_Bottom_Left_Window();
 	void Set_VCam_BL_Defaults();
+	void Draw_Screen_BL(HWND hwnd);
 
 	HWND Bottom_Left_Window_Hwnd;
 	HWND Bottom_Left_Banner_Hwnd;
+
+	HDC	m_MemoryhDC_BL;
+	HBRUSH BackGround_Brush;
 
 	ViewVars* VCam_BL;
 

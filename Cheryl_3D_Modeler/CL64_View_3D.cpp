@@ -56,7 +56,7 @@ void CL64_View_3D::Create_3D_Bottom_Right()
 }
 
 // *************************************************************************
-// *		Proc_Bottom_Right_Window:- Terry Mo and Hazel 2026			   *
+// *		Proc_Bottom_Right_Window:- Terry and Hazel Flanigan 2026	   *
 // *************************************************************************
 LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -76,20 +76,20 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 	{
 		if (GetDlgItem(hDlg, IDC_ST_3D_TITLE) == (HWND)lParam)
 		{
-			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_3D)
+			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_3D)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_Green;
+				return (LRESULT)App->Brush_Green;
 			}
 			else
-			{*/
+			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
 				return (LRESULT)App->Brush_But_Test;
-			//}
+			}
 		}
 
 		return FALSE;
@@ -100,12 +100,12 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
-		//Views_Com->Current_View = App->CL_View_3D->VCam_3D;
+		Views_Com->Current_View = App->CL_View_3D->VCam_3D;
 
-		/*if (Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
+		if (Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_3D);
-		}*/
+		}
 
 		return 1;
 	}
@@ -115,12 +115,12 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
-		/*Views_Com->Current_View = App->CL_View_3D->VCam_3D;
+		Views_Com->Current_View = App->CL_View_3D->VCam_3D;
 
 		if (Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_3D);
-		}*/
+		}
 
 		return 1;
 	}
@@ -140,7 +140,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 }
 
 // *************************************************************************
-// *	  		Set_VCam_3D_Defaults:- Terry Mo and Hazel 2026			   *
+// *	  	Set_VCam_3D_Defaults:- Terry and Hazel Flanigan 2026		   *
 // *************************************************************************
 void CL64_View_3D::Set_VCam_3D_Defaults()
 {

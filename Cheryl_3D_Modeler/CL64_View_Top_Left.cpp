@@ -82,14 +82,14 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 	{
 		if (GetDlgItem(hDlg, IDC_ST_TL_TITLE) == (HWND)lParam)
 		{
-			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
+			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_Green;
+				return (LRESULT)App->Brush_Green;
 			}
-			else*/
+			else
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
@@ -206,12 +206,12 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 
-		/*if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
+		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
 		}
 
-		Views_Com->flag_Right_Button_Down = false;
+		/*Views_Com->flag_Right_Button_Down = false;
 		Views_Com->flag_Left_Button_Down = true;
 
 		Views_Com->On_Left_Button_Down(RealCursorPosition, hDlg);*/

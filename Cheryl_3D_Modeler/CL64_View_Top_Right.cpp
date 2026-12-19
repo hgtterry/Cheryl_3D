@@ -82,20 +82,20 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 	{
 		if (GetDlgItem(hDlg, IDC_ST_TR_TITLE) == (HWND)lParam)
 		{
-			/*if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TR)
+			if (App->CL_Views_Com->Selected_Window == Enums::Selected_Map_View_TR)
 			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
-				return (UINT)App->Brush_Green;
+				return (LRESULT)App->Brush_Green;
 			}
 			else
-			{*/
+			{
 				SetBkColor((HDC)wParam, RGB(0, 255, 0));
 				SetTextColor((HDC)wParam, RGB(0, 0, 0));
 				SetBkMode((HDC)wParam, TRANSPARENT);
 				return (LRESULT)App->Brush_But_Test;
-			//}
+			}
 		}
 
 		return FALSE;
@@ -204,12 +204,12 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 
 		Views_Com->Current_View = App->CL_View_Top_Right->VCam_TR;
 
-		/*if (Views_Com->Selected_Window != Enums::Selected_Map_View_TR)
+		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TR)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TR);
 		}
 
-		Views_Com->flag_Right_Button_Down = false;
+		/*Views_Com->flag_Right_Button_Down = false;
 		Views_Com->flag_Left_Button_Down = true;
 
 		Views_Com->On_Left_Button_Down(RealCursorPosition, hDlg);*/

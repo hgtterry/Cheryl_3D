@@ -56,6 +56,8 @@ CL64_Views_Com::CL64_Views_Com()
 	hcSizeNS = LoadCursor(NULL, IDC_SIZENS);
 	hcBoth = LoadCursor(NULL, IDC_SIZEALL);
 
+	Selected_Window = Enums::Selected_Map_View_None;
+
 	Current_View = nullptr;
 }
 
@@ -569,11 +571,24 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		clientRect.right - (newWidth + WIDTH_ADJUST),
 		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),
 		FALSE);
-	//MoveWindow(App->CL_View_3D->Bottom_3D_Banner, 0, 0, clientRect.right - newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
+	MoveWindow(App->CL_View_3D->Bottom_3D_Banner, 0, 0, clientRect.right - newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
 
 	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 
 	//ResizeOgreWindow();
 	//App->CL_3D_TL_View->ResizeOgreWindow_TL();
+}
+
+// *************************************************************************
+// *	  		Set_Selected_View:- Terry Mo and Hazel 2025				   *
+// *************************************************************************
+void CL64_Views_Com::Set_Selected_View(int Selected_View)
+{
+	Selected_Window = Selected_View;
+
+	RedrawWindow(App->CL_View_Top_Left->Top_Left_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_View_Top_Right->Top_Right_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_View_3D->Bottom_3D_Banner, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 }
