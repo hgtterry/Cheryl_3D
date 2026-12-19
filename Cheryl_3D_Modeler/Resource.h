@@ -14,8 +14,9 @@
 #define IDR_MAINFRAME                   128
 #define IDD_MAPEDITOR                   129
 #define IDD_MAP_TOP_LEFT                130
-#define IDD_MAP_TOP_LEFT1               131
 #define IDD_MAP_TOP_RIGHT               131
+#define IDD_MAP_TOP_RIGHT1              132
+#define IDD_MAP_BOTTOM_LEFT             132
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
 #define IDC_STATIC                      -1
