@@ -34,8 +34,10 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 
 	VCam_TL = { 0 };
 
-	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
+	m_GridSnapSize = 8;
 
+	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
+	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
 	m_MemoryhDC_TL = nullptr;
 }
 
@@ -244,12 +246,12 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 
-		/*if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
+		if (Views_Com->Selected_Window != Enums::Selected_Map_View_TL)
 		{
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
 		}
 
-		GetCursorPos(&Views_Com->mStartPoint);
+		/*GetCursorPos(&Views_Com->mStartPoint);
 		ScreenToClient(hDlg, &Views_Com->mStartPoint);
 
 		Views_Com->flag_Right_Button_Down = true;
@@ -363,11 +365,11 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	FillRect(m_MemoryhDC_TL, &Rect, (HBRUSH)BackGround_Brush); // BackGround
 
 	// ---------------------- Draw Grid Fine
-	/*if (VCam_TL->ZoomFactor > 0.1)
+	if (VCam_TL->ZoomFactor > 0.1)
 	{
 		SelectObject(m_MemoryhDC_TL, Pen_Fine_Grid);
-		App->CL_Render->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSnapSize), m_MemoryhDC_TL, Rect);
-	}*/
+		App->CL_Render_Map->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSnapSize), m_MemoryhDC_TL, Rect);
+	}
 
 	// ---------------------- Draw Grid
 	/*if (VCam_TL->ZoomFactor < 0.1)

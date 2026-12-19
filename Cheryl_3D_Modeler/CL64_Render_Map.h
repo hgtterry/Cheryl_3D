@@ -23,6 +23,7 @@ THE SOFTWARE.
 */
 
 #pragma once
+#include "CL64_Lib_Maths.h"
 
 enum ViewTypes
 {
@@ -45,7 +46,7 @@ typedef struct ViewVarsTag
 	float				ZoomFactor = 5;
 
 	//T_Vec3 Vpn, Vright, Vup, CamPos;
-	//T_Vec3 CamPos;
+	T_Vec3 CamPos;
 	//float	roll, pitch, yaw;
 	//GPlane	FrustPlanes[4];
 	float	MaxScreenScaleInv = 0;// FieldOfView;
@@ -68,5 +69,11 @@ class CL64_Render_Map
 public:
 	CL64_Render_Map(void);
 	~CL64_Render_Map(void);
+
+	bool Render_RenderOrthoGridFromSize(ViewVars* cv, int Interval, HDC hDC, RECT Rect);
+	void Render_ViewToWorld(const ViewVars* cv, const int x, const int y, T_Vec3* wp);
+	POINT Render_OrthoWorldToView(const ViewVars* cv, T_Vec3 const* wp);
+
+
 };
 

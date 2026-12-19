@@ -39,6 +39,10 @@ public:
 
 	HBRUSH BackGround_Brush;
 
+	HPEN Pen_Fine_Grid;
+
+	float m_GridSnapSize;
+
 	HDC	m_MemoryhDC_TL;
 
 	ViewVars* VCam_TL;

@@ -30,6 +30,8 @@ THE SOFTWARE.
 #include "CL64_View_Top_Right.h"
 #include "CL64_View_Bottom_Left.h"
 #include "CL64_View_3D.h"
+#include "CL64_Lib_Maths.h"
+#include "CX_Box.h"
 
 class CL64_App
 {
@@ -43,6 +45,8 @@ public:
 	CL64_View_Top_Right*	CL_View_Top_Right;
 	CL64_View_Bottom_Left*	CL_View_Bottom_Left;
 	CL64_View_3D*			CL_View_3D;
+	CL64_Lib_Maths*			CL_X_Maths;
+	CX_Box*					CL_X_Box;
 
 	void InitApp(void);
 	void SetMainWinCentre(void) const;

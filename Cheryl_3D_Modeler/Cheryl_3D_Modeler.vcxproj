@@ -146,12 +146,14 @@
   <ItemGroup>
     <ClInclude Include="Cheryl_3D_Modeler.h" />
     <ClInclude Include="CL64_App.h" />
+    <ClInclude Include="CL64_Lib_Maths.h" />
     <ClInclude Include="CL64_Render_Map.h" />
     <ClInclude Include="CL64_Views_Com.h" />
     <ClInclude Include="CL64_View_3D.h" />
     <ClInclude Include="CL64_View_Bottom_Left.h" />
     <ClInclude Include="CL64_View_Top_Left.h" />
     <ClInclude Include="CL64_View_Top_Right.h" />
+    <ClInclude Include="CX_Box.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Resource.h" />
@@ -160,12 +162,14 @@
   <ItemGroup>
     <ClCompile Include="Cheryl_3D_Modeler.cpp" />
     <ClCompile Include="CL64_App.cpp" />
+    <ClCompile Include="CL64_Lib_Maths.cpp" />
     <ClCompile Include="CL64_Render_Map.cpp" />
     <ClCompile Include="CL64_Views_Com.cpp" />
     <ClCompile Include="CL64_View_3D.cpp" />
     <ClCompile Include="CL64_View_Bottom_Left.cpp" />
     <ClCompile Include="CL64_View_Top_Left.cpp" />
     <ClCompile Include="CL64_View_Top_Right.cpp" />
+    <ClCompile Include="CX_Box.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
