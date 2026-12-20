@@ -23,7 +23,16 @@ THE SOFTWARE.
 */
 
 #pragma once
-class CL64_Ogre3D_Setup
+
+#include "OgreImGuiOverlay.h"
+#include <OgreImGuiInputListener.h>
+#include "OgreTrays.h"
+#include "SdkSample.h"
+
+using namespace Ogre;
+using namespace OgreBites;
+
+class CL64_Ogre3D_Setup : public SdkSample, public RenderTargetListener
 {
 public:
 	CL64_Ogre3D_Setup(void);

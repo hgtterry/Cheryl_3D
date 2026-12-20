@@ -6,6 +6,11 @@
 #define _CRT_SECURE_NO_WARNINGS
 #endif
 
+#pragma warning( disable : 4251 4193 4275 4005 4267 4244)
+#pragma warning( disable : 4305 4311 4302)
+#pragma warning(disable : 4996 4715) // Needs Looking At
+#pragma warning(disable : 5033) // C++ 17 Stuff
+
 #include "targetver.h"
 
 // Windows Header Files
@@ -19,6 +24,12 @@
 #include <direct.h>
 #include <Commctrl.h>   // includes the Common control header
 #include <string>
+
+#include "Ogre.h"
+#include "OgreConfigFile.h"
+#include "OgreStringConverter.h"
+#include "OgreException.h"
+#include "OgreTextAreaOverlayElement.h"
 
 namespace Enums
 {
