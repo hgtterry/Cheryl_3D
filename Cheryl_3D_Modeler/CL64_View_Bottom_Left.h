@@ -33,12 +33,18 @@ public:
 	void Set_VCam_BL_Defaults();
 	void Draw_Screen_BL(HWND hwnd);
 
+	float m_GridSize;
+	float m_GridSnapSize;
+
 	HWND Bottom_Left_Window_Hwnd;
 	HWND Bottom_Left_Banner_Hwnd;
 
-	HDC	m_MemoryhDC_BL;
 	HBRUSH BackGround_Brush;
 
+	HPEN Pen_Fine_Grid;
+	HPEN m_Pen_Grid;
+
+	HDC	m_MemoryhDC_BL;
 	ViewVars* VCam_BL;
 
 private:

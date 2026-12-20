@@ -368,21 +368,25 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	SelectObject(m_MemoryhDC_TL, OffScreenBitmap);
 	FillRect(m_MemoryhDC_TL, &Rect, (HBRUSH)BackGround_Brush); // BackGround
 
-	// ---------------------- Draw Grid Fine
-	if (VCam_TL->ZoomFactor > 0.1)
+	bool Do_Grid = true;
+	if (Do_Grid == true)
 	{
-		SelectObject(m_MemoryhDC_TL, Pen_Fine_Grid);
-		App->CL_Render_Map->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSnapSize), m_MemoryhDC_TL, Rect);
-	}
+		// ---------------------- Draw Grid Fine
+		if (VCam_TL->ZoomFactor > 0.1)
+		{
+			SelectObject(m_MemoryhDC_TL, Pen_Fine_Grid);
+			App->CL_Render_Map->Render_Grid_FromSize(VCam_TL, int(m_GridSnapSize), m_MemoryhDC_TL, Rect);
+		}
 
-	// ---------------------- Draw Grid
-	if (VCam_TL->ZoomFactor < 0.1)
-	{
-		VCam_TL->ZoomFactor = (float)0.1;
-	}
+		// ---------------------- Draw Grid
+		if (VCam_TL->ZoomFactor < 0.1)
+		{
+			VCam_TL->ZoomFactor = (float)0.1;
+		}
 
-	SelectObject(m_MemoryhDC_TL, m_Pen_Grid);
-	App->CL_Render_Map->Render_RenderOrthoGridFromSize(VCam_TL, int(m_GridSize), m_MemoryhDC_TL, Rect);
+		SelectObject(m_MemoryhDC_TL, m_Pen_Grid);
+		App->CL_Render_Map->Render_Grid_FromSize(VCam_TL, int(m_GridSize), m_MemoryhDC_TL, Rect);
+	}
 
 	bool test = 0;
 	if (test == 0)

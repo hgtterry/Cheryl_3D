@@ -43,10 +43,12 @@ static const T_Vec3	VecOrigin = { 0.0f, 0.0f, 0.0f };
 #define Units_FRound(n)	((float)floor((n)+0.5f))
 #define	VectorToSUB(a, b) (*((((float *)(&a))) + (b)))
 
+#pragma warning(disable : 6385)
+
 // *************************************************************************
-// *	  				Render_RenderOrthoGridFromSize					   *
+// *	  					Render_Grid_FromSize						   *
 // *************************************************************************
-bool CL64_Render_Map::Render_RenderOrthoGridFromSize(ViewVars* cv, int Interval, HDC hDC, RECT Rect)
+void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, RECT Rect)
 {
 	auto& m_Maths = App->CL_X_Maths; // Maths Library
 
@@ -54,47 +56,44 @@ bool CL64_Render_Map::Render_RenderOrthoGridFromSize(ViewVars* cv, int Interval,
 	cv->Height = Rect.bottom;
 
 	T_Vec3 ystep, xstep, Delt, Delt2;
-	int			i, cnt, xaxis, yaxis, inidx;
 	static int axidx[3][2] = { 2, 1, 0, 2, 0, 1 };
-	float	gsinv;
-	Box3d ViewBox;
 	POINT		sp;
 
-	inidx = (cv->ViewType >> 3) & 0x3;
+	int inidx = (cv->ViewType >> 3) & 0x3;
 
-	xaxis = axidx[inidx][0];
-	yaxis = axidx[inidx][1];
+	int xaxis = axidx[inidx][0];
+	int yaxis = axidx[inidx][1];
 
 	Render_ViewToWorld(cv, Units_Round(-Interval), Units_Round(-Interval), &Delt);
 	Render_ViewToWorld(cv, Units_Round(cv->Width + Interval), Units_Round(cv->Height + Interval), &Delt2);
 
+	Box3d ViewBox;
 	App->CL_X_Box->Box3d_Set(&ViewBox, Delt.x, Delt.y, Delt.z, Delt2.x, Delt2.y, Delt2.z);
 
 	VectorToSUB(ViewBox.Min, inidx) = -FLT_MAX;
 	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;
 
-	gsinv = 1.0f / (float)Interval;
-	for (i = 0; i < 3; i++)
+	// Adjust the bounding box to the nearest grid lines
+	float gsinv = 1.0f / (float)Interval;
+	for (int i = 0; i < 3; i++)
 	{
 		VectorToSUB(ViewBox.Min, i) = (float)((int)(VectorToSUB(ViewBox.Min, i) * gsinv)) * Interval;
 		VectorToSUB(ViewBox.Max, i) = (float)((int)(VectorToSUB(ViewBox.Max, i) * gsinv)) * Interval;
 	}
 
+	// Initialize step vectors for grid lines
 	m_Maths->Vector3_Copy(&VecOrigin, &xstep);
 	m_Maths->Vector3_Copy(&VecOrigin, &ystep);
-	VectorToSUB(ystep, yaxis) = (float)Interval;
-	VectorToSUB(xstep, xaxis) = (float)Interval;
+	VectorToSUB(ystep, yaxis) = static_cast<float>(Interval);
+	VectorToSUB(xstep, xaxis) = static_cast<float>(Interval);
 
-	cnt = Rect.bottom / Interval; // TODO hgtterry Debug Odd
-
-	// horizontal lines
-	int Count = 0;
+	// Draw horizontal lines
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt);
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt2);
 	VectorToSUB(Delt2, xaxis) = VectorToSUB(ViewBox.Max, xaxis);
-	cnt = Units_Round((VectorToSUB(ViewBox.Max, yaxis) - VectorToSUB(ViewBox.Min, yaxis)) * gsinv);
+	int cnt_horiz = Units_Round((VectorToSUB(ViewBox.Max, yaxis) - VectorToSUB(ViewBox.Min, yaxis)) * gsinv);
 
-	while (Count < cnt)
+	for (int count = 0; count < cnt_horiz; count++)
 	{
 		sp = App->CL_Render_Map->Render_OrthoWorldToView(cv, &Delt);
 		MoveToEx(hDC, 0, sp.y, NULL);
@@ -102,17 +101,15 @@ bool CL64_Render_Map::Render_RenderOrthoGridFromSize(ViewVars* cv, int Interval,
 		LineTo(hDC, cv->Width, sp.y);
 		m_Maths->Vector3_Add(&Delt, &ystep, &Delt);
 		m_Maths->Vector3_Add(&Delt2, &ystep, &Delt2);
-		Count++;
 	}
 
-	// vertical lines
-	Count = 0;
+	// Draw vertical lines
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt);
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt2);
 	VectorToSUB(Delt2, yaxis) = VectorToSUB(ViewBox.Max, yaxis);
-	cnt = Units_Round((VectorToSUB(ViewBox.Max, xaxis) - VectorToSUB(ViewBox.Min, xaxis)) * gsinv);
+	int cnt_vert = Units_Round((VectorToSUB(ViewBox.Max, xaxis) - VectorToSUB(ViewBox.Min, xaxis)) * gsinv);
 
-	while (Count < cnt)
+	for (int count = 0; count < cnt_vert; count++)
 	{
 		sp = Render_OrthoWorldToView(cv, &Delt);
 		MoveToEx(hDC, sp.x, 0, NULL);
@@ -120,10 +117,7 @@ bool CL64_Render_Map::Render_RenderOrthoGridFromSize(ViewVars* cv, int Interval,
 		LineTo(hDC, sp.x, cv->Height);
 		m_Maths->Vector3_Add(&Delt, &xstep, &Delt);
 		m_Maths->Vector3_Add(&Delt2, &xstep, &Delt2);
-		Count++;
 	}
-
-	return 1;
 }
 
 // *************************************************************************

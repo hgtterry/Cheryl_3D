@@ -34,6 +34,9 @@ public:
 	void Set_VCam_TL_Defaults();
 	void Draw_Screen_TL(HWND hwnd);
 
+	float m_GridSize;
+	float m_GridSnapSize;
+
 	HWND Top_Left_Window_Hwnd;
 	HWND Top_Left_Banner_Hwnd;
 
@@ -42,11 +45,7 @@ public:
 	HPEN Pen_Fine_Grid;
 	HPEN m_Pen_Grid;
 
-	float m_GridSize;
-	float m_GridSnapSize;
-
 	HDC	m_MemoryhDC_TL;
-
 	ViewVars* VCam_TL;
 
 private:

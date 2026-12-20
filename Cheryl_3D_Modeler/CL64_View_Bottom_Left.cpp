@@ -34,7 +34,13 @@ CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 	Bottom_Left_Window_Hwnd = nullptr;
 	Bottom_Left_Banner_Hwnd = nullptr;
 
+	m_GridSize = 128;
+	m_GridSnapSize = 8;
+
 	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
+
+	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
+	m_Pen_Grid = CreatePen(PS_SOLID, 0, RGB(0, 112, 112));
 
 	m_MemoryhDC_BL = nullptr;
 }
@@ -359,21 +365,25 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 	SelectObject(m_MemoryhDC_BL, OffScreenBitmap);
 	FillRect(m_MemoryhDC_BL, &Rect, (HBRUSH)BackGround_Brush); // BackGround
 
-	// ---------------------- Draw Grid Fine
-	/*if (VCam_BL->ZoomFactor > 0.1)
+	bool Do_Grid = true;
+	if (Do_Grid == true)
 	{
-		SelectObject(m_MemoryhDC_BL, Pen_Fine_Grid);
-		App->CL_Render->Render_RenderOrthoGridFromSize(VCam_BL, int(m_GridSnapSize), m_MemoryhDC_BL, Rect);
-	}*/
+		// ---------------------- Draw Grid Fine
+		if (VCam_BL->ZoomFactor > 0.1)
+		{
+			SelectObject(m_MemoryhDC_BL, Pen_Fine_Grid);
+			App->CL_Render_Map->Render_Grid_FromSize(VCam_BL, int(m_GridSnapSize), m_MemoryhDC_BL, Rect);
+		}
 
-	// ---------------------- Draw Grid
-	/*if (VCam_BL->ZoomFactor < 0.1)
-	{
-		VCam_BL->ZoomFactor = 0.1;
-	}*/
+		// ---------------------- Draw Grid
+		if (VCam_BL->ZoomFactor < 0.1)
+		{
+			VCam_BL->ZoomFactor = (float)0.1;
+		}
 
-	/*SelectObject(m_MemoryhDC_BL, m_Pen_Grid);
-	App->CL_Render->Render_RenderOrthoGridFromSize(VCam_BL, int(m_GridSize), m_MemoryhDC_BL, Rect);*/
+		SelectObject(m_MemoryhDC_BL, m_Pen_Grid);
+		App->CL_Render_Map->Render_Grid_FromSize(VCam_BL, int(m_GridSize), m_MemoryhDC_BL, Rect);
+	}
 
 	bool test = 0;
 	if (test == 0)
@@ -465,7 +475,7 @@ void CL64_View_Bottom_Left::Set_VCam_BL_Defaults()
 {
 	strcpy(VCam_BL->Name, "Bottom_Left");
 	VCam_BL->ViewType = BOTTOM_LEFT_VIEW;
-	VCam_BL->ZoomFactor = 1.5;
+	VCam_BL->ZoomFactor = 0.5;
 
 	VCam_BL->XCenter = 310;
 	VCam_BL->YCenter = 174;

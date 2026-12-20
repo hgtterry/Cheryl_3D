@@ -36,11 +36,19 @@ public:
 	HWND Top_Right_Window_Hwnd;
 	HWND Top_Right_Banner_Hwnd;
 
-	ViewVars* VCam_TR;
+	float m_GridSize;
+	float m_GridSnapSize;
+
+	HWND Top_Left_Window_Hwnd;
+	HWND Top_Left_Banner_Hwnd;
 
 	HBRUSH BackGround_Brush;
 
+	HPEN Pen_Fine_Grid;
+	HPEN m_Pen_Grid;
+
 	HDC	m_MemoryhDC_TR;
+	ViewVars* VCam_TR;
 
 private:
 	static LRESULT CALLBACK Proc_Top_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
