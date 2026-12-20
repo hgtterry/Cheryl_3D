@@ -1,0 +1,179 @@
+/*
+Copyright (c) 2024 - 2026 HGT_Software W.T.Flanigan H.C.Flanigan
+
+Cheryl 3D Modeler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+#include "pch.h"
+#include "CL64_Ogre3D_Setup.h"
+
+CL64_Ogre3D_Setup::CL64_Ogre3D_Setup(void)
+{
+}
+
+CL64_Ogre3D_Setup::~CL64_Ogre3D_Setup(void)
+{
+}
+
+// *************************************************************************
+// *			Init_3D:- Terry and Hazel Flanigan 2026					   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_3D(void)
+{
+	// Initialize Ogre components
+	Initialize_3D_Components();
+
+	// Create manual object and attach it to the scene
+	/*manObj = mSceneMgr->createManualObject("sampleArea");
+	ModelNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+	ModelNode->attachObject(manObj);*/
+
+	// Init Gizmos
+	//App->CL_Gizmos->Init_Gizmos(mSceneMgr);
+
+	// Initialize ImGui
+	//App->CL_ImGui->Init_ImGui();
+}
+
+// *************************************************************************
+// *	Initialize_3D_Components:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Initialize_3D_Components()
+{
+	Init_CreateRoot();
+	Init_Load_Resources();
+	Init_Configure();
+	/*Init_ChooseSceneManager();
+	Init_CreateCamera();
+	Init_CreateViewports();
+	Init_Resources();
+	Init_CreateFrameListener();*/
+}
+
+// *************************************************************************
+// *		Init_CreateRoot:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_CreateRoot(void)
+{
+//	Ogre::String pluginsPath;
+//	pluginsPath = mResourcePath + "plugins.cfg";
+//
+//
+//	if (App->flag_Debug_App == 0)
+//	{
+//		mRoot = OGRE_NEW Ogre::Root(pluginsPath, mResourcePath + "Equity_CFG.cfg", mResourcePath + "GD64_Ogre.log");
+//		Ogre::LogManager::getSingleton().createLog(mResourcePath + "App.log");
+//		Ogre::LogManager::getSingleton().setMinLogLevel(Ogre::LogMessageLevel::LML_NORMAL);
+//
+//#pragma warning(disable : 4996) // Nightmare why
+//		Ogre::LogManager::getSingleton().setLogDetail(Ogre::LoggingLevel::LL_BOREME);
+//
+//		App->CL_Ogre->Log_Message_To_File((LPSTR)"Initialising");
+//	}
+//	else
+//	{
+//		mRoot = OGRE_NEW Ogre::Root(pluginsPath, mResourcePath + "Equity_CFG.cfg", mResourcePath + "");
+//		Ogre::LogManager::getSingleton().createLog(mResourcePath + "App.log");
+//		Ogre::LogManager::getSingleton().setMinLogLevel(Ogre::LogMessageLevel::LML_NORMAL);
+//	}
+
+	/*Log_Message_To_File((LPSTR)" // -------------------------  Init Ogre");
+	Log_Message_To_File((LPSTR)"Ogre Root Created");*/
+}
+
+// **************************************************************************
+// *		Init_Load_Resources:- Terry and Hazel Flanigan 2026				*
+// **************************************************************************
+void CL64_Ogre3D_Setup::Init_Load_Resources()
+{
+	//// Prepare resource file path
+	//std::string resourceBasePath = App->App_Directory_FullPath;
+
+	//// Convert backslashes to forward slashes for Ogre compatibility
+	//ReverseBackSlash((LPSTR)resourceBasePath.c_str());
+
+	//// Create the main resource group for the application
+	//auto& resourceGroupManager = Ogre::ResourceGroupManager::getSingleton();
+	//resourceGroupManager.createResourceGroup(App_Resource_Group);
+
+	//// Define resource locations
+	//const std::vector<std::pair<std::string, std::string>> resourceLocations = {
+	//	{"Media/Core_Data/Sinbad.zip", "Zip"},
+	//	{"Media/Core_Data/SdkTrays.zip", "Zip"},
+	//	{"Media/Core_Data/GDCore.zip", "Zip"},
+	//	{"Media/Core_Data/Entitys.zip", "Zip"},
+	//	{"Media/Core_Data/Files", "FileSystem"},
+	//	{"Media/Core_Data/Files/New_Particles", "FileSystem"}
+	//};
+
+	//// Add resource locations
+	//for (const auto& location : resourceLocations) {
+	//	resourceGroupManager.addResourceLocation(location.first, location.second, App_Resource_Group);
+	//}
+
+	//// Log resource setup for debugging
+	//Log_Message_To_File((LPSTR)"SetUpResources");
+}
+
+// *************************************************************************
+// *			Init_Configure:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_Configure(void)
+{
+	//try
+	//{
+	//	Ogre::RenderSystem* rs = mRoot->getRenderSystemByName("OpenGL Rendering Subsystem");
+	//	if (!(rs->getName() == "OpenGL Rendering Subsystem"))
+	//	{
+	//		App->Say("getRenderSystemByName Error1", (LPSTR)"");
+	//		return false; //No RenderSystem found
+	//	}
+
+	//	mRoot->setRenderSystem(rs);
+	//}
+	//catch (...)
+	//{
+	//	App->Say("getRenderSystemByName Error2", (LPSTR)"");
+	//}
+
+	//mWindow = mRoot->initialise(false);
+	//Ogre::NameValuePairList options;
+
+	////options["vsync"] = false;
+
+	//options["externalWindowHandle"] =
+	//	Ogre::StringConverter::toString((size_t)RenderHwnd);
+
+	//try
+	//{
+	//	mWindow = mRoot->createRenderWindow("Main RenderWindow", 1024, 768, false, &options);
+
+	//}
+	//catch (...)
+	//{
+	//	App->Say("createRenderWindow Error1", (LPSTR)"");
+	//}
+
+	////App->CL_Panels->Width = mWindow->getWidth();
+	////App->CL_Panels->Height = mWindow->getHeight();
+
+	////App->CL_Ogre->Log_Message_To_File((LPSTR)"Configure");
+}
