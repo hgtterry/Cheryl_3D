@@ -57,8 +57,7 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 
 	T_Vec3 ystep, xstep, Delt, Delt2;
 	static int axidx[3][2] = { 2, 1, 0, 2, 0, 1 };
-	POINT		sp;
-
+	
 	int inidx = (cv->ViewType >> 3) & 0x3;
 
 	int xaxis = axidx[inidx][0];
@@ -87,7 +86,9 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 	VectorToSUB(ystep, yaxis) = static_cast<float>(Interval);
 	VectorToSUB(xstep, xaxis) = static_cast<float>(Interval);
 
-	// Draw horizontal lines
+	POINT sp{ 0, 0 };
+
+	//                                                 Draw horizontal lines
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt);
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt2);
 	VectorToSUB(Delt2, xaxis) = VectorToSUB(ViewBox.Max, xaxis);
@@ -97,13 +98,17 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 	{
 		sp = App->CL_Render_Map->Render_OrthoWorldToView(cv, &Delt);
 		MoveToEx(hDC, 0, sp.y, NULL);
+
 		sp = App->CL_Render_Map->Render_OrthoWorldToView(cv, &Delt2);
 		LineTo(hDC, cv->Width, sp.y);
+
 		m_Maths->Vector3_Add(&Delt, &ystep, &Delt);
 		m_Maths->Vector3_Add(&Delt2, &ystep, &Delt2);
+		
 	}
 
-	// Draw vertical lines
+	//Sleep(100);
+	//                                                 Draw vertical lines
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt);
 	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt2);
 	VectorToSUB(Delt2, yaxis) = VectorToSUB(ViewBox.Max, yaxis);
@@ -113,8 +118,10 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 	{
 		sp = Render_OrthoWorldToView(cv, &Delt);
 		MoveToEx(hDC, sp.x, 0, NULL);
+
 		sp = Render_OrthoWorldToView(cv, &Delt2);
 		LineTo(hDC, sp.x, cv->Height);
+
 		m_Maths->Vector3_Add(&Delt, &xstep, &Delt);
 		m_Maths->Vector3_Add(&Delt2, &xstep, &Delt2);
 	}
@@ -161,10 +168,13 @@ void CL64_Render_Map::Render_ViewToWorld(const ViewVars* cv, const int x, const 
 			1.0f
 		);
 
-		App->CL_X_Maths->Vector3_Normalize(wp);
+		//App->CL_X_Maths->Vector3_Normalize(wp);
 
 		break;
 	}
+
+	App->CL_X_Maths->Vector3_Normalize(wp);
+
 	}
 }
 

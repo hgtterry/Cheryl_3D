@@ -81,6 +81,8 @@ public:
 	HFONT Font_CB18;
 	HFONT Font_Arial20;
 	HFONT Font_Banner;
+
+	HCURSOR CUR;
 };
 
 extern CL64_App* App;

@@ -65,6 +65,8 @@ CL64_App::CL64_App(void)
 	Font_CB18 = 0;
 	Font_Arial20 = 0;
 	Font_Banner = 0;
+
+	CUR = 0;
 }
 
 CL64_App::~CL64_App(void)

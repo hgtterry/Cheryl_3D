@@ -45,7 +45,12 @@ public:
 
 	ViewVars* Current_View;
 
+	POINT mStartPoint;
+
 	int Selected_Window;
+
+	bool flag_Left_Button_Down;
+	bool flag_Right_Button_Down;
 
 private:
 	static LRESULT CALLBACK Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);

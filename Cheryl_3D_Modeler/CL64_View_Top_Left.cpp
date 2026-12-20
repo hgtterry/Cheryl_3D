@@ -36,6 +36,7 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 
 	m_GridSize = 128;
 	m_GridSnapSize = 8;
+	m_Zoom_Amount = (float)0.1;
 
 	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
 
@@ -124,13 +125,13 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 		/*if (Views_Com->flag_Context_Menu_Active == true)
 		{
 			return false;
-		}
+		}*/
 
 		if (Views_Com->flag_Right_Button_Down == true || Views_Com->flag_Left_Button_Down == true)
 		{
 			return true;
 		}
-		else if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_MOVEROTATEBRUSH)
+		/*else if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_MOVEROTATEBRUSH)
 		{
 			SetCursor(Views_Com->hcBoth);
 			return true;
@@ -151,37 +152,39 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
-		//if (Views_Com->flag_Left_Button_Down == true)
-		//{
-		//	return 1;
-		//}
+		if (Views_Com->flag_Left_Button_Down == true)
+		{
+			return 1;
+		}
 
-		//if (Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
-		//{
-		//	Views_Com->flag_Wheel_Active = true;
+		if (Views_Com->Selected_Window == Enums::Selected_Map_View_TL)
+		{
+			//Views_Com->flag_Wheel_Active = true;
 
-		//	if (Views_Com->flag_Left_Button_Down == false)
-		//	{
-		//		int zDelta = static_cast<short>(HIWORD(wParam)); // wheel rotation
+			if (Views_Com->flag_Left_Button_Down == false)
+			{
+				int zDelta = static_cast<short>(HIWORD(wParam)); // wheel rotation
 
-		//		auto& View_Zoom = App->CL_View_Top_Left->VCam_TL->ZoomFactor;
+				auto& View_Zoom = App->CL_View_Top_Left->VCam_TL->ZoomFactor;
 
-		//		if (zDelta > 0)
-		//		{
-		//			View_Zoom += +App->CL_View_Top_Left->m_Zoom_Amount;
-		//			App->CL_View_Top_Left->Redraw_Window_TL();
-		//		}
+				if (zDelta > 0)
+				{
+					View_Zoom += +App->CL_View_Top_Left->m_Zoom_Amount;
+					RedrawWindow(App->CL_View_Top_Left->Top_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+					//App->CL_View_Top_Left->Redraw_Window_TL();
+				}
 
-		//		if (zDelta < 0)
-		//		{
-		//			View_Zoom += -App->CL_View_Top_Left->m_Zoom_Amount;
-		//			App->CL_View_Top_Left->Redraw_Window_TL();
-		//		}
+				if (zDelta < 0)
+				{
+					View_Zoom += -App->CL_View_Top_Left->m_Zoom_Amount;
+					//App->CL_View_Top_Left->Redraw_Window_TL();
+					RedrawWindow(App->CL_View_Top_Left->Top_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+				}
 
-		//	}
+			}
 
-		//	return 1;
-		//}
+			return 1;
+		}
 
 		//Views_Com->flag_Wheel_Active = false;
 
@@ -217,10 +220,10 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
 		}
 
-		/*Views_Com->flag_Right_Button_Down = false;
+		Views_Com->flag_Right_Button_Down = false;
 		Views_Com->flag_Left_Button_Down = true;
 
-		Views_Com->On_Left_Button_Down(RealCursorPosition, hDlg);*/
+		//Views_Com->On_Left_Button_Down(RealCursorPosition, hDlg);*/
 
 		return 1;
 	}
@@ -235,10 +238,10 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 
-		/*Views_Com->flag_Left_Button_Down = false;
+		Views_Com->flag_Left_Button_Down = false;
 		Views_Com->flag_Right_Button_Down = false;
 
-		Views_Com->On_Left_Button_Up(RealCursorPosition);*/
+		//Views_Com->On_Left_Button_Up(RealCursorPosition);*/
 
 		return 1;
 	}
@@ -255,7 +258,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 			Views_Com->Set_Selected_View(Enums::Selected_Map_View_TL);
 		}
 
-		/*GetCursorPos(&Views_Com->mStartPoint);
+		GetCursorPos(&Views_Com->mStartPoint);
 		ScreenToClient(hDlg, &Views_Com->mStartPoint);
 
 		Views_Com->flag_Right_Button_Down = true;
@@ -263,7 +266,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		App->CUR = SetCursor(NULL);
 
-		App->CL_View_Top_Left->Saved_Cam_Position = App->CL_View_Top_Left->VCam_TL->CamPos;*/
+		//App->CL_View_Top_Left->Saved_Cam_Position = App->CL_View_Top_Left->VCam_TL->CamPos;
 
 		return 1;
 	}
@@ -273,15 +276,15 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
-		/*Views_Com->flag_Right_Button_Down = false;
+		Views_Com->flag_Right_Button_Down = false;
 		Views_Com->flag_Left_Button_Down = false;
 
 		App->CUR = SetCursor(App->CUR);
 
 
-		int cameraComparison = App->CL_X_Maths->Vector3_Compare(&App->CL_View_Top_Left->VCam_TL->CamPos, &App->CL_View_Top_Left->Saved_Cam_Position, 0);
+		//int cameraComparison = App->CL_X_Maths->Vector3_Compare(&App->CL_View_Top_Left->VCam_TL->CamPos, &App->CL_View_Top_Left->Saved_Cam_Position, 0);
 
-		if (cameraComparison == 1)
+		/*if (cameraComparison == 1)
 		{
 			Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 			Views_Com->Context_Grids_Menu(hDlg);

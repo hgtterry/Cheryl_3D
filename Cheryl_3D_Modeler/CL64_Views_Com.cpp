@@ -30,7 +30,7 @@ THE SOFTWARE.
 
 #define WIDTH_ADJUST			2
 #define BOTTOM_POS_BOTLEFT		5
-#define	TOP_POS					8
+#define	TOP_POS					2
 #define	SPLITTER_BAR_WIDTH		5
 
 CL64_Views_Com::CL64_Views_Com()
@@ -52,13 +52,18 @@ CL64_Views_Com::CL64_Views_Com()
 	flag_Do_Depth = false;
 	flag_Do_All = false;
 
+	mStartPoint = { 0,0 };
+
 	hcSizeEW = LoadCursor(NULL, IDC_SIZEWE);
 	hcSizeNS = LoadCursor(NULL, IDC_SIZENS);
 	hcBoth = LoadCursor(NULL, IDC_SIZEALL);
 
 	Selected_Window = Enums::Selected_Map_View_None;
 
-	Current_View = nullptr;
+	Current_View = { 0 };
+
+	flag_Left_Button_Down = false;
+	flag_Right_Button_Down = false;
 }
 
 CL64_Views_Com::~CL64_Views_Com()
@@ -90,8 +95,8 @@ void CL64_Views_Com::Init_Map_Views()
 // *************************************************************************
 LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
-	static  BOOL        xSizing;
-	static  BOOL        ySizing;
+	static  bool        xSizing;
+	static  bool        ySizing;
 
 	static UINT			nwnd_resizing = 0;
 
@@ -167,46 +172,44 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 	case WM_LBUTTONDOWN:
 	{
 		auto& Views_Com = App->CL_Views_Com;
-		//if (App->CL_MapEditor->flag_Right_Button_Down == 0)
+
+		int                 xPos;
+		int                 yPos;
+
+		// Varible used to get the mouse cursor x and y co-ordinates
+		xPos = (int)LOWORD(lParam);
+		yPos = (int)HIWORD(lParam);
+
+		// Checks whether the mouse is over the splitter window
+		xSizing = (xPos > Views_Com->nleftWnd_width - SPLITTER_BAR_WIDTH && xPos < Views_Com->nleftWnd_width + SPLITTER_BAR_WIDTH);
+		ySizing = (yPos > Views_Com->nleftWnd_Depth - SPLITTER_BAR_WIDTH && yPos < Views_Com->nleftWnd_Depth + SPLITTER_BAR_WIDTH);
+
+		if (xSizing && ySizing == false)
 		{
-			int                 xPos;
-			int                 yPos;
-
-			// Varible used to get the mouse cursor x and y co-ordinates
-			xPos = (int)LOWORD(lParam);
-			yPos = (int)HIWORD(lParam);
-
-			// Checks whether the mouse is over the splitter window
-			xSizing = (xPos > Views_Com->nleftWnd_width - SPLITTER_BAR_WIDTH && xPos < Views_Com->nleftWnd_width + SPLITTER_BAR_WIDTH);
-			ySizing = (yPos > Views_Com->nleftWnd_Depth - SPLITTER_BAR_WIDTH && yPos < Views_Com->nleftWnd_Depth + SPLITTER_BAR_WIDTH);
-
-			if (xSizing && ySizing == 0)
+			SetCapture(hDlg);
+			if (xSizing)
 			{
-				SetCapture(hDlg);
-				if (xSizing)
-				{
-					SetCursor(Views_Com->hcSizeEW);
-				}
-
+				SetCursor(Views_Com->hcSizeEW);
 			}
 
-			if (ySizing && xSizing == 0)
-			{
-				SetCapture(hDlg);
-				if (ySizing)
-				{
-					SetCursor(Views_Com->hcSizeNS);
-				}
+		}
 
+		if (ySizing && xSizing == false)
+		{
+			SetCapture(hDlg);
+			if (ySizing)
+			{
+				SetCursor(Views_Com->hcSizeNS);
 			}
 
-			if (xSizing && ySizing)
+		}
+
+		if (xSizing && ySizing)
+		{
+			SetCapture(hDlg);
+			if (ySizing)
 			{
-				SetCapture(hDlg);
-				if (ySizing)
-				{
-					SetCursor(Views_Com->hcBoth);
-				}
+				SetCursor(Views_Com->hcBoth);
 			}
 		}
 
@@ -216,53 +219,40 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 	case WM_LBUTTONUP:
 	{
 		auto& Views_Com = App->CL_Views_Com;
-		//if (App->CL_Editor_Map->flag_Right_Button_Down == 0)
+
+		// Release mouse capture
+		ReleaseCapture();
+
+		// Get device context and client rectangle
+		HDC hdc = GetDC(hDlg);
+		RECT rect;
+		GetClientRect(hDlg, &rect);
+
+		// Handle horizontal resizing
+		if (xSizing)
 		{
-			if (xSizing)
-			{
-				RECT    focusrect;
-				HDC     hdc;
+			RECT focusrect;
+			SetRect(&focusrect,
+				Views_Com->nleftWnd_width - (WIDTH_ADJUST * 2),
+				rect.top + TOP_POS,
+				Views_Com->nleftWnd_width + WIDTH_ADJUST,
+				rect.bottom - 80);
 
-				ReleaseCapture();
-
-				hdc = GetDC(hDlg);
-				GetClientRect(hDlg, &rect);
-
-				if (xSizing)
-				{
-					SetRect(&focusrect, Views_Com->nleftWnd_width - (WIDTH_ADJUST * 2), rect.top + TOP_POS,
-						Views_Com->nleftWnd_width + WIDTH_ADJUST,
-						rect.bottom - 80);
-
-					DrawFocusRect(hdc, &focusrect);
-
-					xSizing = FALSE;
-				}
-
-				ReleaseDC(hDlg, hdc);
-			}
-
-			if (ySizing)
-			{
-				HDC     hdc;
-
-				ReleaseCapture();
-
-				hdc = GetDC(hDlg);
-				GetClientRect(hDlg, &rect);
-
-				if (ySizing)
-				{
-					ySizing = FALSE;
-				}
-
-				ReleaseDC(hDlg, hdc);
-			}
-
-			Views_Com->Resize_Windows(hDlg, Views_Com->nleftWnd_width, Views_Com->nleftWnd_Depth);
-			//Views_Com->Save_Splitter_Width_Depth();
-
+			DrawFocusRect(hdc, &focusrect);
+			xSizing = false; // Reset sizing flag
 		}
+
+		// Handle vertical resizing
+		if (ySizing)
+		{
+			ySizing = false; // Reset sizing flag
+		}
+
+		// Resize windows after adjustments
+		Views_Com->Resize_Windows(hDlg, Views_Com->nleftWnd_width, Views_Com->nleftWnd_Depth);
+
+		// Release device context
+		ReleaseDC(hDlg, hdc);
 
 		return 1;
 	}

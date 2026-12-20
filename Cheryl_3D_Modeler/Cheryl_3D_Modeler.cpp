@@ -62,8 +62,6 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     UNREFERENCED_PARAMETER(hPrevInstance);
     UNREFERENCED_PARAMETER(lpCmdLine);
 
-    // TODO: Place code here.
-
     // Initialize global strings
     LoadString(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
     LoadString(hInstance, IDC_CHERYL3DMODELER, szWindowClass, MAX_LOADSTRING);
@@ -80,8 +78,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     UpdateWindow(App->MainHwnd);
 
     App->CL_Views_Com->Init_Map_Views();
-    // Reset views and initialize components
-    App->CL_Views_Com->Reset_Views_All();
+    //Sleep(1000);
 
     HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CHERYL3DMODELER));
 
