@@ -36,7 +36,7 @@ CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 
 	m_GridSize = 128;
 	m_GridSnapSize = 8;
-	m_Zoom_Amount = (float)0.1;
+	m_Zoom_Scale = (float)0.1;
 
 	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
 
@@ -169,14 +169,14 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 				if (zDelta > 0)
 				{
-					View_Zoom += +App->CL_View_Bottom_Left->m_Zoom_Amount;
+					View_Zoom += +App->CL_View_Bottom_Left->m_Zoom_Scale;
 					RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 					//App->CL_View_Bottom_Left->Redraw_Window_BL();
 				}
 
 				if (zDelta < 0)
 				{
-					View_Zoom += -App->CL_View_Bottom_Left->m_Zoom_Amount;
+					View_Zoom += -App->CL_View_Bottom_Left->m_Zoom_Scale;
 					RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 					//App->CL_View_Bottom_Left->Redraw_Window_BL();
 				}

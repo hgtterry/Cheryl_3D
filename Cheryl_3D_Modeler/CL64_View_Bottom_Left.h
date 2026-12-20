@@ -35,7 +35,7 @@ public:
 
 	float m_GridSize;
 	float m_GridSnapSize;
-	float m_Zoom_Amount;
+	float m_Zoom_Scale;
 
 	HWND Bottom_Left_Window_Hwnd;
 	HWND Bottom_Left_Banner_Hwnd;
