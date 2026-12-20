@@ -32,8 +32,14 @@ public:
 	void Init_3D(void);
 	void Initialize_3D_Components();
 
+private:
 	void Init_CreateRoot(void);
 	void Init_Load_Resources();
 	void Init_Configure(void);
+	void Init_ChooseSceneManager(void);
+	void Init_CreateCamera(void);
+	void Init_CreateViewports(void);
+	void Init_Resources(void);
+	void Init_CreateFrameListener(void);
 };
 

@@ -61,11 +61,11 @@ void CL64_Ogre3D_Setup::Initialize_3D_Components()
 	Init_CreateRoot();
 	Init_Load_Resources();
 	Init_Configure();
-	/*Init_ChooseSceneManager();
+	Init_ChooseSceneManager();
 	Init_CreateCamera();
 	Init_CreateViewports();
 	Init_Resources();
-	Init_CreateFrameListener();*/
+	Init_CreateFrameListener();
 }
 
 // *************************************************************************
@@ -73,7 +73,7 @@ void CL64_Ogre3D_Setup::Initialize_3D_Components()
 // *************************************************************************
 void CL64_Ogre3D_Setup::Init_CreateRoot(void)
 {
-//	Ogre::String pluginsPath;
+	Ogre::String pluginsPath;
 //	pluginsPath = mResourcePath + "plugins.cfg";
 //
 //
@@ -176,4 +176,88 @@ void CL64_Ogre3D_Setup::Init_Configure(void)
 	////App->CL_Panels->Height = mWindow->getHeight();
 
 	////App->CL_Ogre->Log_Message_To_File((LPSTR)"Configure");
+}
+
+// *************************************************************************
+// *		Init_ChooseSceneManager:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_ChooseSceneManager(void)
+{
+	//mSceneMgr = mRoot->createSceneManager("DefaultSceneManager"); // Temp
+
+	//mOverlaySystem = new Ogre::OverlaySystem();
+	//mSceneMgr->addRenderQueueListener(mOverlaySystem);
+
+	//mSceneMgr->setAmbientLight(Ogre::ColourValue(1, 1, 1));
+
+	//App->CL_Ogre->Log_Message_To_File((LPSTR)"chooseSceneManager");
+}
+
+// *************************************************************************
+// *		Init_CreateCamera:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_CreateCamera(void)
+{
+	/*camNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+
+	mCamera = mSceneMgr->createCamera("MainCamera");
+	mCamera->setNearClipDistance(Ogre::Real(0.1));
+	mCamera->setFarClipDistance(Ogre::Real(8000));
+
+	camNode->attachObject(mCamera);
+
+	camNode->setPosition(Ogre::Vector3(0, 5, 15));
+	camNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
+
+	App->CL_Ogre->Log_Message_To_File((LPSTR)"createCamera");*/
+}
+
+// *************************************************************************
+// *		Init_CreateViewports:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_CreateViewports(void)
+{
+	/*mWindow->removeAllViewports();
+	vp = mWindow->addViewport(mCamera);
+	mCamera->setAspectRatio(Ogre::Real(vp->getActualWidth()) / Ogre::Real(vp->getActualHeight()));
+
+	Ogre::TextureManager::getSingleton().setDefaultNumMipmaps(0);
+
+	Ogre::ColourValue fadeColour(0.5, 0.5, 0.5);
+	mWindow->getViewport(0)->setBackgroundColour(fadeColour);
+
+	App->CL_Ogre->Log_Message_To_File((LPSTR)"createViewports");*/
+}
+
+// *************************************************************************
+// *			Init_Resources:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_Resources(void)
+{
+	// Initialize, parse scripts etc
+	//Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+	//App->CL_Ogre->Log_Message_To_File((LPSTR)"Initialise_Resources");
+}
+
+// *************************************************************************
+// *	Init_CreateFrameListener:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::Init_CreateFrameListener(void)
+{
+
+	/*Ogre::String RenderSystemName = mSceneMgr->getDestinationRenderSystem()->getName();
+
+	if (RenderSystemName == "OpenGL Rendering Subsystem")
+	{
+		Listener_3D = new CLP_3D_Listener();
+		mRoot->addFrameListener(Listener_3D);
+
+		OGL_Listener = new CL64_OGL_Listener();
+		mSceneMgr->addRenderQueueListener(OGL_Listener);
+	}
+	else
+	{
+		App->Say("OpenGL Rendering Subsystem not allocated ", (LPSTR)"");
+		return FALSE;
+	}*/
 }
