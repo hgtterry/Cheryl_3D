@@ -23,10 +23,26 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
+#include "CL64_App.h"
 #include "CL64_Ogre3D_Setup.h"
 
 CL64_Ogre3D_Setup::CL64_Ogre3D_Setup(void)
 {
+	RenderHwnd = nullptr;
+
+	mRoot = nullptr;
+	mWindow = nullptr;
+	mSceneMgr = nullptr;
+	mCamera = nullptr;
+	camNode = nullptr;
+	vp = nullptr;
+	manObj = nullptr;
+	ModelNode = nullptr;
+
+	Return_Chr[0] = 0;
+	mResourcePath = "";
+
+	App_Resource_Group = "App_Resource_Group";
 }
 
 CL64_Ogre3D_Setup::~CL64_Ogre3D_Setup(void)
@@ -42,9 +58,9 @@ void CL64_Ogre3D_Setup::Init_3D(void)
 	Initialize_3D_Components();
 
 	// Create manual object and attach it to the scene
-	/*manObj = mSceneMgr->createManualObject("sampleArea");
+	manObj = mSceneMgr->createManualObject("sampleArea");
 	ModelNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
-	ModelNode->attachObject(manObj);*/
+	ModelNode->attachObject(manObj);
 
 	// Init Gizmos
 	//App->CL_Gizmos->Init_Gizmos(mSceneMgr);
@@ -74,26 +90,26 @@ void CL64_Ogre3D_Setup::Initialize_3D_Components()
 void CL64_Ogre3D_Setup::Init_CreateRoot(void)
 {
 	Ogre::String pluginsPath;
-//	pluginsPath = mResourcePath + "plugins.cfg";
-//
-//
-//	if (App->flag_Debug_App == 0)
-//	{
-//		mRoot = OGRE_NEW Ogre::Root(pluginsPath, mResourcePath + "Equity_CFG.cfg", mResourcePath + "GD64_Ogre.log");
-//		Ogre::LogManager::getSingleton().createLog(mResourcePath + "App.log");
-//		Ogre::LogManager::getSingleton().setMinLogLevel(Ogre::LogMessageLevel::LML_NORMAL);
-//
-//#pragma warning(disable : 4996) // Nightmare why
-//		Ogre::LogManager::getSingleton().setLogDetail(Ogre::LoggingLevel::LL_BOREME);
-//
-//		App->CL_Ogre->Log_Message_To_File((LPSTR)"Initialising");
-//	}
-//	else
-//	{
-//		mRoot = OGRE_NEW Ogre::Root(pluginsPath, mResourcePath + "Equity_CFG.cfg", mResourcePath + "");
-//		Ogre::LogManager::getSingleton().createLog(mResourcePath + "App.log");
-//		Ogre::LogManager::getSingleton().setMinLogLevel(Ogre::LogMessageLevel::LML_NORMAL);
-//	}
+	pluginsPath = mResourcePath + "plugins.cfg";
+
+
+	if (App->flag_Debug_App == false)
+	{
+		mRoot = OGRE_NEW Ogre::Root(pluginsPath, mResourcePath + "Equity_CFG.cfg", mResourcePath + "GD64_Ogre.log");
+		Ogre::LogManager::getSingleton().createLog(mResourcePath + "App.log");
+		Ogre::LogManager::getSingleton().setMinLogLevel(Ogre::LogMessageLevel::LML_NORMAL);
+
+#pragma warning(disable : 4996) // Nightmare why
+		Ogre::LogManager::getSingleton().setLogDetail(Ogre::LoggingLevel::LL_BOREME);
+
+		//App->CL_Ogre->Log_Message_To_File((LPSTR)"Initialising");
+	}
+	else
+	{
+		mRoot = OGRE_NEW Ogre::Root(pluginsPath, mResourcePath + "Equity_CFG.cfg", mResourcePath + "");
+		Ogre::LogManager::getSingleton().createLog(mResourcePath + "App.log");
+		Ogre::LogManager::getSingleton().setMinLogLevel(Ogre::LogMessageLevel::LML_NORMAL);
+	}
 
 	/*Log_Message_To_File((LPSTR)" // -------------------------  Init Ogre");
 	Log_Message_To_File((LPSTR)"Ogre Root Created");*/
@@ -104,32 +120,33 @@ void CL64_Ogre3D_Setup::Init_CreateRoot(void)
 // **************************************************************************
 void CL64_Ogre3D_Setup::Init_Load_Resources()
 {
-	//// Prepare resource file path
-	//std::string resourceBasePath = App->App_Directory_FullPath;
+	// Prepare resource file path
+	std::string resourceBasePath = App->App_Directory_FullPath;
 
-	//// Convert backslashes to forward slashes for Ogre compatibility
-	//ReverseBackSlash((LPSTR)resourceBasePath.c_str());
+	// Convert backslashes to forward slashes for Ogre compatibility
+	ReverseBackSlash((LPSTR)resourceBasePath.c_str());
 
-	//// Create the main resource group for the application
-	//auto& resourceGroupManager = Ogre::ResourceGroupManager::getSingleton();
-	//resourceGroupManager.createResourceGroup(App_Resource_Group);
+	// Create the main resource group for the application
+	auto& resourceGroupManager = Ogre::ResourceGroupManager::getSingleton();
+	resourceGroupManager.createResourceGroup(App_Resource_Group);
 
-	//// Define resource locations
-	//const std::vector<std::pair<std::string, std::string>> resourceLocations = {
-	//	{"Media/Core_Data/Sinbad.zip", "Zip"},
-	//	{"Media/Core_Data/SdkTrays.zip", "Zip"},
-	//	{"Media/Core_Data/GDCore.zip", "Zip"},
-	//	{"Media/Core_Data/Entitys.zip", "Zip"},
-	//	{"Media/Core_Data/Files", "FileSystem"},
-	//	{"Media/Core_Data/Files/New_Particles", "FileSystem"}
-	//};
+	// Define resource locations
+	const std::vector<std::pair<std::string, std::string>> resourceLocations = {
+		{"Media/Core_Data/Sinbad.zip", "Zip"},
+		{"Media/Core_Data/SdkTrays.zip", "Zip"},
+		{"Media/Core_Data/GDCore.zip", "Zip"},
+		{"Media/Core_Data/Entitys.zip", "Zip"},
+		{"Media/Core_Data/Files", "FileSystem"},
+		{"Media/Core_Data/Files/New_Particles", "FileSystem"}
+	};
 
-	//// Add resource locations
-	//for (const auto& location : resourceLocations) {
-	//	resourceGroupManager.addResourceLocation(location.first, location.second, App_Resource_Group);
-	//}
+	// Add resource locations
+	for (const auto& location : resourceLocations) 
+	{
+		resourceGroupManager.addResourceLocation(location.first, location.second, App_Resource_Group);
+	}
 
-	//// Log resource setup for debugging
+	// Log resource setup for debugging
 	//Log_Message_To_File((LPSTR)"SetUpResources");
 }
 
@@ -138,44 +155,44 @@ void CL64_Ogre3D_Setup::Init_Load_Resources()
 // *************************************************************************
 void CL64_Ogre3D_Setup::Init_Configure(void)
 {
-	//try
-	//{
-	//	Ogre::RenderSystem* rs = mRoot->getRenderSystemByName("OpenGL Rendering Subsystem");
-	//	if (!(rs->getName() == "OpenGL Rendering Subsystem"))
-	//	{
-	//		App->Say("getRenderSystemByName Error1", (LPSTR)"");
-	//		return false; //No RenderSystem found
-	//	}
+	try
+	{
+		Ogre::RenderSystem* rs = mRoot->getRenderSystemByName("OpenGL Rendering Subsystem");
+		if (!(rs->getName() == "OpenGL Rendering Subsystem"))
+		{
+			//App->Say("getRenderSystemByName Error1", (LPSTR)"");
+			return;
+		}
 
-	//	mRoot->setRenderSystem(rs);
-	//}
-	//catch (...)
-	//{
-	//	App->Say("getRenderSystemByName Error2", (LPSTR)"");
-	//}
+		mRoot->setRenderSystem(rs);
+	}
+	catch (...)
+	{
+		//App->Say("getRenderSystemByName Error2", (LPSTR)"");
+	}
 
-	//mWindow = mRoot->initialise(false);
-	//Ogre::NameValuePairList options;
+	mWindow = mRoot->initialise(false);
+	Ogre::NameValuePairList options;
 
-	////options["vsync"] = false;
+	//options["vsync"] = false;
 
-	//options["externalWindowHandle"] =
-	//	Ogre::StringConverter::toString((size_t)RenderHwnd);
+	options["externalWindowHandle"] =
+		Ogre::StringConverter::toString((size_t)RenderHwnd);
 
-	//try
-	//{
-	//	mWindow = mRoot->createRenderWindow("Main RenderWindow", 1024, 768, false, &options);
+	try
+	{
+		mWindow = mRoot->createRenderWindow("Main RenderWindow", 1024, 768, false, &options);
 
-	//}
-	//catch (...)
-	//{
-	//	App->Say("createRenderWindow Error1", (LPSTR)"");
-	//}
+	}
+	catch (...)
+	{
+		//App->Say("createRenderWindow Error1", (LPSTR)"");
+	}
 
-	////App->CL_Panels->Width = mWindow->getWidth();
-	////App->CL_Panels->Height = mWindow->getHeight();
+	//App->CL_Panels->Width = mWindow->getWidth();
+	//App->CL_Panels->Height = mWindow->getHeight();
 
-	////App->CL_Ogre->Log_Message_To_File((LPSTR)"Configure");
+	//App->CL_Ogre->Log_Message_To_File((LPSTR)"Configure");
 }
 
 // *************************************************************************
@@ -183,12 +200,12 @@ void CL64_Ogre3D_Setup::Init_Configure(void)
 // *************************************************************************
 void CL64_Ogre3D_Setup::Init_ChooseSceneManager(void)
 {
-	//mSceneMgr = mRoot->createSceneManager("DefaultSceneManager"); // Temp
+	mSceneMgr = mRoot->createSceneManager("DefaultSceneManager"); // Temp
 
-	//mOverlaySystem = new Ogre::OverlaySystem();
-	//mSceneMgr->addRenderQueueListener(mOverlaySystem);
+	mOverlaySystem = new Ogre::OverlaySystem();
+	mSceneMgr->addRenderQueueListener(mOverlaySystem);
 
-	//mSceneMgr->setAmbientLight(Ogre::ColourValue(1, 1, 1));
+	mSceneMgr->setAmbientLight(Ogre::ColourValue(1, 1, 1));
 
 	//App->CL_Ogre->Log_Message_To_File((LPSTR)"chooseSceneManager");
 }
@@ -198,7 +215,7 @@ void CL64_Ogre3D_Setup::Init_ChooseSceneManager(void)
 // *************************************************************************
 void CL64_Ogre3D_Setup::Init_CreateCamera(void)
 {
-	/*camNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+	camNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
 
 	mCamera = mSceneMgr->createCamera("MainCamera");
 	mCamera->setNearClipDistance(Ogre::Real(0.1));
@@ -209,7 +226,7 @@ void CL64_Ogre3D_Setup::Init_CreateCamera(void)
 	camNode->setPosition(Ogre::Vector3(0, 5, 15));
 	camNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
 
-	App->CL_Ogre->Log_Message_To_File((LPSTR)"createCamera");*/
+	//App->CL_Ogre->Log_Message_To_File((LPSTR)"createCamera");
 }
 
 // *************************************************************************
@@ -217,7 +234,7 @@ void CL64_Ogre3D_Setup::Init_CreateCamera(void)
 // *************************************************************************
 void CL64_Ogre3D_Setup::Init_CreateViewports(void)
 {
-	/*mWindow->removeAllViewports();
+	mWindow->removeAllViewports();
 	vp = mWindow->addViewport(mCamera);
 	mCamera->setAspectRatio(Ogre::Real(vp->getActualWidth()) / Ogre::Real(vp->getActualHeight()));
 
@@ -226,7 +243,7 @@ void CL64_Ogre3D_Setup::Init_CreateViewports(void)
 	Ogre::ColourValue fadeColour(0.5, 0.5, 0.5);
 	mWindow->getViewport(0)->setBackgroundColour(fadeColour);
 
-	App->CL_Ogre->Log_Message_To_File((LPSTR)"createViewports");*/
+	//App->CL_Ogre->Log_Message_To_File((LPSTR)"createViewports");
 }
 
 // *************************************************************************
@@ -235,7 +252,7 @@ void CL64_Ogre3D_Setup::Init_CreateViewports(void)
 void CL64_Ogre3D_Setup::Init_Resources(void)
 {
 	// Initialize, parse scripts etc
-	//Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+	Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
 	//App->CL_Ogre->Log_Message_To_File((LPSTR)"Initialise_Resources");
 }
 
@@ -245,19 +262,53 @@ void CL64_Ogre3D_Setup::Init_Resources(void)
 void CL64_Ogre3D_Setup::Init_CreateFrameListener(void)
 {
 
-	/*Ogre::String RenderSystemName = mSceneMgr->getDestinationRenderSystem()->getName();
+	Ogre::String RenderSystemName = mSceneMgr->getDestinationRenderSystem()->getName();
 
 	if (RenderSystemName == "OpenGL Rendering Subsystem")
 	{
-		Listener_3D = new CLP_3D_Listener();
+		/*Listener_3D = new CLP_3D_Listener();
 		mRoot->addFrameListener(Listener_3D);
 
 		OGL_Listener = new CL64_OGL_Listener();
-		mSceneMgr->addRenderQueueListener(OGL_Listener);
+		mSceneMgr->addRenderQueueListener(OGL_Listener);*/
 	}
 	else
 	{
-		App->Say("OpenGL Rendering Subsystem not allocated ", (LPSTR)"");
-		return FALSE;
-	}*/
+		//App->Say("OpenGL Rendering Subsystem not allocated ", (LPSTR)"");
+		return;
+	}
+}
+
+// *************************************************************************
+// *		ReverseBackSlash:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::ReverseBackSlash(char* buf)
+{
+	strcpy(Return_Chr, "");
+	char bufnew[256];
+	strcpy(bufnew, "");
+	char seps[] = "\\";
+	char* token;
+	bool tt = 0;
+
+	token = strtok(buf, seps);
+	while (token != NULL)
+	{
+		tt = 1;
+		strcat(bufnew, token);
+		strcat(bufnew, "/");
+		token = strtok(NULL, seps);
+	}
+
+	if (tt == 1)
+	{
+		int len = strlen(bufnew);
+		bufnew[len - 1] = 0;
+		strcpy(Return_Chr, bufnew);
+	}
+	else
+	{
+		tt = 0;
+		strcpy(Return_Chr, buf);
+	}
 }

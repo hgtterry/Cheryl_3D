@@ -41,6 +41,31 @@ public:
 	void Init_3D(void);
 	void Initialize_3D_Components();
 
+	char Return_Chr[MAX_PATH];
+	Ogre::String mResourcePath;
+
+	Ogre::String App_Resource_Group;		// App Resource Group
+
+	Ogre::Root* mRoot;
+	Ogre::RenderWindow* mWindow;
+	Ogre::SceneManager* mSceneMgr;
+	Ogre::Camera* mCamera;
+	Ogre::SceneNode* camNode;
+
+	Ogre::ManualObject* manObj;
+	Ogre::SceneNode* ModelNode;
+
+	Ogre::OverlaySystem* mOverlaySystem;
+	Ogre::Viewport* vp;
+
+	//CLP_3D_Listener* Listener_3D;
+	//CL64_OGL_Listener* OGL_Listener;
+
+	Ogre::Timer FPStimer;
+	Ogre::Timer Processes_timer;
+
+	HWND RenderHwnd;
+
 private:
 	void Init_CreateRoot(void);
 	void Init_Load_Resources();
@@ -50,5 +75,6 @@ private:
 	void Init_CreateViewports(void);
 	void Init_Resources(void);
 	void Init_CreateFrameListener(void);
+	void ReverseBackSlash(char* buf);
 };
 

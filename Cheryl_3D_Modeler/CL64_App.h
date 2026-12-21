@@ -60,6 +60,8 @@ public:
 
 	char App_Directory_FullPath[MAX_PATH];
 
+	bool flag_Debug_App;
+
 	HBRUSH AppBackground;
 	HBRUSH DM_Background;
 	HBRUSH Brush_But_Pressed;

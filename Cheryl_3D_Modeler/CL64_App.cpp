@@ -68,6 +68,8 @@ CL64_App::CL64_App(void)
 	Font_Banner = 0;
 
 	CUR = 0;
+
+	flag_Debug_App = false;
 }
 
 CL64_App::~CL64_App(void)
