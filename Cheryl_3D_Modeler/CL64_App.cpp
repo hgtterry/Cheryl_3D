@@ -35,7 +35,7 @@ CL64_App::CL64_App(void)
 	CL_View_3D =			nullptr;
 	CL_X_Maths =			nullptr;
 	CL_X_Box =				nullptr;
-	CL_Ogre3D_Setup =		nullptr;
+	CL_Ogre =				nullptr;
 
 	hInst = nullptr;
 	MainHwnd = nullptr;
@@ -89,7 +89,7 @@ void CL64_App::InitApp(void)
 	CL_View_3D =			new CL64_View_3D();
 	CL_X_Maths =			new CL64_Lib_Maths();
 	CL_X_Box =				new CX_Box();
-	CL_Ogre3D_Setup =		new CL64_Ogre3D_Setup();
+	CL_Ogre =				new CL64_Ogre3D_Setup();
 
 	Set_Brushes_Fonts();
 }

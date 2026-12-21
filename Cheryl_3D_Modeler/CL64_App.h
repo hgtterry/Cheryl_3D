@@ -48,7 +48,7 @@ public:
 	CL64_View_3D*			CL_View_3D;
 	CL64_Lib_Maths*			CL_X_Maths;
 	CX_Box*					CL_X_Box;
-	CL64_Ogre3D_Setup*		CL_Ogre3D_Setup;
+	CL64_Ogre3D_Setup*		CL_Ogre;
 
 	void InitApp(void);
 	void SetMainWinCentre(void) const;

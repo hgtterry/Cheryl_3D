@@ -17,6 +17,8 @@
 #define IDD_MAP_TOP_RIGHT               131
 #define IDD_MAP_BOTTOM_LEFT             132
 #define IDD_MAP_BOTTOM_RIGHT            133
+#define IDD_DIALOG1                     134
+#define IDD_MAP_RENDER_WINDOW           134
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
 #define IDC_ST_TL_TITLE                 1001
@@ -30,7 +32,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        131
+#define _APS_NEXT_RESOURCE_VALUE        135
 #define _APS_NEXT_COMMAND_VALUE         32771
 #define _APS_NEXT_CONTROL_VALUE         1005
 #define _APS_NEXT_SYMED_VALUE           110

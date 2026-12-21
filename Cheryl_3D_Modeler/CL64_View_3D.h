@@ -34,11 +34,13 @@ public:
 
 	HWND Bottom_Right_Window_Hwnd;
 	HWND Bottom_3D_Banner;
+	HWND RenderWin3D_hWnd;
 
 	ViewVars* VCam_3D;
 
 private:
 	static LRESULT CALLBACK Proc_Bottom_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
+	static LRESULT CALLBACK Proc_3D_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
 };
 
