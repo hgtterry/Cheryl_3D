@@ -36,6 +36,7 @@ CL64_App::CL64_App(void)
 	CL_X_Maths =			nullptr;
 	CL_X_Box =				nullptr;
 	CL_Ogre =				nullptr;
+	CL_ImGui =				nullptr;
 
 	hInst = nullptr;
 	MainHwnd = nullptr;
@@ -91,6 +92,7 @@ void CL64_App::InitApp(void)
 	CL_X_Maths =			new CL64_Lib_Maths();
 	CL_X_Box =				new CX_Box();
 	CL_Ogre =				new CL64_Ogre3D_Setup();
+	CL_ImGui =				new CL64_ImGui();
 
 	Set_Brushes_Fonts();
 }
@@ -129,7 +131,7 @@ void CL64_App::Close_App()
 		App->CL_Ogre->mRoot = NULL;
 	}
 
-	//ImGui::DestroyContext();
+	ImGui::DestroyContext();
 
 	//// Delete Contents of working folder
 	//char mWorld_File_PathAndFile[MAX_PATH];

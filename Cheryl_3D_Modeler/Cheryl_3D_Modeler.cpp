@@ -80,8 +80,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     UpdateWindow(App->MainHwnd);
 
     App->CL_Views_Com->Init_Map_Views();
-    //Sleep(1000);
-
+   
     App->CL_Ogre->Init_3D();
    
     // Set timer for the main window

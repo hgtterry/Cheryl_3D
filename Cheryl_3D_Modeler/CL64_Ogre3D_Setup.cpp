@@ -70,7 +70,7 @@ void CL64_Ogre3D_Setup::Init_3D(void)
 	//App->CL_Gizmos->Init_Gizmos(mSceneMgr);
 
 	// Initialize ImGui
-	//App->CL_ImGui->Init_ImGui();
+	App->CL_ImGui->Init_ImGui();
 }
 
 // *************************************************************************

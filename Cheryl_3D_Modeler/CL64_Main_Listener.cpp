@@ -23,6 +23,7 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
+#include "CL64_App.h"
 #include "CL64_Main_Listener.h"
 
 CL64_Main_Listener::CL64_Main_Listener()
@@ -47,11 +48,11 @@ bool CL64_Main_Listener::frameStarted(const FrameEvent& evt)
 // *************************************************************************
 bool CL64_Main_Listener::frameRenderingQueued(const FrameEvent& evt)
 {
-	/*if (flag_Run_Imgui == true)
+	if (App->CL_ImGui->flag_Imgui_Initialized == true)
 	{
 		Ogre::ImGuiOverlay::NewFrame();
 		App->CL_ImGui->ImGui_Render_Loop();
-	}*/
+	}
 
 	return 1;
 }

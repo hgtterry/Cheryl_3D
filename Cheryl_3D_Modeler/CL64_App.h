@@ -33,6 +33,7 @@ THE SOFTWARE.
 #include "CL64_Lib_Maths.h"
 #include "CX_Box.h"
 #include "CL64_Ogre3D_Setup.h"
+#include "CL64_ImGui.h"
 
 class CL64_App
 {
@@ -49,6 +50,7 @@ public:
 	CL64_Lib_Maths*			CL_X_Maths;
 	CX_Box*					CL_X_Box;
 	CL64_Ogre3D_Setup*		CL_Ogre;
+	CL64_ImGui*				CL_ImGui;
 
 	void InitApp(void);
 	void StartOgre();
