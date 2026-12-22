@@ -63,6 +63,7 @@ public:
 	char App_Directory_FullPath[MAX_PATH];
 
 	bool flag_Debug_App;
+	bool flag_3D_Started;
 
 	HBRUSH AppBackground;
 	HBRUSH DM_Background;

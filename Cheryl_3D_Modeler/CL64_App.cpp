@@ -70,6 +70,7 @@ CL64_App::CL64_App(void)
 	CUR = 0;
 
 	flag_Debug_App = false;
+	flag_3D_Started = false;
 }
 
 CL64_App::~CL64_App(void)

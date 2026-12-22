@@ -40,6 +40,7 @@ public:
 
 	void Init_3D(void);
 	void Initialize_3D_Components();
+	void RenderFrame(int How_Many);
 
 	char Return_Chr[MAX_PATH];
 	Ogre::String mResourcePath;

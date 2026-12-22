@@ -312,3 +312,19 @@ void CL64_Ogre3D_Setup::ReverseBackSlash(char* buf)
 		strcpy(Return_Chr, buf);
 	}
 }
+
+// *************************************************************************
+// *			RenderFrame:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Ogre3D_Setup::RenderFrame(int How_Many)
+{
+	if (App->flag_3D_Started == true)
+	{
+		int Count = 0;
+		while (Count < How_Many)
+		{
+			Ogre::Root::getSingletonPtr()->renderOneFrame();
+			Count++;
+		}
+	}
+}
