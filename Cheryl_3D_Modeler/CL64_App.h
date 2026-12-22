@@ -52,6 +52,7 @@ public:
 
 	void InitApp(void);
 	void StartOgre();
+	void Close_App();
 
 	void SetMainWinCentre(void) const;
 	void Say_Win(const char* Message);

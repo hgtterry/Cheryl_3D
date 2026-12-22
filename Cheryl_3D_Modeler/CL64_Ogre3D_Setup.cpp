@@ -30,6 +30,8 @@ CL64_Ogre3D_Setup::CL64_Ogre3D_Setup(void)
 {
 	RenderHwnd = nullptr;
 
+	Main_Listener = nullptr;
+
 	mRoot = nullptr;
 	mWindow = nullptr;
 	mSceneMgr = nullptr;
@@ -43,6 +45,8 @@ CL64_Ogre3D_Setup::CL64_Ogre3D_Setup(void)
 	mResourcePath = "";
 
 	App_Resource_Group = "App_Resource_Group";
+
+	FPSLock = 16666; // Default 60 FPS
 }
 
 CL64_Ogre3D_Setup::~CL64_Ogre3D_Setup(void)
@@ -266,10 +270,10 @@ void CL64_Ogre3D_Setup::Init_CreateFrameListener(void)
 
 	if (RenderSystemName == "OpenGL Rendering Subsystem")
 	{
-		/*Listener_3D = new CLP_3D_Listener();
-		mRoot->addFrameListener(Listener_3D);
+		Main_Listener = new CL64_Main_Listener();
+		mRoot->addFrameListener(Main_Listener);
 
-		OGL_Listener = new CL64_OGL_Listener();
+		/*OGL_Listener = new CL64_OGL_Listener();
 		mSceneMgr->addRenderQueueListener(OGL_Listener);*/
 	}
 	else
@@ -327,4 +331,52 @@ void CL64_Ogre3D_Setup::RenderFrame(int How_Many)
 			Count++;
 		}
 	}
+}
+
+// *************************************************************************
+// *		Render_Loop_3D:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+bool CL64_Ogre3D_Setup::Render_Loop_3D(void)
+{
+	mRoot->clearEventTimes();
+
+	while (true)
+	{
+
+		MSG  msg;
+		while (PeekMessage(&msg, NULL, 0U, 0U, PM_REMOVE))
+		{
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+		}
+
+		if (mWindow->isClosed()) return false;
+
+		if (FPStimer.getMicroseconds() > FPSLock)
+		{
+			FPStimer.reset();
+
+			//if (flag_Block_Rendering == 0)
+			{
+
+				if (!mRoot->_fireFrameStarted())
+				{
+					return false;
+				}
+
+				if (!mRoot->_updateAllRenderTargets()) // Swap Buffers
+				{
+					return false;
+				}
+
+				if (!mRoot->_fireFrameEnded())
+				{
+					return false;
+				}
+
+			}
+		}
+	}
+
+	return 1;
 }

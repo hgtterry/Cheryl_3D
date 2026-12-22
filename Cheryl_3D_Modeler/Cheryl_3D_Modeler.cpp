@@ -83,8 +83,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     //Sleep(1000);
 
     App->CL_Ogre->Init_3D();
-    App->flag_3D_Started = true;
-    App->CL_Ogre->RenderFrame(5);
+   
+    // Set timer for the main window
+    SetTimer(App->MainHwnd, 1, 100, NULL);
 
     HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CHERYL3DMODELER));
 
@@ -161,22 +162,37 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             case IDM_ABOUT:
                 DialogBox(App->hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
                 break;
-            case IDM_EXIT:
-                DestroyWindow(hWnd);
+            case IDM_EXIT:    
+            {
+                App->Say_Win("Exit");
+
+                if (App->CL_Ogre->Main_Listener->flag_StopOgre == false)
+                {
+                    App->CL_Ogre->Main_Listener->flag_StopOgre = true;
+                }
+
+                PostQuitMessage(0);
                 break;
+            }
+                
             default:
                 return DefWindowProc(hWnd, message, wParam, lParam);
             }
         }
         break;
-    //case WM_PAINT:
-    //    {
-    //        PAINTSTRUCT ps;
-    //        HDC hdc = BeginPaint(hWnd, &ps);
-    //        // TODO: Add any drawing code that uses hdc here...
-    //        EndPaint(hWnd, &ps);
-    //    }
-    //    break;
+
+    case WM_CLOSE:
+    {
+        App->Say_Win("Exit");
+
+        if (App->CL_Ogre->Main_Listener->flag_StopOgre == false)
+        {
+            App->CL_Ogre->Main_Listener->flag_StopOgre = true;
+        }
+
+        PostQuitMessage(0);
+        break;
+    }
 
     case WM_TIMER:
     {

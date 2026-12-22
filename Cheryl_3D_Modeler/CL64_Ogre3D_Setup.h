@@ -28,6 +28,7 @@ THE SOFTWARE.
 #include <OgreImGuiInputListener.h>
 #include "OgreTrays.h"
 #include "SdkSample.h"
+#include "CL64_Main_Listener.h"
 
 using namespace Ogre;
 using namespace OgreBites;
@@ -41,6 +42,7 @@ public:
 	void Init_3D(void);
 	void Initialize_3D_Components();
 	void RenderFrame(int How_Many);
+	bool Render_Loop_3D(void);
 
 	char Return_Chr[MAX_PATH];
 	Ogre::String mResourcePath;
@@ -59,11 +61,13 @@ public:
 	Ogre::OverlaySystem* mOverlaySystem;
 	Ogre::Viewport* vp;
 
-	//CLP_3D_Listener* Listener_3D;
+	CL64_Main_Listener* Main_Listener;
 	//CL64_OGL_Listener* OGL_Listener;
 
 	Ogre::Timer FPStimer;
 	Ogre::Timer Processes_timer;
+
+	int FPSLock; // FPS Lock Setable (60 FPS Default)
 
 	HWND RenderHwnd;
 

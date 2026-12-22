@@ -100,48 +100,47 @@ void CL64_App::InitApp(void)
 // *************************************************************************
 void CL64_App::StartOgre()
 {
-	////KillTimer(App->MainHwnd, 1);
+	KillTimer(App->MainHwnd, 1);
 
 	//Sleep(100);
 
 	////EndDialog(App->ViewPLeaseWait, LOWORD(0));
 
-	////App->flag_3D_Started = true;
+	App->flag_3D_Started = true;
 
-	////App->CL_Ogre->RenderFrame(5);
+	App->CL_Ogre->RenderFrame(5);
 
-	//if (App->CL_Libs->CL_Preference->flag_OpenLastFile)
-	//{
-	//	// Compare the last opened file with "New_Room.mtf"
-	//	if (strcmp(App->CL_Libs->CL_Preference->Prefs_Last_PathAndFile, "None") != 0)
-	//	{
-	//		strcpy(App->CL_File->PathFileName_3dt, App->CL_Libs->CL_Preference->Prefs_Last_PathAndFile);
-	//		strcpy(App->CL_File->FileName_3dt, App->CL_Libs->CL_Preference->Prefs_Last_JustFileName);
+	App->CL_Ogre->Render_Loop_3D();
 
-	//		// Initiate the loading process
-	//		App->CL_File->Start_Load(false);
-	//		App->CL_Editor_Control->Set_Map_Editor_Startup();
-	//		App->CL_Views_Com->Show_Grids(true);
+	Close_App();
 
-	//	}
-	//}
-	//else
-	//{
-	//	App->CL_Editor_Control->Set_Map_Editor_Startup();
-	//	App->CL_Editor_Control->Set_Map_Editor_New();
-	//}
+	SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, TRUE, NULL, TRUE);
+	PostQuitMessage(0);
+}
 
-	//ShowWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd, SW_SHOWNORMAL);
-	//App->CL_Editor_Control->flag_Scene_Editor_Active = true;
-	//App->CL_Editor_Control->flag_Map_Editor_Active = false;
-	//App->CL_Views_Com->Selected_Window = Enums::Selected_Map_View_3D;
+// *************************************************************************
+// *				Close_App:- Terry and Hazel Flanigan 2026     	  	   *
+// *************************************************************************
+void CL64_App::Close_App()
+{
+	if (App->CL_Ogre->mRoot)
+	{
+		delete App->CL_Ogre->mRoot;
+		App->CL_Ogre->mRoot = NULL;
+	}
 
-	//App->CL_Ogre->Render_Loop_3D();
+	//ImGui::DestroyContext();
 
-	//App->CL_Cheryl_3D->Close_App();
+	//// Delete Contents of working folder
+	//char mWorld_File_PathAndFile[MAX_PATH];
+	//strcpy(mWorld_File_PathAndFile, App->App_Directory_FullPath);
+	//strcat(mWorld_File_PathAndFile, "\\");
+	//strcat(mWorld_File_PathAndFile, "Data");
+	//strcat(mWorld_File_PathAndFile, "\\");
+	//strcat(mWorld_File_PathAndFile, "World_Test");
+	//App->CL_Utilities->Delete_Folder_Contents(mWorld_File_PathAndFile);
 
-	//SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, TRUE, NULL, TRUE);
-	//PostQuitMessage(0);
+	PostQuitMessage(0);
 }
 
 // *************************************************************************
