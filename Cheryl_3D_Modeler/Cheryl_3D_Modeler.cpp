@@ -38,6 +38,8 @@ BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
+bool Block_Call = false;
+
 CL64_App* App = NULL;
 
 // *************************************************************************
@@ -175,6 +177,23 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     //        EndPaint(hWnd, &ps);
     //    }
     //    break;
+
+    case WM_TIMER:
+    {
+        if (wParam == 1)
+        {
+            if (App->flag_3D_Started == false)
+            {
+                if (Block_Call == false)
+                {
+                    Block_Call = true;
+                    App->StartOgre();
+                }
+            }
+        }
+
+        break;
+    }
 
     case WM_DESTROY:
         PostQuitMessage(0);
