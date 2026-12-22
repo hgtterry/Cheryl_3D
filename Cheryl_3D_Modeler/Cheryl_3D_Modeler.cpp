@@ -80,6 +80,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     App->CL_Views_Com->Init_Map_Views();
     //Sleep(1000);
 
+    App->CL_Ogre->Init_3D();
+
     HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CHERYL3DMODELER));
 
     MSG msg;

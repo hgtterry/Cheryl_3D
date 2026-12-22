@@ -95,6 +95,55 @@ void CL64_App::InitApp(void)
 }
 
 // *************************************************************************
+// *				StartOgre:- Terry and Hazel Flanigan 2026     	 	   *
+// *************************************************************************
+void CL64_App::StartOgre()
+{
+	////KillTimer(App->MainHwnd, 1);
+
+	//Sleep(100);
+
+	////EndDialog(App->ViewPLeaseWait, LOWORD(0));
+
+	////App->flag_3D_Started = true;
+
+	////App->CL_Ogre->RenderFrame(5);
+
+	//if (App->CL_Libs->CL_Preference->flag_OpenLastFile)
+	//{
+	//	// Compare the last opened file with "New_Room.mtf"
+	//	if (strcmp(App->CL_Libs->CL_Preference->Prefs_Last_PathAndFile, "None") != 0)
+	//	{
+	//		strcpy(App->CL_File->PathFileName_3dt, App->CL_Libs->CL_Preference->Prefs_Last_PathAndFile);
+	//		strcpy(App->CL_File->FileName_3dt, App->CL_Libs->CL_Preference->Prefs_Last_JustFileName);
+
+	//		// Initiate the loading process
+	//		App->CL_File->Start_Load(false);
+	//		App->CL_Editor_Control->Set_Map_Editor_Startup();
+	//		App->CL_Views_Com->Show_Grids(true);
+
+	//	}
+	//}
+	//else
+	//{
+	//	App->CL_Editor_Control->Set_Map_Editor_Startup();
+	//	App->CL_Editor_Control->Set_Map_Editor_New();
+	//}
+
+	//ShowWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd, SW_SHOWNORMAL);
+	//App->CL_Editor_Control->flag_Scene_Editor_Active = true;
+	//App->CL_Editor_Control->flag_Map_Editor_Active = false;
+	//App->CL_Views_Com->Selected_Window = Enums::Selected_Map_View_3D;
+
+	//App->CL_Ogre->Render_Loop_3D();
+
+	//App->CL_Cheryl_3D->Close_App();
+
+	//SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, TRUE, NULL, TRUE);
+	//PostQuitMessage(0);
+}
+
+// *************************************************************************
 // *		Set_Brushes_Fonts:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_App::Set_Brushes_Fonts(void)

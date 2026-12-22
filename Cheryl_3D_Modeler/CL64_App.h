@@ -51,6 +51,8 @@ public:
 	CL64_Ogre3D_Setup*		CL_Ogre;
 
 	void InitApp(void);
+	void StartOgre();
+
 	void SetMainWinCentre(void) const;
 	void Say_Win(const char* Message);
 	void Set_Brushes_Fonts(void);
