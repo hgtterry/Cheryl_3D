@@ -477,6 +477,13 @@ void CL64_ImGui_System_Data::Data_Camera(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_Editor(void)
 {
+	ImGui::Text("Reset Views:");
+	ImGui::SameLine();
+	if (ImGui::Button(" Reset ", ImVec2(100, 0)))
+	{
+		App->CL_Views_Com->Reset_Views_All();
+	}
+
 	/*char Buff[MAX_PATH];
 
 	switch (App->CL_Editor_Control->Editor_Mode) 

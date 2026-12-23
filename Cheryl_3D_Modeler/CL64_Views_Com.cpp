@@ -379,7 +379,7 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 }
 
 // *************************************************************************
-// *				Create_Views:- Terry Mo and Hazel 2026				   *
+// *			Create_Views:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_Views_Com::Create_Views()
 {
@@ -397,7 +397,7 @@ void CL64_Views_Com::Create_Views()
 }
 
 // *************************************************************************
-// *	  			Init_Views:- Terry Mo and Hazel 2025				   *
+// *	  		Init_Views:- Terry and Hazel Flanigan 2026				   *
 // *************************************************************************
 void CL64_Views_Com::Init_Views(int View)
 {
@@ -451,7 +451,7 @@ void CL64_Views_Com::Init_Views(int View)
 }
 
 // *************************************************************************
-// *	  		Reset_Views_All:- Terry Mo and Hazel 2026				   *
+// *	  		Reset_Views_All:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_Views_Com::Reset_Views_All()
 {
@@ -513,7 +513,7 @@ void CL64_Views_Com::Reset_Views_All()
 }
 
 // *************************************************************************
-// *			Resize_Windows:- Terry Mo and Hazel 2025				   *
+// *			Resize_Windows:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 {
@@ -571,7 +571,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 }
 
 // *************************************************************************
-// *	  		Set_Selected_View:- Terry Mo and Hazel 2025				   *
+// *	  		Set_Selected_View:- Terry and Hazel Flanigan 2026		   *
 // *************************************************************************
 void CL64_Views_Com::Set_Selected_View(int Selected_View)
 {

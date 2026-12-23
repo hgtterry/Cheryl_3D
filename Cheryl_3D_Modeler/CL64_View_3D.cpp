@@ -165,7 +165,7 @@ void CL64_View_3D::Set_VCam_3D_Defaults()
 }
 
 // *************************************************************************
-// *			Proc_3D_Window:- Terry Mo and Hazel 2026	 			   *
+// *			Proc_3D_Window:- Terry and Hazel Flanigan 2026	 		   *
 // *************************************************************************
 LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
