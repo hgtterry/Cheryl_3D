@@ -158,6 +158,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             // Parse the menu selections:
             switch (wmId)
             {
+            case ID_SYSTEMDATA:
+            {
+                App->CL_ImGui_System_Data->Start_Ogre_Window();
+                return 1;
+            }
+
             case IDM_ABOUT:
                 DialogBox(App->hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
                 break;
