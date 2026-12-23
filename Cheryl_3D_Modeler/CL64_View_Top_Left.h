@@ -31,7 +31,6 @@ public:
 	~CL64_View_Top_Left();
 
 	void Create_Top_Left_Window();
-	void Set_VCam_TL_Defaults();
 	void Draw_Screen_TL(HWND hwnd);
 
 	float m_GridSize;
@@ -52,5 +51,6 @@ public:
 private:
 	static LRESULT CALLBACK Proc_Top_Left_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
+	void Set_VCam_TL_Defaults();
 };
 

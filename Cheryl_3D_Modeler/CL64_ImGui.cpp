@@ -87,7 +87,7 @@ void CL64_ImGui::Init_ImGui(void)
 }
 
 // *************************************************************************
-// *			Load_Font:- Terry and Hazel Flanigan 2025				   *
+// *			Load_Font:- Terry and Hazel Flanigan 2026				   *
 // *************************************************************************
 void CL64_ImGui::Load_Font(void)
 {
@@ -102,7 +102,7 @@ void CL64_ImGui::Load_Font(void)
 }
 
 // *************************************************************************
-// *	  	ImGui_Set_Colours:- Terry and Hazel Flanigan 2025			   *
+// *	  	ImGui_Set_Colours:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_ImGui::ImGui_Set_Colours(void)
 {
@@ -178,7 +178,7 @@ void CL64_ImGui::ImGui_Render_Loop(void)
 }
 
 // *************************************************************************
-// *				ImGui_FPS:- Terry and Hazel Flanigan 2024			   *
+// *				ImGui_FPS:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_ImGui::ImGui_FPS(void)
 {

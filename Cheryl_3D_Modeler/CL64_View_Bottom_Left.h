@@ -30,7 +30,6 @@ public:
 	~CL64_View_Bottom_Left();
 
 	void Create_Bottom_Left_Window();
-	void Set_VCam_BL_Defaults();
 	void Draw_Screen_BL(HWND hwnd);
 
 	float m_GridSize;
@@ -51,5 +50,6 @@ public:
 private:
 	static LRESULT CALLBACK Proc_Bottom_Left_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
+	void Set_VCam_BL_Defaults();
 };
 

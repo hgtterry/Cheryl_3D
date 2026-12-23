@@ -40,11 +40,9 @@ public:
 	~CL64_Ogre3D_Setup(void);
 
 	void Init_3D(void);
-	void Initialize_3D_Components();
 	void RenderFrame(int How_Many);
 	bool Render_Loop_3D(void);
 
-	char Return_Chr[MAX_PATH];
 	Ogre::String mResourcePath;
 
 	Ogre::String App_Resource_Group;		// App Resource Group
@@ -64,14 +62,13 @@ public:
 	CL64_Main_Listener* Main_Listener;
 	//CL64_OGL_Listener* OGL_Listener;
 
-	Ogre::Timer FPStimer;
-	Ogre::Timer Processes_timer;
-
 	int FPSLock; // FPS Lock Setable (60 FPS Default)
 
 	HWND RenderHwnd;
 
 private:
+	void Initialize_3D_Components();
+
 	void Init_CreateRoot(void);
 	void Init_Load_Resources();
 	void Init_Configure(void);
@@ -81,5 +78,9 @@ private:
 	void Init_Resources(void);
 	void Init_CreateFrameListener(void);
 	void ReverseBackSlash(char* buf);
+
+	char Return_Chr[MAX_PATH];
+
+	Ogre::Timer FPStimer;
 };
 

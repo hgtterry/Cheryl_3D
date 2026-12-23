@@ -39,7 +39,7 @@ enum System_Page
 
 CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 {
-	Selected_System_Page = System_Page_Prefs;
+	Selected_System_Page = System_Page_Grids;
 	flag_Dark_Mode = false;
 
 	flag_System_Viewer_Active = false;
@@ -61,7 +61,7 @@ CL64_ImGui_System_Data::~CL64_ImGui_System_Data()
 }
 
 // *************************************************************************
-// *			Start_Ogre_Window:- Terry Mo and Hazel  2025			   *
+// *			Start_Ogre_Window:- Terry and Hazel Flanigan 2026		   *
 // *************************************************************************
 void CL64_ImGui_System_Data::Start_Ogre_Window()
 {
@@ -76,7 +76,7 @@ void CL64_ImGui_System_Data::Start_Ogre_Window()
 }
 
 // *************************************************************************
-// *		  Proc_Ogre_Dialog:- Terry and Hazel Flanigan 2025			   *
+// *		  Proc_Ogre_Dialog:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 LRESULT CALLBACK CL64_ImGui_System_Data::Proc_Ogre_Dialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {

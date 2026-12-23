@@ -160,7 +160,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             {
             case ID_SYSTEMDATA:
             {
-                App->CL_ImGui_System_Data->Start_Ogre_Window();
+                if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)
+                {
+                    App->CL_ImGui_System_Data->Start_Ogre_Window();
+                }
+                else
+                {
+
+                }
+
                 return 1;
             }
 

@@ -30,17 +30,16 @@ public:
 	~CL64_ImGui();
 
 	void Init_ImGui(void);
-	void Load_Font(void);
-	void ImGui_Set_Colours(void);
 	void ImGui_Render_Loop(void);
 
-	OgreBites::ApplicationContextBase* Base;
-	Ogre::ImGuiOverlay* imguiOverlay;
-
 	bool flag_Imgui_Initialized;
+
 	bool flag_Show_FPS;
 
 private:
+
+	void Load_Font(void);
+	void ImGui_Set_Colours(void);
 
 	void ImGui_FPS(void);
 
@@ -52,5 +51,8 @@ private:
 	ImFont* font2;
 	ImFont* font3;
 	ImFont* fontDroid;
+
+	OgreBites::ApplicationContextBase* Base;
+	Ogre::ImGuiOverlay* imguiOverlay;
 };
 

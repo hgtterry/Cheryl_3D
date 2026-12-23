@@ -60,8 +60,7 @@ public:
 
 	void SetMainWinCentre(void) const;
 	void Say_Win(const char* Message);
-	void Set_Brushes_Fonts(void);
-
+	
 	HINSTANCE hInst;
 	HWND MainHwnd;
 
@@ -95,6 +94,9 @@ public:
 	HFONT Font_Banner;
 
 	HCURSOR CUR;
+
+private:
+	void Set_Brushes_Fonts(void);
 };
 
 extern CL64_App* App;

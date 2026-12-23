@@ -30,7 +30,6 @@ public:
 	~CL64_View_Top_Right();
 
 	void Create_Top_Right_Window();
-	void Set_VCam_TR_Defaults();
 	void Draw_Screen_TR(HWND hwnd);
 
 	HWND Top_Right_Window_Hwnd;
@@ -54,5 +53,6 @@ public:
 private:
 	static LRESULT CALLBACK Proc_Top_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
+	void Set_VCam_TR_Defaults();
 };
 

@@ -32,11 +32,12 @@ public:
 	CL64_Main_Listener();
 	~CL64_Main_Listener();
 
+	bool flag_StopOgre;
+	bool flag_Run_Imgui;
+
+private:
 	bool frameStarted(const FrameEvent& evt);
 	bool frameEnded(const FrameEvent& evt);
 	bool frameRenderingQueued(const FrameEvent& evt);
-
-	bool flag_StopOgre;
-	bool flag_Run_Imgui;
 };
 
