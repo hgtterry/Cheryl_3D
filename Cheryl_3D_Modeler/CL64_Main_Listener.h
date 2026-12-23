@@ -37,5 +37,6 @@ public:
 	bool frameRenderingQueued(const FrameEvent& evt);
 
 	bool flag_StopOgre;
+	bool flag_Run_Imgui;
 };
 

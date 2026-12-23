@@ -29,6 +29,7 @@ THE SOFTWARE.
 CL64_Main_Listener::CL64_Main_Listener()
 {
 	flag_StopOgre = false;
+	flag_Run_Imgui = true;
 }
 
 CL64_Main_Listener::~CL64_Main_Listener()
@@ -48,7 +49,7 @@ bool CL64_Main_Listener::frameStarted(const FrameEvent& evt)
 // *************************************************************************
 bool CL64_Main_Listener::frameRenderingQueued(const FrameEvent& evt)
 {
-	if (App->CL_ImGui->flag_Imgui_Initialized == true)
+	if (App->CL_ImGui->flag_Imgui_Initialized == true && flag_Run_Imgui == true)
 	{
 		Ogre::ImGuiOverlay::NewFrame();
 		App->CL_ImGui->ImGui_Render_Loop();

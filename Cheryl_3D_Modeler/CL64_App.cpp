@@ -37,6 +37,7 @@ CL64_App::CL64_App(void)
 	CL_X_Box =				nullptr;
 	CL_Ogre =				nullptr;
 	CL_ImGui =				nullptr;
+	CL_ImGui_System_Data =	nullptr;
 
 	hInst = nullptr;
 	MainHwnd = nullptr;
@@ -93,6 +94,7 @@ void CL64_App::InitApp(void)
 	CL_X_Box =				new CX_Box();
 	CL_Ogre =				new CL64_Ogre3D_Setup();
 	CL_ImGui =				new CL64_ImGui();
+	CL_ImGui_System_Data =	new CL64_ImGui_System_Data();
 
 	Set_Brushes_Fonts();
 }
