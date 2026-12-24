@@ -30,6 +30,25 @@ CL64_Main_Listener::CL64_Main_Listener()
 {
 	mCamNode = App->CL_Ogre->camNode;
 
+	Wheel = 0;
+	mMoveSensitivity = 50;
+	mTranslateVector = Ogre::Vector3::ZERO;
+	mMoveScale = 0;
+	mMoveSensitivityMouse = 50;
+
+	flag_LeftMouseDown = false;
+	flag_RightMouseDown = false;
+
+	Pl_Cent500X = App->CursorPosX;
+	Pl_Cent500Y = App->CursorPosY;
+
+	Pl_DeltaMouse = 0;
+	Pl_MouseX = 0;
+	Pl_MouseY = 0;
+
+	mRotX = 0;
+	mRotY = 0;
+
 	flag_StopOgre = false;
 	flag_Run_Imgui = true;
 }

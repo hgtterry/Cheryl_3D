@@ -7,7 +7,5 @@ public:
 
 	void Load_Test_Model();
 
-	Ogre::Entity* Test_Ent;
-	Ogre::SceneNode* Test_Node;
 };
 

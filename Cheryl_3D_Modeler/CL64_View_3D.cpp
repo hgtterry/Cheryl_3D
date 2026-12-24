@@ -222,7 +222,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 	//	return 1;
 	//}
 
-	/*case WM_MOUSEMOVE:
+	case WM_MOUSEMOVE:
 	{
 		POINT pos;
 		GetCursorPos(&pos);
@@ -238,7 +238,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 		SetFocus(App->CL_View_3D->RenderWin3D_hWnd);
 
 		return 1;
-	}*/
+	}
 
 	// Left Mouse Down
 	case WM_LBUTTONDOWN:
@@ -254,7 +254,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 			p_Views_Com->Update_Banners();
 		}
 
-		/*if (App->CL_ImGui_System_Data->flag_Show_System_Data == false)
+		if (App->CL_ImGui_System_Data->flag_Show_System_Data == false)
 		{
 			ImGuiIO& io = ImGui::GetIO();
 			io.MouseDown[0] = true;
@@ -262,7 +262,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 		if (App->flag_3D_Started == true)
 		{
-			if (App->flag_Block_Mouse_Buttons == false)
+			//if (App->flag_Block_Mouse_Buttons == false)
 			{
 				if (App->CL_ImGui_System_Data->flag_Show_System_Data == true)
 				{
@@ -273,15 +273,15 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 					GetCursorPos(&p);
 					App->CursorPosX = p.x;
 					App->CursorPosY = p.y;
-					App->CL_Ogre->Listener_3D->Pl_Cent500X = p.x;
-					App->CL_Ogre->Listener_3D->Pl_Cent500Y = p.y;
+					App->CL_Ogre->Main_Listener->Pl_Cent500X = p.x;
+					App->CL_Ogre->Main_Listener->Pl_Cent500Y = p.y;
 
 					SetCapture(App->CL_View_3D->RenderWin3D_hWnd);
 					SetCursorPos(App->CursorPosX, App->CursorPosY);
-					App->CL_Ogre->Listener_3D->flag_LeftMouseDown = true;
+					App->CL_Ogre->Main_Listener->flag_LeftMouseDown = true;
 					App->CUR = SetCursor(NULL);
 
-					App->CL_Camera->Camera_Save_Location();
+					//App->CL_Camera->Camera_Save_Location();
 
 					return 1;
 				}
@@ -295,63 +295,63 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 					GetCursorPos(&p);
 					App->CursorPosX = p.x;
 					App->CursorPosY = p.y;
-					App->CL_Ogre->Listener_3D->Pl_Cent500X = p.x;
-					App->CL_Ogre->Listener_3D->Pl_Cent500Y = p.y;
+					App->CL_Ogre->Main_Listener->Pl_Cent500X = p.x;
+					App->CL_Ogre->Main_Listener->Pl_Cent500Y = p.y;
 
 					SetCapture(App->CL_View_3D->RenderWin3D_hWnd);
 					SetCursorPos(App->CursorPosX, App->CursorPosY);
-					App->CL_Ogre->Listener_3D->flag_LeftMouseDown = true;
+					App->CL_Ogre->Main_Listener->flag_LeftMouseDown = true;
 					App->CUR = SetCursor(NULL);
 
-					App->CL_Camera->Camera_Save_Location();
+					//App->CL_Camera->Camera_Save_Location();
 
 				}
 			}
-		}*/
+		}
 
 		return 1;
 	}
 
 	// Left Mouse Up
-	//case WM_LBUTTONUP:
-	//{
-	//	if (App->CL_ImGui_System_Data->flag_Show_System_Data == false)
-	//	{
-	//		ImGuiIO& io = ImGui::GetIO();
-	//		io.MouseDown[0] = false;
-	//	}
+	case WM_LBUTTONUP:
+	{
+		if (App->CL_ImGui_System_Data->flag_Show_System_Data == false)
+		{
+			ImGuiIO& io = ImGui::GetIO();
+			io.MouseDown[0] = false;
+		}
 
-	//	if (App->flag_3D_Started == true)
-	//	{
-	//		if (App->flag_Block_Mouse_Buttons == 0)
-	//		{
-	//			ReleaseCapture();
-	//			App->CL_Ogre->Listener_3D->flag_LeftMouseDown = 0;
-	//			SetCursor(App->CUR);
-	//			App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
+		if (App->flag_3D_Started == true)
+		{
+			//if (App->flag_Block_Mouse_Buttons == 0)
+			{
+				ReleaseCapture();
+				App->CL_Ogre->Main_Listener->flag_LeftMouseDown = 0;
+				SetCursor(App->CUR);
+				//App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
 
-	//			Ogre::Quaternion cameraRotation = App->CL_Ogre->camNode->getOrientation();
+				Ogre::Quaternion cameraRotation = App->CL_Ogre->camNode->getOrientation();
 
-	//			int cameraComparison = App->CL_X_Maths->Ogre_Quaternion_Compare(&cameraRotation, &App->CL_Camera->Saved_Rotation, 0);
+				//int cameraComparison = App->CL_X_Maths->Ogre_Quaternion_Compare(&cameraRotation, &App->CL_Camera->Saved_Rotation, 0);
 
-	//			// If Mouse has not moved select Brush and Face
-	//			if (cameraComparison == 1)
-	//			{
-	//				/*if (App->CL_Editor_Control->flag_PreviewMode_Active == 0 && App->CL_Editor_Control->flag_Scene_Editor_Active == 0)
-	//				{
-	//					if (KEYDOWN(VK_CONTROL) == true)
-	//					{
-	//						App->CL_Picking->Mouse_Pick_Entity(false);
-	//					}
-	//				}*/
-	//			}
+				// If Mouse has not moved select Brush and Face
+				//if (cameraComparison == 1)
+				{
+					/*if (App->CL_Editor_Control->flag_PreviewMode_Active == 0 && App->CL_Editor_Control->flag_Scene_Editor_Active == 0)
+					{
+						if (KEYDOWN(VK_CONTROL) == true)
+						{
+							App->CL_Picking->Mouse_Pick_Entity(false);
+						}
+					}*/
+				}
 
-	//			return 1;
-	//		}
-	//	}
+				return 1;
+			}
+		}
 
-	//	return 1;
-	//}
+		return 1;
+	}
 
 	// Right Mouse Down
 	case WM_RBUTTONDOWN:
@@ -366,9 +366,9 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 			Views_Com->Update_Banners();
 		}
 
-		/*if (App->flag_3D_Started == true)
+		if (App->flag_3D_Started == true)
 		{
-			if (App->flag_Block_Mouse_Buttons == 0)
+			//if (App->flag_Block_Mouse_Buttons == 0)
 			{
 				POINT cursorPosition;
 				GetCursorPos(&cursorPosition);
@@ -376,37 +376,37 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 				App->CursorPosX = cursorPosition.x;
 				App->CursorPosY = cursorPosition.y;
 
-				auto& listener = App->CL_Ogre->Listener_3D;
+				auto& listener = App->CL_Ogre->Main_Listener;
 				listener->Pl_Cent500X = cursorPosition.x;
 				listener->Pl_Cent500Y = cursorPosition.y;
 
 				SetCapture(App->CL_View_3D->RenderWin3D_hWnd);
 				SetCursorPos(App->CursorPosX, App->CursorPosY);
 
-				listener->flag_RightMouseDown = 1;
+				listener->flag_RightMouseDown = true;
 				App->CUR = SetCursor(NULL);
 
-				App->CL_Camera->Camera_Save_Location();
+				//App->CL_Camera->Camera_Save_Location();
 
 				return 1;
 			}
-		}*/
+		}
 
 		return 1;
 	}
 
 	// Right Mouse Up
-	/*case WM_RBUTTONUP:
+	case WM_RBUTTONUP:
 	{
 		if (App->flag_3D_Started == true)
 		{
-			if (App->flag_Block_Mouse_Buttons == 0)
+			//if (App->flag_Block_Mouse_Buttons == 0)
 			{
 				ReleaseCapture();
-				App->CL_Ogre->Listener_3D->flag_RightMouseDown = 0;
+				App->CL_Ogre->Main_Listener->flag_RightMouseDown = false;
 				SetCursor(App->CUR);
 
-				if (GetAsyncKeyState(VK_CONTROL) < 0)
+				/*if (GetAsyncKeyState(VK_CONTROL) < 0)
 				{
 					App->CL_Picking->Mouse_Pick_Entity(true);
 					int index = App->CL_TXL_Editor->GetIndex_From_FileName(App->CL_Picking->m_Texture_FileName);
@@ -420,8 +420,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 						}
 					}
 				}
-				else
-				{
+				else*/
+				/*{
 					bool isSceneEditorActive = App->CL_Editor_Control->flag_Scene_Editor_Active == 1;
 					bool isPreviewModeRunning = false;
 
@@ -442,15 +442,15 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 							Views_Com->Context_3D_Menu(hDlg);
 						}
 					}
-				}
+				}*/
 
-				App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
+				//App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
 				return 1;
 			}
 		}
 
 		return 1;
-	}*/
+	}
 	}
 
 	return FALSE;

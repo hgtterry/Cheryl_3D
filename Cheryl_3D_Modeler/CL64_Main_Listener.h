@@ -32,6 +32,12 @@ public:
 	CL64_Main_Listener();
 	~CL64_Main_Listener();
 
+	long Pl_Cent500X;
+	long Pl_Cent500Y;
+
+	bool flag_LeftMouseDown;
+	bool flag_RightMouseDown;
+
 	bool flag_StopOgre;
 	bool flag_Run_Imgui;
 
@@ -58,15 +64,10 @@ private:
 
 	int	Wheel;
 
-	bool flag_LeftMouseDown;
-	bool flag_RightMouseDown;
-
 	POINT Mouse_point;
 	int	Pl_MouseX;
 	int	Pl_MouseY;
 
-	long Pl_Cent500X;
-	long Pl_Cent500Y;
 	float Pl_DeltaMouse;
 };
 
