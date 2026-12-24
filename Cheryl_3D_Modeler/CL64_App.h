@@ -35,6 +35,7 @@ THE SOFTWARE.
 #include "CL64_Ogre3D_Setup.h"
 #include "CL64_ImGui.h"
 #include "CL64_ImGui_System_Data.h"
+#include "CL64_Model.h"
 
 #include "CL64_Test.h"
 
@@ -57,6 +58,7 @@ public:
 	CL64_ImGui*				CL_ImGui;
 	CL64_ImGui_System_Data* CL_ImGui_System_Data;
 	CL64_Test*				CL_Test;
+	CL64_Model*				CL_Model;
 
 	void InitApp(void);
 	void StartOgre();
@@ -73,6 +75,9 @@ public:
 
 	bool flag_Debug_App;
 	bool flag_3D_Started;
+
+	int CursorPosX;
+	int CursorPosY;
 
 	HBRUSH AppBackground;
 	HBRUSH DM_Background;

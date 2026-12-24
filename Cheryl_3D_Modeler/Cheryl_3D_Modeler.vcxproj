@@ -152,6 +152,7 @@
     <ClInclude Include="CL64_ImGui_System_Data.h" />
     <ClInclude Include="CL64_Lib_Maths.h" />
     <ClInclude Include="CL64_Main_Listener.h" />
+    <ClInclude Include="CL64_Model.h" />
     <ClInclude Include="CL64_Ogre3D_Setup.h" />
     <ClInclude Include="CL64_Render_Map.h" />
     <ClInclude Include="CL64_Test.h" />
@@ -173,6 +174,7 @@
     <ClCompile Include="CL64_ImGui_System_Data.cpp" />
     <ClCompile Include="CL64_Lib_Maths.cpp" />
     <ClCompile Include="CL64_Main_Listener.cpp" />
+    <ClCompile Include="CL64_Model.cpp" />
     <ClCompile Include="CL64_Ogre3D_Setup.cpp" />
     <ClCompile Include="CL64_Render_Map.cpp" />
     <ClCompile Include="CL64_Test.cpp" />

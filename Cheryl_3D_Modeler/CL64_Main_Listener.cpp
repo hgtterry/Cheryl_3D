@@ -28,6 +28,8 @@ THE SOFTWARE.
 
 CL64_Main_Listener::CL64_Main_Listener()
 {
+	mCamNode = App->CL_Ogre->camNode;
+
 	flag_StopOgre = false;
 	flag_Run_Imgui = true;
 }
@@ -55,6 +57,8 @@ bool CL64_Main_Listener::frameRenderingQueued(const FrameEvent& evt)
 		App->CL_ImGui->ImGui_Render_Loop();
 	}
 
+	Camera_Mode_Model(evt.timeSinceLastFrame);
+
 	return 1;
 }
 
@@ -70,4 +74,160 @@ bool CL64_Main_Listener::frameEnded(const FrameEvent& evt)
 	}
 
 	return true;
+}
+
+// *************************************************************************
+// *		Camera_Mode_Model:- Terry and Hazel Flanigan 2026 			   *
+// *************************************************************************
+void CL64_Main_Listener::Camera_Mode_Model(float DeltaTime)
+{
+	mRotX = 0;
+	mRotY = 0;
+
+	mTranslateVector = Ogre::Vector3::ZERO;
+
+	mMoveScale = mMoveSensitivity * DeltaTime;
+
+	// Mouse Wheel Zoom
+	if (Wheel < 0) // Mouse Wheel Forward
+	{
+		//mTranslateVector.z = -mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
+	}
+	else if (Wheel > 0) // Mouse Wheel Back
+	{
+		//mTranslateVector.z = mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
+	}
+
+	//App->CL_Keyboard->Keyboard_Mode_Model(DeltaTime);
+
+	// Left Mouse
+	if (flag_LeftMouseDown == 1 && flag_RightMouseDown == 0)
+	{
+		Capture_LeftMouse_Model();
+	}
+
+	// Right Mouse
+	if (flag_LeftMouseDown == 0 && flag_RightMouseDown == 1)
+	{
+		Capture_RightMouse_Model();
+	}
+
+	MoveCamera();
+}
+
+// *************************************************************************
+// *		Capture_LeftMouse_Model:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Main_Listener::Capture_LeftMouse_Model(void)
+{
+
+	GetCursorPos(&Mouse_point);
+
+	Pl_MouseX = static_cast<int>(Mouse_point.x);
+	Pl_MouseY = static_cast<int>(Mouse_point.y);
+
+	// Calculate mouse movement delta
+	auto calculateMouseDelta = [&](int mousePos, int centerPos)
+		{
+			return static_cast<float>(mousePos - centerPos);
+		};
+
+	// Handle horizontal movement[Left Right]
+	if (std::abs(Pl_MouseX - Pl_Cent500X) > 2)
+	{
+		Pl_DeltaMouse = calculateMouseDelta(Pl_MouseX, Pl_Cent500X);
+		float yawAmount = Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2;
+
+		//App->CL_Gizmos->Grid_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
+		//App->CL_Gizmos->Hair_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
+		//App->CL_Ogre->OGL_Listener->RZ = App->CL_Ogre->OGL_Listener->RZ + (Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2);
+
+		/*if (App->CL_Mesh_Mgr->World_Node)
+		{
+			App->CL_Mesh_Mgr->World_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
+
+		}*/
+
+		//if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
+		{
+			App->CL_Model->Imported_Ogre_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
+		}
+
+		SetCursorPos(App->CursorPosX, App->CursorPosY);
+	}
+
+	// Handle vertical movement [ Up Down ]
+	if (std::abs(Pl_MouseY - Pl_Cent500Y) > 2)
+	{
+		Pl_DeltaMouse = calculateMouseDelta(Pl_MouseY, Pl_Cent500Y);
+		float pitchAmount = Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2;
+
+		//App->CL_Gizmos->Grid_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
+		//App->CL_Gizmos->Hair_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
+		//App->CL_Ogre->OGL_Listener->RX = App->CL_Ogre->OGL_Listener->RX + (Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2);
+
+		/*if (App->CL_Mesh_Mgr->World_Node)
+		{
+			App->CL_Mesh_Mgr->World_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
+		}*/
+
+		//if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
+		{
+			App->CL_Model->Imported_Ogre_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
+		}
+
+		SetCursorPos(App->CursorPosX, App->CursorPosY);
+	}
+}
+
+// *************************************************************************
+// *	Capture_RightMouse_Model:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Main_Listener::Capture_RightMouse_Model(void)
+{
+	GetCursorPos(&Mouse_point);
+
+	Pl_MouseX = static_cast<int>(Mouse_point.x);
+	Pl_MouseY = static_cast<int>(Mouse_point.y);
+
+	// Calculate mouse movement delta
+	auto calculateMouseDelta = [&](int mousePos, int centerPos)
+		{
+			return static_cast<float>(mousePos - centerPos);
+		};
+
+	// Handle horizontal movement [ Left Right ]
+	long delta = Pl_MouseX - Pl_Cent500X;
+
+	if (std::abs(delta) > 2) // Check if the movement is significant
+	{
+		Pl_DeltaMouse = static_cast<float>(std::abs(delta));
+		mTranslateVector.x = (delta < 0 ? Pl_DeltaMouse : -Pl_DeltaMouse) * (mMoveSensitivityMouse / 1000);
+		SetCursorPos(App->CursorPosX, App->CursorPosY);
+	}
+
+	// Handle vertical movement [ Up Down ]
+	delta = Pl_Cent500Y - Pl_MouseY;
+
+	if (std::abs(delta) > 2) // Check if the movement is significant
+	{
+		Pl_DeltaMouse = static_cast<float>(std::abs(delta));
+		Ogre::Real rate = Pl_DeltaMouse * (mMoveSensitivityMouse / 1000);
+		Ogre::Vector3 oldPos = mCamNode->getPosition();
+
+		oldPos.y += (delta < 0 ? rate : -rate); // Adjust camera position based on mouse movement
+		mCamNode->setPosition(oldPos);
+		SetCursorPos(App->CursorPosX, App->CursorPosY);
+	}
+}
+
+// *************************************************************************
+// *			MoveCamera:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Main_Listener::MoveCamera(void)
+{
+	mCamNode->yaw(mRotX, Ogre::Node::TS_PARENT);
+	mCamNode->pitch(mRotY);
+	mCamNode->translate(mTranslateVector, Ogre::Node::TS_LOCAL); // Position Relative
+	Wheel = 0;
 }

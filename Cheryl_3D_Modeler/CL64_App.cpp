@@ -38,7 +38,12 @@ CL64_App::CL64_App(void)
 	CL_Ogre =				nullptr;
 	CL_ImGui =				nullptr;
 	CL_ImGui_System_Data =	nullptr;
+	CL_Model =				nullptr;
+
 	CL_Test =				nullptr;
+
+	CursorPosX = 500;
+	CursorPosY = 500;
 
 	hInst = nullptr;
 	MainHwnd = nullptr;
@@ -96,6 +101,8 @@ void CL64_App::InitApp(void)
 	CL_Ogre =				new CL64_Ogre3D_Setup();
 	CL_ImGui =				new CL64_ImGui();
 	CL_ImGui_System_Data =	new CL64_ImGui_System_Data();
+	CL_Model =				new CL64_Model();
+	
 	CL_Test =				new CL64_Test();
 
 	Set_Brushes_Fonts();

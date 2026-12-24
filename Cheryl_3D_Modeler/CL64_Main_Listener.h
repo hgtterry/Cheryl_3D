@@ -39,5 +39,34 @@ private:
 	bool frameStarted(const FrameEvent& evt);
 	bool frameEnded(const FrameEvent& evt);
 	bool frameRenderingQueued(const FrameEvent& evt);
+
+	void Camera_Mode_Model(float DeltaTime);
+	void Capture_LeftMouse_Model(void);
+	void Capture_RightMouse_Model(void);
+
+	void MoveCamera(void);
+
+	Ogre::SceneNode* mCamNode;
+
+	Radian		mRotX;
+	Radian		mRotY;
+
+	Vector3	mTranslateVector;
+	float mMoveSensitivity;
+	float mMoveScale;
+	float mMoveSensitivityMouse;
+
+	int	Wheel;
+
+	bool flag_LeftMouseDown;
+	bool flag_RightMouseDown;
+
+	POINT Mouse_point;
+	int	Pl_MouseX;
+	int	Pl_MouseY;
+
+	long Pl_Cent500X;
+	long Pl_Cent500Y;
+	float Pl_DeltaMouse;
 };
 
