@@ -52,6 +52,8 @@ void CL64_View_3D::Create_3D_Bottom_Right()
 
 	App->CL_View_3D->Bottom_Right_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_BOTTOM_RIGHT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Bottom_Right_Window);
 
+	VCam_3D->hDlg = Bottom_Right_Window_Hwnd;
+
 	App->CL_Ogre->RenderHwnd = RenderWin3D_hWnd;
 }
 
@@ -208,19 +210,19 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 		return commandHandled ? TRUE : FALSE;
 	}*/
 
-	//case WM_MOUSEWHEEL:
-	//{
-	//	if (App->CL_Views_Com->Current_View->hDlg == App->CL_View_3D->Bottom_Right_Window_Hwnd)
-	//	{
-	//		int zDelta = static_cast<short>(HIWORD(wParam)); // wheel rotation
+	case WM_MOUSEWHEEL:
+	{
+		if (App->CL_Views_Com->Current_View->hDlg == App->CL_View_3D->Bottom_Right_Window_Hwnd)
+		{
+			int zDelta = static_cast<short>(HIWORD(wParam)); // wheel rotation
 
-	//		App->CL_Ogre->Listener_3D->Wheel = (zDelta > 0) ? -1 : (zDelta < 0) ? 1 : App->CL_Ogre->Listener_3D->Wheel;
+			App->CL_Ogre->Main_Listener->Wheel = (zDelta > 0) ? -1 : (zDelta < 0) ? 1 : App->CL_Ogre->Main_Listener->Wheel;
 
-	//		return 1;
-	//	}
+			return 1;
+		}
 
-	//	return 1;
-	//}
+		return 1;
+	}
 
 	case WM_MOUSEMOVE:
 	{

@@ -35,6 +35,8 @@ public:
 	long Pl_Cent500X;
 	long Pl_Cent500Y;
 
+	int	Wheel;
+
 	bool flag_LeftMouseDown;
 	bool flag_RightMouseDown;
 
@@ -61,8 +63,6 @@ private:
 	float mMoveSensitivity;
 	float mMoveScale;
 	float mMoveSensitivityMouse;
-
-	int	Wheel;
 
 	POINT Mouse_point;
 	int	Pl_MouseX;

@@ -110,11 +110,11 @@ void CL64_Main_Listener::Camera_Mode_Model(float DeltaTime)
 	// Mouse Wheel Zoom
 	if (Wheel < 0) // Mouse Wheel Forward
 	{
-		//mTranslateVector.z = -mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
+		mTranslateVector.z = -mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
 	}
 	else if (Wheel > 0) // Mouse Wheel Back
 	{
-		//mTranslateVector.z = mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
+		mTranslateVector.z = mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
 	}
 
 	//App->CL_Keyboard->Keyboard_Mode_Model(DeltaTime);

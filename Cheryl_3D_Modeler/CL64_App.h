@@ -36,6 +36,7 @@ THE SOFTWARE.
 #include "CL64_ImGui.h"
 #include "CL64_ImGui_System_Data.h"
 #include "CL64_Model.h"
+#include "CL64_Keyboard.h"
 
 #include "CL64_Test.h"
 
@@ -59,6 +60,7 @@ public:
 	CL64_ImGui_System_Data* CL_ImGui_System_Data;
 	CL64_Test*				CL_Test;
 	CL64_Model*				CL_Model;
+	CL64_Keyboard*			CL_Keyboard;
 
 	void InitApp(void);
 	void StartOgre();
