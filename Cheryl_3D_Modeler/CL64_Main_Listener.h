@@ -32,8 +32,8 @@ public:
 	CL64_Main_Listener();
 	~CL64_Main_Listener();
 
-	long Pl_Cent500X;
-	long Pl_Cent500Y;
+	long Saved_Mouse_Point_X;
+	long Saved_Mouse_Point_Y;
 
 	int	Wheel;
 
@@ -65,8 +65,8 @@ private:
 	float mMoveSensitivityMouse;
 
 	POINT Mouse_point;
-	int	Pl_MouseX;
-	int	Pl_MouseY;
+	int	New_Mouse_PointX;
+	int	New_Mouse_PointY;
 
 	float Pl_DeltaMouse;
 };

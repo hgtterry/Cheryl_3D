@@ -40,6 +40,7 @@ CL64_App::CL64_App(void)
 	CL_ImGui_System_Data =	nullptr;
 	CL_Model =				nullptr;
 	CL_Keyboard =			nullptr;
+	CL_Interface =			nullptr;
 
 	CL_Test =				nullptr;
 
@@ -104,6 +105,7 @@ void CL64_App::InitApp(void)
 	CL_ImGui_System_Data =	new CL64_ImGui_System_Data();
 	CL_Model =				new CL64_Model();
 	CL_Keyboard =			new CL64_Keyboard();
+	CL_Interface =			new CL64_Interface();
 
 	CL_Test =				new CL64_Test();
 
@@ -122,6 +124,9 @@ void CL64_App::StartOgre()
 	////EndDialog(App->ViewPLeaseWait, LOWORD(0));
 
 	App->flag_3D_Started = true;
+
+	RedrawWindow(App->CL_Views_Com->Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	App->CL_Interface->Show_Grid_Windows(true);
 
 	App->CL_Ogre->RenderFrame(5);
 

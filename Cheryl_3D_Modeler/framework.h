@@ -41,4 +41,12 @@ namespace Enums
 		Selected_Map_View_TR = 3,
 		Selected_Map_View_BL = 4
 	};
+
+	enum Model_Type
+	{
+		Model_Type_None = 0,
+		Model_Type_Ogre3D = 1,
+		Model_Type_Assimp = 2,
+		Model_Type_Brush = 3
+	};
 }

@@ -24,11 +24,13 @@ void CL64_Test::Load_Test_Model()
 		return;
 	}
 
-	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("Crosshair", "Cube.mesh", "App_Resource_Group");
+	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Cube.mesh", "App_Resource_Group");
 	m_Model_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	m_Model_Node->attachObject(m_Model_Ent);
 
 	m_Model_Node->setPosition(0, 0, 0);
 	m_Model_Node->setScale(0.3, 0.3, 0.3);
 	m_Model_Node->setVisible(true);
+
+	App->CL_Model->Model_Type = Enums::Model_Type_Ogre3D;
 }

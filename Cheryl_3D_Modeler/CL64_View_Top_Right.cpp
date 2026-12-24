@@ -308,7 +308,7 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 
 	case WM_PAINT:
 	{
-		//if (App->flag_3D_Started == true)
+		if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Current_View = App->CL_View_Top_Right->VCam_TR;
 			App->CL_View_Top_Right->Draw_Screen_TR(hDlg);

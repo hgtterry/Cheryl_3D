@@ -150,6 +150,7 @@
     <ClInclude Include="CL64_App.h" />
     <ClInclude Include="CL64_ImGui.h" />
     <ClInclude Include="CL64_ImGui_System_Data.h" />
+    <ClInclude Include="CL64_Interface.h" />
     <ClInclude Include="CL64_Keyboard.h" />
     <ClInclude Include="CL64_Lib_Maths.h" />
     <ClInclude Include="CL64_Main_Listener.h" />
@@ -173,6 +174,7 @@
     <ClCompile Include="CL64_App.cpp" />
     <ClCompile Include="CL64_ImGui.cpp" />
     <ClCompile Include="CL64_ImGui_System_Data.cpp" />
+    <ClCompile Include="CL64_Interface.cpp" />
     <ClCompile Include="CL64_Keyboard.cpp" />
     <ClCompile Include="CL64_Lib_Maths.cpp" />
     <ClCompile Include="CL64_Main_Listener.cpp" />

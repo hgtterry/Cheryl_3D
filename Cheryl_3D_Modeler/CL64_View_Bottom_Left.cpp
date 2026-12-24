@@ -307,7 +307,7 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 	case WM_PAINT:
 	{
-		//if (App->flag_3D_Started == true)
+		if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Current_View = App->CL_View_Bottom_Left->VCam_BL;
 			App->CL_View_Bottom_Left->Draw_Screen_BL(hDlg);

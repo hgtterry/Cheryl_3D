@@ -275,8 +275,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 					GetCursorPos(&p);
 					App->CursorPosX = p.x;
 					App->CursorPosY = p.y;
-					App->CL_Ogre->Main_Listener->Pl_Cent500X = p.x;
-					App->CL_Ogre->Main_Listener->Pl_Cent500Y = p.y;
+					App->CL_Ogre->Main_Listener->Saved_Mouse_Point_X = p.x;
+					App->CL_Ogre->Main_Listener->Saved_Mouse_Point_Y = p.y;
 
 					SetCapture(App->CL_View_3D->RenderWin3D_hWnd);
 					SetCursorPos(App->CursorPosX, App->CursorPosY);
@@ -297,8 +297,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 					GetCursorPos(&p);
 					App->CursorPosX = p.x;
 					App->CursorPosY = p.y;
-					App->CL_Ogre->Main_Listener->Pl_Cent500X = p.x;
-					App->CL_Ogre->Main_Listener->Pl_Cent500Y = p.y;
+					App->CL_Ogre->Main_Listener->Saved_Mouse_Point_X = p.x;
+					App->CL_Ogre->Main_Listener->Saved_Mouse_Point_Y = p.y;
 
 					SetCapture(App->CL_View_3D->RenderWin3D_hWnd);
 					SetCursorPos(App->CursorPosX, App->CursorPosY);
@@ -379,8 +379,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 				App->CursorPosY = cursorPosition.y;
 
 				auto& listener = App->CL_Ogre->Main_Listener;
-				listener->Pl_Cent500X = cursorPosition.x;
-				listener->Pl_Cent500Y = cursorPosition.y;
+				listener->Saved_Mouse_Point_X = cursorPosition.x;
+				listener->Saved_Mouse_Point_Y = cursorPosition.y;
 
 				SetCapture(App->CL_View_3D->RenderWin3D_hWnd);
 				SetCursorPos(App->CursorPosX, App->CursorPosY);

@@ -39,12 +39,12 @@ CL64_Main_Listener::CL64_Main_Listener()
 	flag_LeftMouseDown = false;
 	flag_RightMouseDown = false;
 
-	Pl_Cent500X = App->CursorPosX;
-	Pl_Cent500Y = App->CursorPosY;
+	Saved_Mouse_Point_X = App->CursorPosX;
+	Saved_Mouse_Point_Y = App->CursorPosY;
 
 	Pl_DeltaMouse = 0;
-	Pl_MouseX = 0;
-	Pl_MouseY = 0;
+	New_Mouse_PointX = 0;
+	New_Mouse_PointY = 0;
 
 	mRotX = 0;
 	mRotY = 0;
@@ -142,8 +142,8 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 
 	GetCursorPos(&Mouse_point);
 
-	Pl_MouseX = static_cast<int>(Mouse_point.x);
-	Pl_MouseY = static_cast<int>(Mouse_point.y);
+	New_Mouse_PointX = static_cast<int>(Mouse_point.x);
+	New_Mouse_PointY = static_cast<int>(Mouse_point.y);
 
 	// Calculate mouse movement delta
 	auto calculateMouseDelta = [&](int mousePos, int centerPos)
@@ -152,9 +152,9 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 		};
 
 	// Handle horizontal movement[Left Right]
-	if (std::abs(Pl_MouseX - Pl_Cent500X) > 2)
+	if (std::abs(New_Mouse_PointX - Saved_Mouse_Point_X) > 2)
 	{
-		Pl_DeltaMouse = calculateMouseDelta(Pl_MouseX, Pl_Cent500X);
+		Pl_DeltaMouse = calculateMouseDelta(New_Mouse_PointX, Saved_Mouse_Point_X);
 		float yawAmount = Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2;
 
 		//App->CL_Gizmos->Grid_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
@@ -167,7 +167,7 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 
 		}*/
 
-		//if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
+		if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
 		{
 			App->CL_Model->Imported_Ogre_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
 		}
@@ -176,9 +176,9 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 	}
 
 	// Handle vertical movement [ Up Down ]
-	if (std::abs(Pl_MouseY - Pl_Cent500Y) > 2)
+	if (std::abs(New_Mouse_PointY - Saved_Mouse_Point_Y) > 2)
 	{
-		Pl_DeltaMouse = calculateMouseDelta(Pl_MouseY, Pl_Cent500Y);
+		Pl_DeltaMouse = calculateMouseDelta(New_Mouse_PointY, Saved_Mouse_Point_Y);
 		float pitchAmount = Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2;
 
 		//App->CL_Gizmos->Grid_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
@@ -190,7 +190,7 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 			App->CL_Mesh_Mgr->World_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
 		}*/
 
-		//if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
+		if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
 		{
 			App->CL_Model->Imported_Ogre_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
 		}
@@ -206,17 +206,11 @@ void CL64_Main_Listener::Capture_RightMouse_Model(void)
 {
 	GetCursorPos(&Mouse_point);
 
-	Pl_MouseX = static_cast<int>(Mouse_point.x);
-	Pl_MouseY = static_cast<int>(Mouse_point.y);
-
-	// Calculate mouse movement delta
-	auto calculateMouseDelta = [&](int mousePos, int centerPos)
-		{
-			return static_cast<float>(mousePos - centerPos);
-		};
+	New_Mouse_PointX = static_cast<int>(Mouse_point.x);
+	New_Mouse_PointY = static_cast<int>(Mouse_point.y);
 
 	// Handle horizontal movement [ Left Right ]
-	long delta = Pl_MouseX - Pl_Cent500X;
+	long delta = New_Mouse_PointX - Saved_Mouse_Point_X;
 
 	if (std::abs(delta) > 2) // Check if the movement is significant
 	{
@@ -226,7 +220,7 @@ void CL64_Main_Listener::Capture_RightMouse_Model(void)
 	}
 
 	// Handle vertical movement [ Up Down ]
-	delta = Pl_Cent500Y - Pl_MouseY;
+	delta = Saved_Mouse_Point_Y - New_Mouse_PointY;
 
 	if (std::abs(delta) > 2) // Check if the movement is significant
 	{

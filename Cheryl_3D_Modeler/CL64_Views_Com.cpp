@@ -79,7 +79,7 @@ void CL64_Views_Com::Init_Map_Views()
 
 	Create_Views();
 
-	//App->CL_Interface->Show_Grid_Windows(false);
+	App->CL_Interface->Show_Grid_Windows(false);
 
 	RECT rcl;
 	GetClientRect(App->MainHwnd, &rcl);
@@ -127,15 +127,15 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 		PAINTSTRUCT ps;
 		HDC hdc = BeginPaint(hDlg, &ps);
 
-		/*if (App->flag_3D_Started == true)
+		if (App->flag_3D_Started == true)
 		{
 			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->AppBackground);
 		}
 		else
-		{*/
-			//FillRect(hdc, &ps.rcPaint, (HBRUSH)App->BlackBrush);
-		//}
-		FillRect(hdc, &ps.rcPaint, (HBRUSH)App->AppBackground);
+		{
+			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->BlackBrush);
+		}
+
 		EndPaint(hDlg, &ps);
 		return 0;
 	}
@@ -144,7 +144,6 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 	{
 		App->CL_Views_Com->Init_Views(Enums::Selected_Map_View_None);
 		App->CL_Views_Com->Resize_Windows(hDlg, App->CL_Views_Com->nleftWnd_width, App->CL_Views_Com->nleftWnd_Depth);
-
 		return 0;
 	}
 
@@ -385,13 +384,13 @@ void CL64_Views_Com::Create_Views()
 {
 	// Create the top left view window
 	App->CL_View_Top_Left->Create_Top_Left_Window();
-
+	
 	// Create the top right view window
 	App->CL_View_Top_Right->Create_Top_Right_Window();
-
+	
 	// Create the bottom left view window
 	App->CL_View_Bottom_Left->Create_Bottom_Left_Window();
-
+	
 	// Create the 3D view window
 	App->CL_View_3D->Create_3D_Bottom_Right();
 }
@@ -565,6 +564,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 
 	ResizeOgreWindow();
+
 }
 
 // ************************************************************************

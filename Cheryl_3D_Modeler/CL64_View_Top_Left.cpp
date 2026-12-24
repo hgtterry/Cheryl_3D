@@ -317,7 +317,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 	case WM_PAINT:
 	{
-		//if (App->flag_3D_Started == true)
+		if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 			App->CL_View_Top_Left->Draw_Screen_TL(hDlg);
@@ -336,6 +336,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 // *************************************************************************
 void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 {
+	//Sleep(5000);
 	// Initialize variables
 
 	auto& Views_Com = App->CL_Views_Com;
