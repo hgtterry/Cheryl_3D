@@ -36,6 +36,9 @@ THE SOFTWARE.
 #include "CL64_ImGui.h"
 #include "CL64_ImGui_System_Data.h"
 
+#include "CL64_Test.h"
+
+
 class CL64_App
 {
 public:
@@ -53,6 +56,7 @@ public:
 	CL64_Ogre3D_Setup*		CL_Ogre;
 	CL64_ImGui*				CL_ImGui;
 	CL64_ImGui_System_Data* CL_ImGui_System_Data;
+	CL64_Test*				CL_Test;
 
 	void InitApp(void);
 	void StartOgre();
@@ -60,7 +64,8 @@ public:
 
 	void SetMainWinCentre(void) const;
 	void Say_Win(const char* Message);
-	
+	void Flash_Window();
+
 	HINSTANCE hInst;
 	HWND MainHwnd;
 

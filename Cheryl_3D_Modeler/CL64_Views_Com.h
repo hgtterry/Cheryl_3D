@@ -35,7 +35,8 @@ public:
 	void Init_Views(int View);
 	void Reset_Views_All();
 	void Resize_Windows(HWND hDlg, int newWidth, int newDepth);
-	void Set_Selected_View(int Selected_View);
+	void ResizeOgreWindow();
+	void Update_Banners();
 
 	HWND Main_View_Dlg_Hwnd; // Background of MDI
 

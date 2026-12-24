@@ -154,6 +154,7 @@
     <ClInclude Include="CL64_Main_Listener.h" />
     <ClInclude Include="CL64_Ogre3D_Setup.h" />
     <ClInclude Include="CL64_Render_Map.h" />
+    <ClInclude Include="CL64_Test.h" />
     <ClInclude Include="CL64_Views_Com.h" />
     <ClInclude Include="CL64_View_3D.h" />
     <ClInclude Include="CL64_View_Bottom_Left.h" />
@@ -174,6 +175,7 @@
     <ClCompile Include="CL64_Main_Listener.cpp" />
     <ClCompile Include="CL64_Ogre3D_Setup.cpp" />
     <ClCompile Include="CL64_Render_Map.cpp" />
+    <ClCompile Include="CL64_Test.cpp" />
     <ClCompile Include="CL64_Views_Com.cpp" />
     <ClCompile Include="CL64_View_3D.cpp" />
     <ClCompile Include="CL64_View_Bottom_Left.cpp" />

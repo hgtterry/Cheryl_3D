@@ -52,8 +52,6 @@ void CL64_View_3D::Create_3D_Bottom_Right()
 
 	App->CL_View_3D->Bottom_Right_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_BOTTOM_RIGHT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Bottom_Right_Window);
 
-	//VCam_3D->hDlg = Bottom_Right_Window_Hwnd;
-
 	App->CL_Ogre->RenderHwnd = RenderWin3D_hWnd;
 }
 
@@ -106,7 +104,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 
 		if (Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
 		{
-			Views_Com->Set_Selected_View(Enums::Selected_Map_View_3D);
+			Views_Com->Selected_Window = Enums::Selected_Map_View_3D;
+			Views_Com->Update_Banners();
 		}
 
 		return 1;
@@ -121,7 +120,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 
 		if (Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
 		{
-			Views_Com->Set_Selected_View(Enums::Selected_Map_View_3D);
+			Views_Com->Selected_Window = Enums::Selected_Map_View_3D;
+			Views_Com->Update_Banners();
 		}
 
 		return 1;
@@ -241,7 +241,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 	}*/
 
 	// Left Mouse Down
-	/*case WM_LBUTTONDOWN:
+	case WM_LBUTTONDOWN:
 	{
 		auto& p_Views_Com = App->CL_Views_Com;
 
@@ -249,10 +249,12 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 		if (p_Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
 		{
-			p_Views_Com->Set_Selected_View(Enums::Selected_Map_View_3D);
+			p_Views_Com->Selected_Window = Enums::Selected_Map_View_3D;
+
+			p_Views_Com->Update_Banners();
 		}
 
-		if (App->CL_ImGui_System_Data->flag_Show_System_Data == false)
+		/*if (App->CL_ImGui_System_Data->flag_Show_System_Data == false)
 		{
 			ImGuiIO& io = ImGui::GetIO();
 			io.MouseDown[0] = true;
@@ -305,10 +307,10 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 				}
 			}
-		}
+		}*/
 
 		return 1;
-	}*/
+	}
 
 	// Left Mouse Up
 	//case WM_LBUTTONUP:
@@ -352,7 +354,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 	//}
 
 	// Right Mouse Down
-	/*case WM_RBUTTONDOWN:
+	case WM_RBUTTONDOWN:
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
@@ -360,10 +362,11 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 		if (Views_Com->Selected_Window != Enums::Selected_Map_View_3D)
 		{
-			Views_Com->Set_Selected_View(Enums::Selected_Map_View_3D);
+			Views_Com->Selected_Window = Enums::Selected_Map_View_3D;
+			Views_Com->Update_Banners();
 		}
 
-		if (App->flag_3D_Started == true)
+		/*if (App->flag_3D_Started == true)
 		{
 			if (App->flag_Block_Mouse_Buttons == 0)
 			{
@@ -387,10 +390,10 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 				return 1;
 			}
-		}
+		}*/
 
 		return 1;
-	}*/
+	}
 
 	// Right Mouse Up
 	/*case WM_RBUTTONUP:

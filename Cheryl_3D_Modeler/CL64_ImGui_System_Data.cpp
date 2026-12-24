@@ -477,9 +477,9 @@ void CL64_ImGui_System_Data::Data_Camera(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_Editor(void)
 {
-	ImGui::Text("Reset Views:");
+	ImGui::Text("Reset Frames:");
 	ImGui::SameLine();
-	if (ImGui::Button(" Reset ", ImVec2(100, 0)))
+	if (ImGui::Button(" ##Reset ", ImVec2(100, 0)))
 	{
 		App->CL_Views_Com->Reset_Views_All();
 	}

@@ -152,15 +152,18 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 	{
 		auto& Views_Com = App->CL_Views_Com;
 
+		// Check if the left mouse button is pressed
 		if (Views_Com->flag_Left_Button_Down == true)
 		{
 			return 1;
 		}
 
+		// Process mouse wheel events only for the selected map view
 		if (Views_Com->Selected_Window == Enums::Selected_Map_View_BL)
 		{
 			//Views_Com->flag_Wheel_Active = true;
 
+			// Get the wheel rotation value
 			if (Views_Com->flag_Left_Button_Down == false)
 			{
 				int zDelta = static_cast<short>(HIWORD(wParam)); // wheel rotation
@@ -215,7 +218,8 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 		if (Views_Com->Selected_Window != Enums::Selected_Map_View_BL)
 		{
-			Views_Com->Set_Selected_View(Enums::Selected_Map_View_BL);
+			Views_Com->Selected_Window = Enums::Selected_Map_View_BL;
+			Views_Com->Update_Banners();
 		}
 
 		Views_Com->flag_Right_Button_Down = false;
@@ -253,7 +257,8 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 		if (Views_Com->Selected_Window != Enums::Selected_Map_View_BL)
 		{
-			Views_Com->Set_Selected_View(Enums::Selected_Map_View_BL);
+			Views_Com->Selected_Window = Enums::Selected_Map_View_BL;
+			Views_Com->Update_Banners();
 		}
 
 		GetCursorPos(&Views_Com->mStartPoint);

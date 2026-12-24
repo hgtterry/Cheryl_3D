@@ -38,6 +38,7 @@ CL64_App::CL64_App(void)
 	CL_Ogre =				nullptr;
 	CL_ImGui =				nullptr;
 	CL_ImGui_System_Data =	nullptr;
+	CL_Test =				nullptr;
 
 	hInst = nullptr;
 	MainHwnd = nullptr;
@@ -95,6 +96,7 @@ void CL64_App::InitApp(void)
 	CL_Ogre =				new CL64_Ogre3D_Setup();
 	CL_ImGui =				new CL64_ImGui();
 	CL_ImGui_System_Data =	new CL64_ImGui_System_Data();
+	CL_Test =				new CL64_Test();
 
 	Set_Brushes_Fonts();
 }
@@ -208,4 +210,12 @@ void CL64_App::SetMainWinCentre(void) const
 void CL64_App::Say_Win(const char* Message)
 {
 	MessageBox(App->MainHwnd, Message, "Message", MB_OK);
+}
+
+// *************************************************************************
+// *			Flash_Window:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_App::Flash_Window()
+{
+	FlashWindow(App->MainHwnd, true);
 }

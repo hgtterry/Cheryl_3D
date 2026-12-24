@@ -532,7 +532,6 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		FALSE);
 	MoveWindow(App->CL_View_Top_Left->Top_Left_Banner_Hwnd, 0, 0, newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
-	
 
 	//                                                     Resize Top Right Window
 	MoveWindow(App->CL_View_Top_Right->Top_Right_Window_Hwnd,
@@ -553,7 +552,6 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 	MoveWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, 0, 0, newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
 
-
 	//                                                       Resize Ogre Window
 	MoveWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd,
 		newWidth + WIDTH_ADJUST,
@@ -566,17 +564,44 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 
 	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 
-	//ResizeOgreWindow();
-	//App->CL_3D_TL_View->ResizeOgreWindow_TL();
+	ResizeOgreWindow();
+}
+
+// ************************************************************************
+// *			Resize_OgreWin:- Terry Mo and Hazel 2025				  *
+// ************************************************************************
+void CL64_Views_Com::ResizeOgreWindow()
+{
+	RECT clientRect;
+	GetClientRect(App->CL_View_3D->Bottom_Right_Window_Hwnd, &clientRect);
+
+	// Set the position and size of the window
+	SetWindowPos(App->CL_View_3D->RenderWin3D_hWnd, NULL, 0, 17, clientRect.right, clientRect.bottom - 17, SWP_NOZORDER);
+
+	// Check if the 3D engine has started
+	if (App->flag_3D_Started == true)
+	{
+		// Get the updated client rectangle
+		RECT updatedRect;
+		GetClientRect(App->CL_View_3D->Bottom_Right_Window_Hwnd, &updatedRect);
+
+		// Ensure the height is valid and the camera is initialized
+		if ((updatedRect.bottom - updatedRect.top) != 0 && App->CL_Ogre->mCamera != nullptr)
+		{
+			App->CL_Ogre->mWindow->windowMovedOrResized();
+			App->CL_Ogre->mCamera->setAspectRatio(static_cast<Ogre::Real>(App->CL_Ogre->mWindow->getWidth()) /
+				static_cast<Ogre::Real>(App->CL_Ogre->mWindow->getHeight()));
+
+			App->CL_Ogre->camNode->yaw(Radian(0));
+		}
+	}
 }
 
 // *************************************************************************
-// *	  		Set_Selected_View:- Terry and Hazel Flanigan 2026		   *
+// *	  		Update_Banners:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
-void CL64_Views_Com::Set_Selected_View(int Selected_View)
+void CL64_Views_Com::Update_Banners()
 {
-	Selected_Window = Selected_View;
-
 	RedrawWindow(App->CL_View_Top_Left->Top_Left_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 	RedrawWindow(App->CL_View_Top_Right->Top_Right_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 	RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
