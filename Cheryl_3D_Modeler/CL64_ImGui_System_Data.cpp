@@ -39,7 +39,7 @@ enum System_Page
 
 CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 {
-	Selected_System_Page = System_Page_Grids;
+	Selected_System_Page = System_Page_Data;
 	flag_Dark_Mode = false;
 
 	flag_System_Viewer_Active = false;
@@ -482,6 +482,13 @@ void CL64_ImGui_System_Data::Data_Editor(void)
 	if (ImGui::Button(" ##Reset ", ImVec2(100, 0)))
 	{
 		App->CL_Views_Com->Reset_Views_All();
+	}
+
+	ImGui::Text("Test Load:");
+	ImGui::SameLine();
+	if (ImGui::Button(" ##Load Model ", ImVec2(100, 0)))
+	{
+		App->CL_Test->Load_Test_Model();
 	}
 
 	/*char Buff[MAX_PATH];
