@@ -134,7 +134,7 @@ void CL64_App::StartOgre()
 
 	Close_App();
 
-	SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, TRUE, NULL, TRUE);
+	//SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, TRUE, NULL, TRUE);
 	PostQuitMessage(0);
 }
 

@@ -527,8 +527,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		0,
 		0,
 		clientRect.left + (newWidth - WIDTH_ADJUST),
-		adjustedDepth,
-		FALSE);
+		adjustedDepth,FALSE);
 	MoveWindow(App->CL_View_Top_Left->Top_Left_Banner_Hwnd, 0, 0, newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
 
@@ -537,8 +536,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		newWidth + WIDTH_ADJUST,
 		0,
 		clientRect.right - (newWidth + WIDTH_ADJUST),
-		adjustedDepth,
-		FALSE);
+		adjustedDepth,FALSE);
 	MoveWindow(App->CL_View_Top_Right->Top_Right_Banner_Hwnd, 0, 0, clientRect.right - newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
 	//                                                      Resize Bottom Left Window
@@ -546,8 +544,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		0,
 		newDepth,
 		newWidth - WIDTH_ADJUST,
-		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),
-		FALSE);
+		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),FALSE);
 	MoveWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, 0, 0, newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
 
@@ -556,8 +553,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		newWidth + WIDTH_ADJUST,
 		newDepth,
 		clientRect.right - (newWidth + WIDTH_ADJUST),
-		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),
-		FALSE);
+		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),FALSE);
 	MoveWindow(App->CL_View_3D->Bottom_3D_Banner, 0, 0, clientRect.right - newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
 

@@ -117,7 +117,7 @@ void CL64_Main_Listener::Camera_Mode_Model(float DeltaTime)
 		mTranslateVector.z = mMoveScale * App->CL_Keyboard->Mouse_Wheel_Zoom;
 	}
 
-	//App->CL_Keyboard->Keyboard_Mode_Model(DeltaTime);
+	App->CL_Keyboard->Keyboard_Mode_Model(DeltaTime);
 
 	// Left Mouse
 	if (flag_LeftMouseDown == 1 && flag_RightMouseDown == 0)

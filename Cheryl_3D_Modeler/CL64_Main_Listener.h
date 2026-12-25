@@ -32,10 +32,17 @@ public:
 	CL64_Main_Listener();
 	~CL64_Main_Listener();
 
+	Ogre::SceneNode* mCamNode;
+
+	Vector3	mTranslateVector;
+
 	long Saved_Mouse_Point_X;
 	long Saved_Mouse_Point_Y;
 
 	int	Wheel;
+
+	float mMoveScale;
+	float mMoveSensitivity;
 
 	bool flag_LeftMouseDown;
 	bool flag_RightMouseDown;
@@ -54,14 +61,9 @@ private:
 
 	void MoveCamera(void);
 
-	Ogre::SceneNode* mCamNode;
-
 	Radian		mRotX;
 	Radian		mRotY;
 
-	Vector3	mTranslateVector;
-	float mMoveSensitivity;
-	float mMoveScale;
 	float mMoveSensitivityMouse;
 
 	POINT Mouse_point;
