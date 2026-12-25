@@ -6,6 +6,11 @@ CL64_Model::CL64_Model(void)
 {
 	Model_Type = Enums::Model_Type_None;
 
+	TextureCount = 0;
+	GroupCount = 0;
+	VerticeCount = 0;
+	FaceCount = 0;
+
 	Imported_Ogre_Ent = nullptr;
 	Imported_Ogre_Node = nullptr;
 }

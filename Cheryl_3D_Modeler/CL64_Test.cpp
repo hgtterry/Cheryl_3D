@@ -36,4 +36,6 @@ void CL64_Test::Load_Test_Model()
 	m_Model_Node->setVisible(true);
 
 	App->CL_Model->Model_Type = Enums::Model_Type_Ogre3D;
+
+	App->CL_Mesh->Ogre_To_Mesh_Data(m_Model_Ent);
 }

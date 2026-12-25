@@ -146,6 +146,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Base_Group.h" />
     <ClInclude Include="Cheryl_3D_Modeler.h" />
     <ClInclude Include="CL64_App.h" />
     <ClInclude Include="CL64_Camera.h" />
@@ -173,6 +174,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Base_Group.cpp" />
     <ClCompile Include="Cheryl_3D_Modeler.cpp" />
     <ClCompile Include="CL64_App.cpp" />
     <ClCompile Include="CL64_Camera.cpp" />

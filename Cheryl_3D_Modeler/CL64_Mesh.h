@@ -23,6 +23,9 @@ THE SOFTWARE.
 */
 
 #pragma once
+
+#include "Base_Group.h"
+
 class CL64_Mesh
 {
 public:
@@ -35,7 +38,22 @@ private:
 	void Ogre_Convert_To_Mesh_Data(Ogre::Entity* Ogre_Entity);
 	void Ogre_Create_MeshGroups(Ogre::Entity* Ogre_Entity);
 
+	void Ogre_Get_Mesh(Ogre::MeshPtr mesh,
+		size_t& vertex_count, Ogre::Vector3*& vertices,
+		size_t& index_count, unsigned long*& indices,
+		int SubMesh, Ogre::int16*& BoneIndices);
+
+	bool Ogre_Get_Texture_UV(Ogre::MeshPtr mesh, int SubMesh);
+
+	bool Ogre_Get_Normals(Ogre::MeshPtr mesh, size_t& vertex_count, Ogre::Vector3*& Normals, int SubMesh);
+
+
+
+	void Create_Mesh_Group(int Index);
+
 	bool flag_Has_Shared_Vertices;
 
+	Base_Group* Mesh_Group[5000];
+	std::vector<Ogre::Vector2> MeshTextureCoords;
 };
 

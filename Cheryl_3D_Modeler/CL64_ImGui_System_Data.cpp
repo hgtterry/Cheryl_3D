@@ -579,19 +579,18 @@ void CL64_ImGui_System_Data::Data_Model(void)
 		break;
 	}
 
-	ImGui::Text("Model Type %s", Buff);
+	ImGui::Text("Model Type %s", Buff);*/
 
 	ImGui::Text(" ");
-	ImGui::Text("Counts ----------------------------------- ");
 	ImGui::Text("Group Count %i", App->CL_Model->GroupCount);
 	ImGui::Text("Texture Count %i", App->CL_Model->TextureCount);
-	ImGui::Text("Motions %i", App->CL_Model->MotionCount);
+	//ImGui::Text("Motions %i", App->CL_Model->MotionCount);
 	ImGui::Text("Vertice Count %i", App->CL_Model->VerticeCount);
 	ImGui::Text("Face Count %i", App->CL_Model->FaceCount);
-	ImGui::Text("Bone Count %i", App->CL_Model->BoneCount);
+	//ImGui::Text("Bone Count %i", App->CL_Model->BoneCount);
 	
 
-	ImGui::Text("Model Loaded %i", App->CL_Model->flag_Model_Loaded);
+	/*ImGui::Text("Model Loaded %i", App->CL_Model->flag_Model_Loaded);
 
 	if (App->CL_Model->flag_BoundingBox_Created == true)
 	{
