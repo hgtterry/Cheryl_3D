@@ -36,7 +36,7 @@ CL64_Ogre3D_Setup::CL64_Ogre3D_Setup(void)
 	mWindow = nullptr;
 	mSceneMgr = nullptr;
 	mCamera = nullptr;
-	camNode = nullptr;
+	Main_Camera_Node = nullptr;
 	vp = nullptr;
 	manObj = nullptr;
 	ModelNode = nullptr;
@@ -86,6 +86,8 @@ void CL64_Ogre3D_Setup::Initialize_3D_Components()
 	Init_CreateViewports();
 	Init_Resources();
 	Init_CreateFrameListener();
+
+	App->CL_Camera->m_CamNode = Main_Camera_Node;
 }
 
 // *************************************************************************
@@ -219,16 +221,16 @@ void CL64_Ogre3D_Setup::Init_ChooseSceneManager(void)
 // *************************************************************************
 void CL64_Ogre3D_Setup::Init_CreateCamera(void)
 {
-	camNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+	Main_Camera_Node = mSceneMgr->getRootSceneNode()->createChildSceneNode();
 
 	mCamera = mSceneMgr->createCamera("MainCamera");
 	mCamera->setNearClipDistance(Ogre::Real(0.1));
 	mCamera->setFarClipDistance(Ogre::Real(8000));
 
-	camNode->attachObject(mCamera);
+	Main_Camera_Node->attachObject(mCamera);
 
-	camNode->setPosition(Ogre::Vector3(0, 5, 15));
-	camNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
+	Main_Camera_Node->setPosition(Ogre::Vector3(0, 5, 15));
+	Main_Camera_Node->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
 
 	//App->CL_Ogre->Log_Message_To_File((LPSTR)"createCamera");
 }

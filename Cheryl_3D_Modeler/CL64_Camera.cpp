@@ -23,12 +23,27 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
+#include "CL64_App.h"
 #include "CL64_Camera.h"
 
 CL64_Camera::CL64_Camera(void)
 {
+	m_CamNode = nullptr;
 }
 
 CL64_Camera::~CL64_Camera(void)
 {
+}
+
+// *************************************************************************
+// *			Reset_Camera:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Camera::Reset_Camera(float x, float y, float z)
+{
+	if (m_CamNode)
+	{
+		m_CamNode->resetOrientation();
+		m_CamNode->setPosition(Ogre::Vector3(x, y, z));
+		m_CamNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
+	}
 }

@@ -29,5 +29,9 @@ public:
 	CL64_Camera(void);
 	~CL64_Camera(void);
 
+	void Reset_Camera(float x, float y, float z);
+
+	Ogre::SceneNode* m_CamNode;
+
 };
 

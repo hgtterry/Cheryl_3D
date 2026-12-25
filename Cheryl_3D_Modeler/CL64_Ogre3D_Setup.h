@@ -51,7 +51,7 @@ public:
 	Ogre::RenderWindow* mWindow;
 	Ogre::SceneManager* mSceneMgr;
 	Ogre::Camera* mCamera;
-	Ogre::SceneNode* camNode;
+	Ogre::SceneNode* Main_Camera_Node;
 
 	Ogre::ManualObject* manObj;
 	Ogre::SceneNode* ModelNode;

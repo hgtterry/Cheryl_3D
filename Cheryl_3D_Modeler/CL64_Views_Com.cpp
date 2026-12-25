@@ -588,7 +588,7 @@ void CL64_Views_Com::ResizeOgreWindow()
 			App->CL_Ogre->mCamera->setAspectRatio(static_cast<Ogre::Real>(App->CL_Ogre->mWindow->getWidth()) /
 				static_cast<Ogre::Real>(App->CL_Ogre->mWindow->getHeight()));
 
-			App->CL_Ogre->camNode->yaw(Radian(0));
+			App->CL_Ogre->Main_Camera_Node->yaw(Radian(0));
 		}
 	}
 }

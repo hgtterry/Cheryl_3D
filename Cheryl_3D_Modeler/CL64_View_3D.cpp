@@ -332,7 +332,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 				SetCursor(App->CUR);
 				//App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
 
-				Ogre::Quaternion cameraRotation = App->CL_Ogre->camNode->getOrientation();
+				Ogre::Quaternion cameraRotation = App->CL_Ogre->Main_Camera_Node->getOrientation();
 
 				//int cameraComparison = App->CL_X_Maths->Ogre_Quaternion_Compare(&cameraRotation, &App->CL_Camera->Saved_Rotation, 0);
 

@@ -28,7 +28,7 @@ THE SOFTWARE.
 
 CL64_Main_Listener::CL64_Main_Listener()
 {
-	mCamNode = App->CL_Ogre->camNode;
+	mCamNode = App->CL_Ogre->Main_Camera_Node;
 
 	Wheel = 0;
 	mMoveSensitivity = 50;
