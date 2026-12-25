@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 - 2026 HGT_Software W.T.Flanigan H.C.Flanigan
+Copyright (c) 2024 - 2027 HGT_Software W.T.Flanigan H.C.Flanigan
 
 Cheryl 3D Modeler
 
@@ -42,6 +42,7 @@ CL64_App::CL64_App(void)
 	CL_Keyboard =			nullptr;
 	CL_Interface =			nullptr;
 	CL_Gizmos =				nullptr;
+	CL_Camera =				nullptr;
 
 	CL_Test =				nullptr;
 
@@ -108,6 +109,7 @@ void CL64_App::InitApp(void)
 	CL_Keyboard =			new CL64_Keyboard();
 	CL_Interface =			new CL64_Interface();
 	CL_Gizmos =				new CL64_Gizmos();
+	CL_Camera =				new CL64_Camera();
 
 	CL_Test =				new CL64_Test();
 

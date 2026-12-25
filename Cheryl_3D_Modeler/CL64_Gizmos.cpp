@@ -80,9 +80,6 @@ void CL64_Gizmos::Init_Gizmos(Ogre::SceneManager* m_SceneMgr)
 // *************************************************************************
 void CL64_Gizmos::Grid_Update(bool Create)
 {
-	int i = 0;
-	Ogre::Real r;
-
 	if (Create == true)
 	{
 		Grid_Manual = mSceneMgr->createManualObject("Grid_Manual");
@@ -93,12 +90,15 @@ void CL64_Gizmos::Grid_Update(bool Create)
 
 	if (flag_ShowGrid == true)
 	{
+		float r = 0;
+
 		for (int x = Grid_XAxis_min; x <= Grid_XAxis_max; ++x)
 		{
 			Grid_Manual->position(x, 0, Grid_ZAxis_min);
 			Grid_Manual->colour(Grid_ColourMain);
 			Grid_Manual->position(x, 0, Grid_ZAxis_max);
 			Grid_Manual->colour(Grid_ColourMain);
+
 			if (x < Grid_XAxis_max && flag_ShowDivisions == true)
 			{
 				for (int d = 0; d < Grid_Division.x; ++d)
@@ -118,7 +118,8 @@ void CL64_Gizmos::Grid_Update(bool Create)
 			Grid_Manual->colour(Grid_ColourMain);
 			Grid_Manual->position(Ogre::Vector3(Grid_XAxis_max, 0, z));
 			Grid_Manual->colour(Grid_ColourMain);
-			if (z < Grid_ZAxis_max && flag_ShowDivisions == 1)
+
+			if (z < Grid_ZAxis_max && flag_ShowDivisions == true)
 			{
 				for (int d = 1; d < Grid_Division.y; ++d)
 				{
@@ -134,7 +135,7 @@ void CL64_Gizmos::Grid_Update(bool Create)
 
 	Grid_Manual->end();
 
-	if (Create == 1)
+	if (Create == true)
 	{
 		Grid_Node = mSceneMgr->getRootSceneNode()->createChildSceneNode();
 		Grid_Node->attachObject(Grid_Manual);
@@ -143,4 +144,13 @@ void CL64_Gizmos::Grid_Update(bool Create)
 	Grid_Node->setPosition(0, 0, 0);
 	Grid_Node->setVisible(true);
 	Grid_Node->setScale(Grid_Scale.x, Grid_Scale.y, Grid_Scale.z);
+}
+
+// *************************************************************************
+// *	  		Reset_Grid:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Gizmos::Reset_Grid()
+{
+	Grid_Node->setPosition(0, 0, 0);
+	Grid_Node->resetOrientation();
 }

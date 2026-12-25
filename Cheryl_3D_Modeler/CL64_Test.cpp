@@ -28,6 +28,8 @@ void CL64_Test::Load_Test_Model()
 	m_Model_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	m_Model_Node->attachObject(m_Model_Ent);
 
+	App->CL_Gizmos->Reset_Grid();
+
 	m_Model_Node->setPosition(0, 0, 0);
 	m_Model_Node->setScale(0.3, 0.3, 0.3);
 	m_Model_Node->setVisible(true);

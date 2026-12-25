@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 - 2026 HGT_Software W.T.Flanigan H.C.Flanigan
+Copyright (c) 2024 - 2027 HGT_Software W.T.Flanigan H.C.Flanigan
 
 Cheryl 3D Modeler
 
@@ -39,6 +39,7 @@ THE SOFTWARE.
 #include "CL64_Keyboard.h"
 #include "CL64_Interface.h"
 #include "CL64_Gizmos.h"
+#include "CL64_Camera.h"
 
 #include "CL64_Test.h"
 
@@ -65,6 +66,7 @@ public:
 	CL64_Keyboard*			CL_Keyboard;
 	CL64_Interface*			CL_Interface;
 	CL64_Gizmos*			CL_Gizmos;
+	CL64_Camera*			CL_Camera;
 
 	void InitApp(void);
 	void StartOgre();

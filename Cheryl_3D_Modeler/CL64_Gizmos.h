@@ -33,7 +33,9 @@ public:
 	void Init_Gizmos(Ogre::SceneManager* m_SceneMgr);
 
 	void Grid_Update(bool Create);
+	void Reset_Grid();
 
+	// Grid
 	Ogre::ManualObject* Grid_Manual;
 	Ogre::SceneNode* Grid_Node;
 
