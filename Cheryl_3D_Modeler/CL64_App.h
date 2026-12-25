@@ -38,6 +38,7 @@ THE SOFTWARE.
 #include "CL64_Model.h"
 #include "CL64_Keyboard.h"
 #include "CL64_Interface.h"
+#include "CL64_Gizmos.h"
 
 #include "CL64_Test.h"
 
@@ -63,6 +64,7 @@ public:
 	CL64_Model*				CL_Model;
 	CL64_Keyboard*			CL_Keyboard;
 	CL64_Interface*			CL_Interface;
+	CL64_Gizmos*			CL_Gizmos;
 
 	void InitApp(void);
 	void StartOgre();

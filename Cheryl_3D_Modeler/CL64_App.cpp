@@ -41,6 +41,7 @@ CL64_App::CL64_App(void)
 	CL_Model =				nullptr;
 	CL_Keyboard =			nullptr;
 	CL_Interface =			nullptr;
+	CL_Gizmos =				nullptr;
 
 	CL_Test =				nullptr;
 
@@ -106,6 +107,7 @@ void CL64_App::InitApp(void)
 	CL_Model =				new CL64_Model();
 	CL_Keyboard =			new CL64_Keyboard();
 	CL_Interface =			new CL64_Interface();
+	CL_Gizmos =				new CL64_Gizmos();
 
 	CL_Test =				new CL64_Test();
 
