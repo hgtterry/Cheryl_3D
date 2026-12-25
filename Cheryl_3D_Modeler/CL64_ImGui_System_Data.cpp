@@ -34,12 +34,13 @@ enum System_Page
 	System_Page_Model = 2,
 	System_Page_Grids = 3,
 	System_Page_File = 4,
-	System_Page_Prefs = 5
+	System_Page_Prefs = 5,
+	System_Page_Test = 6
 };
 
 CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 {
-	Selected_System_Page = System_Page_Data;
+	Selected_System_Page = System_Page_Test;
 	flag_Dark_Mode = false;
 
 	flag_System_Viewer_Active = false;
@@ -47,6 +48,7 @@ CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 	flag_Show_System_Data = false;
 
 	Render_hWnd = nullptr;
+	SD_Dlg_hWnd = nullptr;
 
 	RenderListener = nullptr;
 	Ogre_MV_Window = nullptr;
@@ -70,7 +72,7 @@ void CL64_ImGui_System_Data::Start_Ogre_Window()
 		return;
 	}
 
-	CreateDialog(App->hInst, (LPCTSTR)IDD_OGRE_WINDOW, App->MainHwnd, (DLGPROC)Proc_Ogre_Dialog);
+	SD_Dlg_hWnd = CreateDialog(App->hInst, (LPCTSTR)IDD_OGRE_WINDOW, App->MainHwnd, (DLGPROC)Proc_Ogre_Dialog);
 
 	flag_System_Viewer_Active = true;
 }
@@ -362,6 +364,11 @@ void CL64_ImGui_System_Data::Imgui_System_Dlg(void)
 			Selected_System_Page = System_Page_Prefs;
 		}
 
+		if (ImGui::Button(" Test ", ImVec2(100, 0)))
+		{
+			Selected_System_Page = System_Page_Test;
+		}
+
 		// Functions
 		switch (Selected_System_Page) 
 		{
@@ -419,6 +426,15 @@ void CL64_ImGui_System_Data::Imgui_System_Dlg(void)
 			break;
 		}
 
+		case System_Page_Test:
+		{
+			ImGui::NextColumn();
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text("Test:");
+			Data_Test();
+			break;
+		}
+
 		default:
 			ImGui::Text("Unknown Page");
 			break;
@@ -465,11 +481,11 @@ void CL64_ImGui_System_Data::Data_Camera(void)
 	}
 
 	ImGui::Text("Camera Mode %s", Buff);
-	ImGui::Spacing();
+	ImGui::Spacing();*/
 
-	ImGui::Text("Cam X %f", App->CL_Ogre->camNode->getPosition().x);
-	ImGui::Text("Cam Y %f", App->CL_Ogre->camNode->getPosition().y);
-	ImGui::Text("Cam Z %f", App->CL_Ogre->camNode->getPosition().z);*/
+	ImGui::Text("Cam X %f", App->CL_Ogre->Main_Camera_Node->getPosition().x);
+	ImGui::Text("Cam Y %f", App->CL_Ogre->Main_Camera_Node->getPosition().y);
+	ImGui::Text("Cam Z %f", App->CL_Ogre->Main_Camera_Node->getPosition().z);
 }
 
 // *************************************************************************
@@ -477,57 +493,38 @@ void CL64_ImGui_System_Data::Data_Camera(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_Editor(void)
 {
+	
+}
+
+// *************************************************************************
+// *				Data_Test:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_ImGui_System_Data::Data_Test(void)
+{
+	float Space = 150;
+
 	ImGui::Text("Reset Frames:");
-	ImGui::SameLine();
-	if (ImGui::Button(" ##Reset ", ImVec2(100, 0)))
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Reset     ", ImVec2(40, 0)))
 	{
 		App->CL_Views_Com->Reset_Views_All();
 	}
 
-	ImGui::Text("Test Load:");
-	ImGui::SameLine();
-	if (ImGui::Button(" ##Load Model ", ImVec2(100, 0)))
+	ImGui::Text("Test Load:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Model", ImVec2(40, 0)))
 	{
 		App->CL_Test->Load_Test_Model();
 	}
 
-	/*char Buff[MAX_PATH];
-
-	switch (App->CL_Editor_Control->Editor_Mode) 
+	ImGui::Text("Reset 3D View:");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Reset Cam", ImVec2(40, 0)))
 	{
-	case Enums::Editor_Mode_None:
-		strcpy(Buff, "  -- Editor Not Set -- ");
-		break;
-	case Enums::Editor_Mode_Import_Model:
-		strcpy(Buff, "  -- Mode Import Model -- ");
-		break;
-	case Enums::Editor_Mode_Design_Model:
-		strcpy(Buff, "  -- Mode Design Model -- ");
-		break;
-	default:
-		strcpy(Buff, "Unknown Model Mode");
-		break;
+		App->CL_Camera->Reset_Camera(0, 5, 35);
+		App->CL_Gizmos->Reset_Grid();
+		App->CL_Model->Reset_Model();
 	}
-
-	ImGui::Text("Editor Mode %s", Buff);
-
-	ImGui::Text("Dark Mode:");
-	ImGui::SameLine();
-	int test = ImGui::Checkbox("##DarkMode", &flag_Dark_Mode);
-	if (test == 1)
-	{
-		if (flag_Dark_Mode == true)
-		{
-			App->CL_Interface->flag_Dark_Mode = true;
-			RedrawWindow(App->MainHwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
-		}
-		else
-		{
-			App->CL_Interface->flag_Dark_Mode = false;
-			RedrawWindow(App->MainHwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
-		}
-	}*/
-
 }
 
 // *************************************************************************
@@ -535,7 +532,7 @@ void CL64_ImGui_System_Data::Data_Editor(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_Model(void)
 {
-	/*char Buff[MAX_PATH];
+	char Buff[MAX_PATH];
 	
 	if (App->CL_Model->Imported_Ogre_Ent)
 	{
@@ -548,7 +545,7 @@ void CL64_ImGui_System_Data::Data_Model(void)
 
 	ImGui::Text("Imported_Ogre_Ent %s", Buff);
 
-	if (App->CL_Mesh_Mgr->World_Ent)
+	/*if (App->CL_Mesh_Mgr->World_Ent)
 	{
 		strcpy(Buff, "  -- Loaded -- ");
 	}

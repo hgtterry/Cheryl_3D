@@ -42,7 +42,7 @@ void CL64_Camera::Reset_Camera(float x, float y, float z)
 {
 	if (m_CamNode)
 	{
-		m_CamNode->resetOrientation();
+		m_CamNode->setOrientation(Ogre::Quaternion::IDENTITY);
 		m_CamNode->setPosition(Ogre::Vector3(x, y, z));
 		m_CamNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
 	}

@@ -43,6 +43,7 @@ public:
 	~CL64_ImGui_System_Data();
 
 	void Start_Ogre_Window(void);
+	void Close_OgreWindow(void);
 
 	void ImGui_Render_Loop(void);
 
@@ -54,6 +55,7 @@ public:
 	int Selected_System_Page;
 
 	HWND Render_hWnd;
+	HWND SD_Dlg_hWnd;
 
 private:
 	static LRESULT CALLBACK Proc_Ogre_Dialog(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
@@ -63,14 +65,14 @@ private:
 
 	void Imgui_System_Dlg(void);
 	void Set_OgreWindow(void);
-	void Close_OgreWindow(void);
-
+	
 	void Data_Camera(void);
 	void Data_Editor(void);
 	void Data_Model(void);
 	void Data_Grids(void);
 	void Data_File(void);
 	void Data_Prefs(void);
+	void Data_Test(void);
 
 	CL64_ImGui_Sytem_Listener* RenderListener;
 	Ogre::RenderWindow* Ogre_MV_Window;

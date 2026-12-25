@@ -229,7 +229,7 @@ void CL64_Ogre3D_Setup::Init_CreateCamera(void)
 
 	Main_Camera_Node->attachObject(mCamera);
 
-	Main_Camera_Node->setPosition(Ogre::Vector3(0, 5, 15));
+	Main_Camera_Node->setPosition(Ogre::Vector3(0, 5, 35));
 	Main_Camera_Node->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
 
 	//App->CL_Ogre->Log_Message_To_File((LPSTR)"createCamera");

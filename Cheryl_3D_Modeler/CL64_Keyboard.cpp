@@ -26,6 +26,8 @@ THE SOFTWARE.
 #include "CL64_App.h"
 #include "CL64_Keyboard.h"
 
+#define KEYDOWN(key) (GetAsyncKeyState(key) & 0x8000 ? 1 : 0)
+
 CL64_Keyboard::CL64_Keyboard(void)
 {
 	Mouse_Wheel_Zoom = 0.5;
@@ -89,12 +91,21 @@ void CL64_Keyboard::Keyboard_Mode_Model(float deltaTime)
 	}
 
 	// -------------------------- Escape 
-	/*if (KEYDOWN(VK_ESCAPE) && App->CL_Editor_Control->flag_Map_Editor_Active == true)
+	if (KEYDOWN(0x54))
 	{
-		App->CL_Interface->Unselect_Brush_And_Set_Dlgs();
-		App->CL_Top_Tabs->Redraw_TopTabs_Dlg();
-		App->CL_Ogre->OGL_Listener->Show_Visuals(false);
-	}*/
+		if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)
+		{
+			App->CL_ImGui_System_Data->Start_Ogre_Window();
+			Sleep(300);
+		}
+		else
+		{
+			App->CL_ImGui_System_Data->flag_System_Viewer_Active = false;
+			App->CL_ImGui_System_Data->Close_OgreWindow();
+			EndDialog(App->CL_ImGui_System_Data->SD_Dlg_hWnd, 0);
+			Sleep(300);
+		}
+	}
 
 	if (Update == true)
 	{
