@@ -30,6 +30,7 @@ public:
 	~CL64_Camera(void);
 
 	void Reset_Camera(float x, float y, float z);
+	void Reset_View_and_Zoom(void);
 
 	Ogre::SceneNode* m_CamNode;
 

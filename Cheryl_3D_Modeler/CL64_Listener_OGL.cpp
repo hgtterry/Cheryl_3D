@@ -98,7 +98,7 @@ void CL64_Listener_OGL::PreRender()
 	}
 
 	//Set a clear pass to give the renderer a clear renderstate
-	//App->CL_Ogre->mSceneMgr->_setPass(clearPass, true);
+	App->CL_Ogre->mSceneMgr->_setPass(clearPass, true);
 
 	// save attribs
 	glPushAttrib(GL_ALL_ATTRIB_BITS);
@@ -136,11 +136,11 @@ void CL64_Listener_OGL::Render_Loop()
 
 	//glDisable(GL_CULL_FACE);
 
-	/*if (Light_Activated == 0)
+	//if (Light_Activated == 0)
 	{
 		glDisable(GL_LIGHTING);
 	}
-	else
+	/*else
 	{
 		glEnable(GL_LIGHTING);
 
@@ -151,11 +151,13 @@ void CL64_Listener_OGL::Render_Loop()
 		glEnable(GL_LIGHT0);
 	}*/
 
-	glColor3f(0.8f, 0.8f, 0.8f);
+	//glColor3f(0.8f, 0.8f, 0.8f);
+	glColor3f(0.0f, 1.0f, 0.0f);
 	Translate();
 
 	if (flag_Render_Groups == true)
 	{
+		glLineWidth(2);
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 		Groups_Render_Faces();
 	}
@@ -305,7 +307,7 @@ void CL64_Listener_OGL::Groups_Faces_Parts(int Count)
 	int A = 0;
 	int B = 0;
 	int C = 0;
-
+	
 	while (FaceCount < App->CL_Mesh->Mesh_Group[Count]->GroupFaceCount)
 	{
 		A = App->CL_Mesh->Mesh_Group[Count]->Face_Data[FaceCount].a;

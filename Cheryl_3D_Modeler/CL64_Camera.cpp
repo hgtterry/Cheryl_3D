@@ -47,3 +47,23 @@ void CL64_Camera::Reset_Camera(float x, float y, float z)
 		m_CamNode->lookAt(Ogre::Vector3(0, 0, 0), Ogre::Node::TS_WORLD);
 	}
 }
+
+// *************************************************************************
+// *		Reset_View_and_Zoom:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Camera::Reset_View_and_Zoom(void)
+{
+	Ogre::Vector3 cameraPosition;
+
+	Reset_Camera(0, 5, 35);
+	App->CL_Gizmos->Reset_Grid();
+	App->CL_Model->Reset_Model();
+
+	// Calculate the center of the bounding box
+	const auto& boundingBox = App->CL_Model->Imported_Ogre_Ent->getBoundingBox();
+	float centerY = (boundingBox.getMaximum().y + boundingBox.getMinimum().y) * 0.5f;
+	cameraPosition = Ogre::Vector3(0.0f, centerY, 0.0f);
+	App->CL_Ogre->Main_Camera_Node->setPosition(cameraPosition + Ogre::Vector3(0, 0, App->CL_Model->Imported_Ogre_Ent->getBoundingRadius() * 2.8f));
+
+	App->CL_Ogre->Main_Camera_Node->setOrientation(Ogre::Quaternion::IDENTITY);
+}

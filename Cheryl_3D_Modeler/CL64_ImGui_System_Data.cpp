@@ -518,6 +518,16 @@ void CL64_ImGui_System_Data::Data_Test(void)
 		App->CL_Gizmos->Reset_Grid();
 		App->CL_Model->Reset_Model();
 	}
+
+	ImGui::Text("Zoom Model:");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Zoom_Model", ImVec2(40, 0)))
+	{
+		if (App->CL_Model->Imported_Ogre_Ent)
+		{
+			App->CL_Camera->Reset_View_and_Zoom();
+		}
+	}
 }
 
 // *************************************************************************
