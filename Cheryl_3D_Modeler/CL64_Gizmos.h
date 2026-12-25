@@ -30,5 +30,31 @@ public:
 	CL64_Gizmos(void);
 	~CL64_Gizmos(void);
 
+	void Init_Gizmos(Ogre::SceneManager* m_SceneMgr);
+
+	void Grid_Update(bool Create);
+
+	Ogre::ManualObject* Grid_Manual;
+	Ogre::SceneNode* Grid_Node;
+
+	bool flag_ShowGrid;
+	bool flag_ShowDivisions;
+	bool flag_Grid_Created;
+
+	Ogre::ColourValue Grid_ColourMain;
+	Ogre::ColourValue Grid_ColourDivision;
+
+	int Grid_XAxis_min;
+	int	Grid_XAxis_max;
+	int Grid_YAxis_min;
+	int	Grid_YAxis_max;
+	int Grid_ZAxis_min;
+	int	Grid_ZAxis_max;
+
+	Ogre::Vector2 Grid_Division;
+	Ogre::Vector3 Grid_Scale;
+
+private:
+	Ogre::SceneManager* mSceneMgr;
 };
 

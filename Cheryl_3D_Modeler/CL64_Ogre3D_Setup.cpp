@@ -67,7 +67,7 @@ void CL64_Ogre3D_Setup::Init_3D(void)
 	ModelNode->attachObject(manObj);
 
 	// Init Gizmos
-	//App->CL_Gizmos->Init_Gizmos(mSceneMgr);
+	App->CL_Gizmos->Init_Gizmos(mSceneMgr);
 
 	// Initialize ImGui
 	App->CL_ImGui->Init_ImGui();

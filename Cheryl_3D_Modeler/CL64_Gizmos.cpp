@@ -27,8 +27,120 @@ THE SOFTWARE.
 
 CL64_Gizmos::CL64_Gizmos(void)
 {
+	mSceneMgr = nullptr;
+
+	// Grid
+	Grid_Manual = nullptr;
+	Grid_Node = nullptr;
+
+	flag_ShowGrid = true;
+	flag_ShowDivisions = true;
+	flag_Grid_Created = false;
+
+	Grid_YAxis_min = -8;
+	Grid_YAxis_max = 8;
+	Grid_ZAxis_min = -8;
+	Grid_ZAxis_max = 8;
+	Grid_XAxis_min = -8;
+	Grid_XAxis_max = 8;
+
+	Grid_Division = (Ogre::Vector2(2, 2));
+	Grid_Scale = (Ogre::Vector3(4, 4, 4));
+
+	Grid_ColourMain = Ogre::ColourValue(0.7, 0.7, 0, 0.6);
+	Grid_ColourDivision = Ogre::ColourValue(1, 1, 1, 0.4);
+
 }
 
 CL64_Gizmos::~CL64_Gizmos(void)
 {
+}
+
+// *************************************************************************
+// *	  		Init_Gizmos:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Gizmos::Init_Gizmos(Ogre::SceneManager* m_SceneMgr)
+{
+	mSceneMgr = m_SceneMgr;
+
+	Grid_Update(true);
+	flag_Grid_Created = true;
+
+	/*Hair_Update(true);
+
+	Face_Update(true);
+	MarkerBox_Setup();
+	Load_PickSight();
+	Load_Crosshair();
+	Load_All_Axis();*/
+}
+
+// *************************************************************************
+// *	  		Grid_Update:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Gizmos::Grid_Update(bool Create)
+{
+	int i = 0;
+	Ogre::Real r;
+
+	if (Create == true)
+	{
+		Grid_Manual = mSceneMgr->createManualObject("Grid_Manual");
+	}
+
+	Grid_Manual->clear();
+	Grid_Manual->begin("Template/Alpha_Blend_GD64", Ogre::RenderOperation::OT_LINE_LIST, "App_Resource_Group");
+
+	if (flag_ShowGrid == true)
+	{
+		for (int x = Grid_XAxis_min; x <= Grid_XAxis_max; ++x)
+		{
+			Grid_Manual->position(x, 0, Grid_ZAxis_min);
+			Grid_Manual->colour(Grid_ColourMain);
+			Grid_Manual->position(x, 0, Grid_ZAxis_max);
+			Grid_Manual->colour(Grid_ColourMain);
+			if (x < Grid_XAxis_max && flag_ShowDivisions == true)
+			{
+				for (int d = 0; d < Grid_Division.x; ++d)
+				{
+					r = x + (1.0 / Ogre::Real(Grid_Division.x)) * Ogre::Real(d);
+					Grid_Manual->position(r, 0, Grid_ZAxis_min);
+					Grid_Manual->colour(Grid_ColourDivision);
+					Grid_Manual->position(r, 0, Grid_ZAxis_max);
+					Grid_Manual->colour(Grid_ColourDivision);
+				}
+			}
+		}
+
+		for (int z = Grid_ZAxis_min; z <= Grid_ZAxis_max; ++z)
+		{
+			Grid_Manual->position(Ogre::Vector3(Grid_XAxis_min, 0, z));
+			Grid_Manual->colour(Grid_ColourMain);
+			Grid_Manual->position(Ogre::Vector3(Grid_XAxis_max, 0, z));
+			Grid_Manual->colour(Grid_ColourMain);
+			if (z < Grid_ZAxis_max && flag_ShowDivisions == 1)
+			{
+				for (int d = 1; d < Grid_Division.y; ++d)
+				{
+					r = z + (1.0 / Ogre::Real(Grid_Division.y)) * Ogre::Real(d);
+					Grid_Manual->position(Grid_XAxis_min, 0, r);
+					Grid_Manual->colour(Grid_ColourDivision);
+					Grid_Manual->position(Grid_XAxis_max, 0, r);
+					Grid_Manual->colour(Grid_ColourDivision);
+				}
+			}
+		}
+	}
+
+	Grid_Manual->end();
+
+	if (Create == 1)
+	{
+		Grid_Node = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+		Grid_Node->attachObject(Grid_Manual);
+	}
+
+	Grid_Node->setPosition(0, 0, 0);
+	Grid_Node->setVisible(true);
+	Grid_Node->setScale(Grid_Scale.x, Grid_Scale.y, Grid_Scale.z);
 }
