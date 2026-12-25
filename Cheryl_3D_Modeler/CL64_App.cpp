@@ -43,6 +43,7 @@ CL64_App::CL64_App(void)
 	CL_Interface =			nullptr;
 	CL_Gizmos =				nullptr;
 	CL_Camera =				nullptr;
+	CL_Mesh =				nullptr;
 
 	CL_Test =				nullptr;
 
@@ -110,6 +111,7 @@ void CL64_App::InitApp(void)
 	CL_Interface =			new CL64_Interface();
 	CL_Gizmos =				new CL64_Gizmos();
 	CL_Camera =				new CL64_Camera();
+	CL_Mesh =				new CL64_Mesh();
 
 	CL_Test =				new CL64_Test();
 
