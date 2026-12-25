@@ -29,6 +29,7 @@ THE SOFTWARE.
 #include "OgreTrays.h"
 #include "SdkSample.h"
 #include "CL64_Main_Listener.h"
+#include "CL64_Listener_OGL.h"
 
 using namespace Ogre;
 using namespace OgreBites;
@@ -60,7 +61,7 @@ public:
 	Ogre::Viewport* vp;
 
 	CL64_Main_Listener* Main_Listener;
-	//CL64_OGL_Listener* OGL_Listener;
+	CL64_Listener_OGL* Listener_OGL;
 
 	int FPSLock; // FPS Lock Setable (60 FPS Default)
 

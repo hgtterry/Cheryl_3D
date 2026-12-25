@@ -28,17 +28,18 @@ THE SOFTWARE.
 
 CL64_Ogre3D_Setup::CL64_Ogre3D_Setup(void)
 {
-	RenderHwnd = nullptr;
+	RenderHwnd =	nullptr;
 
 	Main_Listener = nullptr;
+	Listener_OGL =	nullptr;
 
-	mRoot = nullptr;
-	mWindow = nullptr;
-	mSceneMgr = nullptr;
-	mCamera = nullptr;
+	mRoot =			nullptr;
+	mWindow =		nullptr;
+	mSceneMgr =		nullptr;
+	mCamera =		nullptr;
 	Main_Camera_Node = nullptr;
-	vp = nullptr;
-	manObj = nullptr;
+	vp =		nullptr;
+	manObj =	nullptr;
 	ModelNode = nullptr;
 
 	Return_Chr[0] = 0;
@@ -275,8 +276,8 @@ void CL64_Ogre3D_Setup::Init_CreateFrameListener(void)
 		Main_Listener = new CL64_Main_Listener();
 		mRoot->addFrameListener(Main_Listener);
 
-		/*OGL_Listener = new CL64_OGL_Listener();
-		mSceneMgr->addRenderQueueListener(OGL_Listener);*/
+		Listener_OGL = new CL64_Listener_OGL();
+		mSceneMgr->addRenderQueueListener(Listener_OGL);
 	}
 	else
 	{

@@ -15,5 +15,7 @@ public:
 	Ogre::SceneNode* Imported_Ogre_Node;
 
 	void Reset_Model();
+	void Clear_Model();
+
 };
 

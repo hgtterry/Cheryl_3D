@@ -156,6 +156,7 @@
     <ClInclude Include="CL64_Interface.h" />
     <ClInclude Include="CL64_Keyboard.h" />
     <ClInclude Include="CL64_Lib_Maths.h" />
+    <ClInclude Include="CL64_Listener_OGL.h" />
     <ClInclude Include="CL64_Main_Listener.h" />
     <ClInclude Include="CL64_Mesh.h" />
     <ClInclude Include="CL64_Model.h" />
@@ -184,6 +185,7 @@
     <ClCompile Include="CL64_Interface.cpp" />
     <ClCompile Include="CL64_Keyboard.cpp" />
     <ClCompile Include="CL64_Lib_Maths.cpp" />
+    <ClCompile Include="CL64_Listener_OGL.cpp" />
     <ClCompile Include="CL64_Main_Listener.cpp" />
     <ClCompile Include="CL64_Mesh.cpp" />
     <ClCompile Include="CL64_Model.cpp" />

@@ -31,6 +31,9 @@
 #include "OgreException.h"
 #include "OgreTextAreaOverlayElement.h"
 
+#include <gl/gl.h>
+#include <gl/glu.h>
+
 namespace Enums
 {
 	enum Selected_Map_View

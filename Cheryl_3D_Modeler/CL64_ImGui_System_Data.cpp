@@ -510,13 +510,6 @@ void CL64_ImGui_System_Data::Data_Test(void)
 		App->CL_Views_Com->Reset_Views_All();
 	}
 
-	ImGui::Text("Test Load:   ");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Load Model", ImVec2(40, 0)))
-	{
-		App->CL_Test->Load_Test_Model();
-	}
-
 	ImGui::Text("Reset 3D View:");
 	ImGui::SameLine(Space);
 	if (ImGui::Button("##Reset Cam", ImVec2(40, 0)))
@@ -532,6 +525,7 @@ void CL64_ImGui_System_Data::Data_Test(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_Model(void)
 {
+	float Space = 150;
 	char Buff[MAX_PATH];
 	
 	if (App->CL_Model->Imported_Ogre_Ent)
@@ -589,6 +583,37 @@ void CL64_ImGui_System_Data::Data_Model(void)
 	ImGui::Text("Face Count %i", App->CL_Model->FaceCount);
 	//ImGui::Text("Bone Count %i", App->CL_Model->BoneCount);
 	
+	ImGui::Text(" ");
+	ImGui::Text(" ");
+
+	ImGui::Text("Test Load:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Model", ImVec2(40, 0)))
+	{
+		App->CL_Test->Load_Test_Model();
+	}
+
+	ImGui::Text("Clear Model:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Clear_Model", ImVec2(40, 0)))
+	{
+		App->CL_Model->Clear_Model();
+	}
+
+	ImGui::Text("Render Mesh:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Render Mesh", ImVec2(40, 0)))
+	{
+		if (App->CL_Ogre->Listener_OGL->flag_Render_Groups == true)
+		{
+			App->CL_Ogre->Listener_OGL->flag_Render_Groups = false;
+		}
+		else
+		{
+			App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
+		}
+		
+	}
 
 	/*ImGui::Text("Model Loaded %i", App->CL_Model->flag_Model_Loaded);
 

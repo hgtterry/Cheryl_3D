@@ -34,6 +34,8 @@ public:
 
 	void Ogre_To_Mesh_Data(Ogre::Entity* Ogre_Entity);
 
+	Base_Group* Mesh_Group[5000];
+
 private:
 	void Ogre_Convert_To_Mesh_Data(Ogre::Entity* Ogre_Entity);
 	void Ogre_Create_MeshGroups(Ogre::Entity* Ogre_Entity);
@@ -53,7 +55,6 @@ private:
 
 	bool flag_Has_Shared_Vertices;
 
-	Base_Group* Mesh_Group[5000];
 	std::vector<Ogre::Vector2> MeshTextureCoords;
 };
 
