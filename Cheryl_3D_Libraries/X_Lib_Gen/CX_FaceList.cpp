@@ -23,7 +23,9 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
+#include "structs.h"
 #include "CX_FaceList.h"
+
 
 CX_FaceList::CX_FaceList(void)
 {
@@ -31,5 +33,84 @@ CX_FaceList::CX_FaceList(void)
 
 CX_FaceList::~CX_FaceList(void)
 {
+}
+
+// *************************************************************************
+// *				Ram_Allocate:- Terry Mo and Hazel 2026				   *
+// *************************************************************************
+void* CX_FaceList::Ram_Allocate(size_t size, const char* Description)
+{
+	// Allocate memory of the specified size
+	void* p = malloc(size);
+
+	// Check if memory allocation was successful
+	if (p != nullptr)
+	{
+		//if (flag_3D_Started == true)
+		//{
+		//	char buff[MAX_PATH];
+		//	sprintf(buff, "Allocated %zu bytes   %s", size, Description);
+		//	// Log the size of the allocated memory
+		//	App->CL_Ogre->Log_Message_To_File((LPSTR)buff);
+		//}
+
+		return p; // Return the allocated memory pointer
+	}
+
+	// Return nullptr if allocation failed
+	return nullptr;
+}
+
+// *************************************************************************
+// *				Ram_Free:- Terry Mo and Hazel 2026				 	   *
+// *************************************************************************
+void CX_FaceList::Ram_Free(void* ptr)
+{
+	/*if (ptr == NULL)
+	{
+		return;
+	}
+
+	free(ptr);*/
+}
+
+// *************************************************************************
+// *							FaceList_Create						 	   *
+// *************************************************************************
+FaceList* CX_FaceList::FaceList_Create(int NumFaces)
+{
+	FaceList* pList;
+
+	// allocate the structure
+	pList = (FaceList*)Ram_Allocate(sizeof(FaceList), "FaceList_Create");
+	if (pList != NULL)
+	{
+		pList->NumFaces = 0;
+		pList->Limit = NumFaces;
+		// allocate space for NumFaces pointers
+		pList->Faces = (struct FaceTag**)Ram_Allocate(NumFaces * sizeof(Face*), "Create Faces");
+		if (pList->Faces != NULL)
+		{
+			int i;
+			// set the pointers to NULL
+			for (i = 0; i < pList->Limit; i++)
+			{
+				pList->Faces[i] = NULL;
+			}
+		}
+		pList->Dirty = true;
+	}
+
+	return pList;
+}
+
+// *************************************************************************
+// *						FaceList_AddFace						 	   *
+// *************************************************************************
+void CX_FaceList::FaceList_AddFace(FaceList* pList, Face* pFace)
+{
+	pList->Faces[pList->NumFaces] = pFace;
+	++(pList->NumFaces);
+	pList->Dirty = true;
 }
 

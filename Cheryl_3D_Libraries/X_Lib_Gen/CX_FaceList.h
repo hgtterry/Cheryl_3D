@@ -24,13 +24,17 @@ THE SOFTWARE.
 
 #pragma once
 
-//#include "CX_Face.h"
-
 class CX_FaceList
 {
 public:
 	CX_FaceList(void);
 	~CX_FaceList(void);
+
+	void* Ram_Allocate(size_t size, const char* Description);
+	void Ram_Free(void* ptr);
+
+	FaceList* FaceList_Create(int NumFaces);
+	void FaceList_AddFace(FaceList* pList, Face* pFace);
 };
 
 

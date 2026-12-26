@@ -1,11 +1,12 @@
 #include "pch.h"
 #include "CL64_App.h"
-#include "CL64_Test.h"
 #include "Structs.h"
+#include "CL64_Test.h"
+
 
 CL64_Test::CL64_Test()
 {
-	
+	Model_Brush = NULL;
 }
 
 CL64_Test::~CL64_Test()
@@ -45,73 +46,81 @@ void CL64_Test::Load_Test_Model()
 	App->CL_Camera->Reset_View_and_Zoom();
 
 	App->CL_Mesh->Ogre_To_Mesh_Data(m_Model_Ent);
+
+	Create_Brush();
 }
+
+#include "CX_FaceList.h"
+#include "CX_Face.h"
+#include "CX_Brush.h"
 
 // *************************************************************************
 // *			Create_Brush:- Terry and Hazel Flanigan 2026 			   *
 // *************************************************************************
 void CL64_Test::Create_Brush()
 {
-	FaceList* fl;
+	auto p_Face_List = CX_FaceList();
+	auto p_Face = CX_Face();
+	auto p_Brush = CX_Brush();
+
 	Face* f;
 	
 	int NumFaces = App->CL_Model->FaceCount;
-	//fl = App->CL_X_FaceList->FaceList_Create(NumFaces);
-	//if (!fl)
-	//{
-	//	App->Say("Can not create Faces");
+	FaceList* fl = p_Face_List.FaceList_Create(NumFaces);
+	if (!fl)
+	{
+		App->Say_Win("Can not create Faces");
+		return;
+	}
 
-	//	return;
-	//}
+	int GroupCount = App->CL_Model->GroupCount;
+	int Count = 0;
 
-	//int GroupCount = App->CL_Model->GroupCount;
-	//int Count = 0;
+	while (Count < GroupCount)
+	{
+		//MeshData_Face_Groups(Count);
+		auto& p_Group = App->CL_Mesh->Mesh_Group[Count];
+		int faceCount = p_Group->GroupFaceCount;
 
-	//while (Count < GroupCount)
-	//{
-	//	//MeshData_Face_Groups(Count);
-	//	auto& group = App->CL_Mesh->Group[Count];
-	//	int faceCount = group->GroupFaceCount;
+		// Iterate through each face in the group
+		for (int i = 0; i < faceCount; ++i)
+		{
+			T_Vec3 FaceVerts[3];
 
-	//	// Iterate through each face in the group
-	//	for (int i = 0; i < faceCount; ++i)
-	//	{
-	//		T_Vec3 FaceVerts[3];
+			// Retrieve vertex indices for the current face
+			int A = p_Group->Face_Data[i].a;
+			int B = p_Group->Face_Data[i].b;
+			int C = p_Group->Face_Data[i].c;
 
-	//		// Retrieve vertex indices for the current face
-	//		int A = group->Face_Data[i].a;
-	//		int B = group->Face_Data[i].b;
-	//		int C = group->Face_Data[i].c;
+			// Specify the vertices of the polygon
+			FaceVerts[0].x = p_Group->vertex_Data[A].x;
+			FaceVerts[0].y = p_Group->vertex_Data[A].y;
+			FaceVerts[0].z = p_Group->vertex_Data[A].z;
 
-	//		// Specify the vertices of the polygon
-	//		FaceVerts[0].x = group->vertex_Data[A].x;
-	//		FaceVerts[0].y = group->vertex_Data[A].y;
-	//		FaceVerts[0].z = group->vertex_Data[A].z;
+			FaceVerts[1].x = p_Group->vertex_Data[B].x;
+			FaceVerts[1].y = p_Group->vertex_Data[B].y;
+			FaceVerts[1].z = p_Group->vertex_Data[B].z;
 
-	//		FaceVerts[1].x = group->vertex_Data[B].x;
-	//		FaceVerts[1].y = group->vertex_Data[B].y;
-	//		FaceVerts[1].z = group->vertex_Data[B].z;
+			FaceVerts[2].x = p_Group->vertex_Data[C].x;
+			FaceVerts[2].y = p_Group->vertex_Data[C].y;
+			FaceVerts[2].z = p_Group->vertex_Data[C].z;
 
-	//		FaceVerts[2].x = group->vertex_Data[C].x;
-	//		FaceVerts[2].y = group->vertex_Data[C].y;
-	//		FaceVerts[2].z = group->vertex_Data[C].z;
+			f = p_Face.Face_Create(3, FaceVerts, 0);
 
-	//		f = App->CL_X_Face->Face_Create(3, FaceVerts, 0);
+			if (f)
+			{
+				p_Face_List.FaceList_AddFace(fl, f);
+			}
+		}
 
-	//		if (f)
-	//		{
-	//			App->CL_X_FaceList->FaceList_AddFace(fl, f);
-	//		}
-	//	}
+		Count++;
+	}
 
-	//	Count++;
-	//}
+	Model_Brush = NULL;
+	Model_Brush = p_Brush.Brush_Create(BRUSH_LEAF, fl, NULL);
 
-	//Model_Brush = NULL;
-	//Model_Brush = App->CL_X_Brush->Brush_Create(BRUSH_LEAF, fl, NULL);
-
-	//if (Model_Brush)
-	//{
+	if (Model_Brush)
+	{
 	//	App->CL_Level->Level_AppendBrush(Model_Brush);
 
 	//	App->CL_Doc->SetDefaultBrushTexInfo(Model_Brush);
@@ -124,5 +133,5 @@ void CL64_Test::Create_Brush()
 
 	//	App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
 		//App->Say("Brush Created");
-	//}
+	}
 }

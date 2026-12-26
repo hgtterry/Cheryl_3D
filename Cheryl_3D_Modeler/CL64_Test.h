@@ -1,4 +1,7 @@
 #pragma once
+
+#include "Structs.h"
+
 class CL64_Test
 {
 public:
@@ -7,6 +10,8 @@ public:
 
 	void Load_Test_Model();
 	void Create_Brush();
+
+	Brush* Model_Brush;
 
 };
 

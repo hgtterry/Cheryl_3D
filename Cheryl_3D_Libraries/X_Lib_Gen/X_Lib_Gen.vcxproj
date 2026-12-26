@@ -148,6 +148,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="CX_Array.h" />
+    <ClInclude Include="CX_Brush.h" />
+    <ClInclude Include="CX_Face.h" />
     <ClInclude Include="CX_FaceList.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="G_Box.h" />
@@ -155,6 +157,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CX_Array.cpp" />
+    <ClCompile Include="CX_Brush.cpp" />
+    <ClCompile Include="CX_Face.cpp" />
     <ClCompile Include="CX_FaceList.cpp" />
     <ClCompile Include="G_Box.cpp" />
     <ClCompile Include="pch.cpp">

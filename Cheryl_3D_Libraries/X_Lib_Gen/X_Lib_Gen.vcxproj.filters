@@ -30,6 +30,12 @@
     <ClInclude Include="CX_FaceList.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CX_Face.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CX_Brush.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="X_Lib_Gen.cpp">
@@ -45,6 +51,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CX_FaceList.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CX_Face.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CX_Brush.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
