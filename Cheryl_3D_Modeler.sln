@@ -15,7 +15,6 @@ Global
 		{C05B71EB-66D2-4A9D-AF5D-BB79FDB41BDD}.Release|x64.ActiveCfg = Release|x64
 		{C05B71EB-66D2-4A9D-AF5D-BB79FDB41BDD}.Release|x64.Build.0 = Release|x64
 		{94A993C8-4310-41C3-90DB-56C8E3E38E4C}.Release|x64.ActiveCfg = Release|x64
-		{94A993C8-4310-41C3-90DB-56C8E3E38E4C}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
