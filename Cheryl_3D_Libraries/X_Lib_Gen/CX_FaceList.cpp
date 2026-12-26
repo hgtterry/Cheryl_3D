@@ -114,3 +114,36 @@ void CX_FaceList::FaceList_AddFace(FaceList* pList, Face* pFace)
 	pList->Dirty = true;
 }
 
+#include "CX_Face.h"
+// *************************************************************************
+// *						FaceList_GetBounds						 	   *
+// *************************************************************************
+void CX_FaceList::FaceList_GetBounds(const FaceList* pList, Box3d* pBounds)
+{
+	auto p_Face = CX_Face();
+	auto p_Box = CX_Box();
+
+	int i;
+
+	if (pList->Dirty)
+	{
+		Box3d	Bounds;
+
+		p_Face.Face_GetBounds(pList->Faces[0], &Bounds);
+
+		for (i = 1; i < pList->NumFaces; i++)
+		{
+			Box3d FaceBounds;
+
+			p_Face.Face_GetBounds(pList->Faces[i], &FaceBounds);
+			p_Box.Box3d_Union(&Bounds, &FaceBounds, &Bounds);
+		}
+
+
+		((FaceList*)pList)->Bounds = Bounds;
+		((FaceList*)pList)->Dirty = false;
+	}
+
+	*pBounds = pList->Bounds;
+}
+

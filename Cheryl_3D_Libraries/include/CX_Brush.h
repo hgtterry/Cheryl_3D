@@ -17,6 +17,7 @@ public:
 	void Ram_Free(void* ptr);
 
 	Brush* Brush_Create(int Type, const FaceList* fl, const BrushList* BList);
-
+	void BrushList_GetBounds(const BrushList* BList, Box3d* pBounds);
+	void Brush_Bound(Brush* b);
 };
 

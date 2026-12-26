@@ -49,14 +49,19 @@ void CX_Brush::Ram_Free(void* ptr)
 	free(ptr);*/
 }
 
+#include "CX_FaceList.h"
+
 // *************************************************************************
 // *							Brush_Create							   *
 // *************************************************************************
 Brush* CX_Brush::Brush_Create(int Type, const FaceList* fl, const BrushList* BList)
 {
+	auto p_FaceList = CX_FaceList();
+
 	Brush* pBrush;
 
 	pBrush = (Brush*)Ram_Allocate(sizeof(Brush), "Brush_Create");
+
 	if (pBrush != NULL)
 	{
 		pBrush->Prev = NULL;
@@ -80,7 +85,7 @@ Brush* CX_Brush::Brush_Create(int Type, const FaceList* fl, const BrushList* BLi
 			pBrush->Faces = NULL;
 			pBrush->BList = (BrushList*)BList;
 			pBrush->Flags = BRUSH_SOLID;
-			//BrushList_GetBounds(BList, &pBrush->BoundingBox);
+			BrushList_GetBounds(BList, &pBrush->BoundingBox);
 			break;
 
 		case	BRUSH_LEAF:
@@ -91,7 +96,7 @@ Brush* CX_Brush::Brush_Create(int Type, const FaceList* fl, const BrushList* BLi
 			pBrush->Faces = (FaceList*)fl;
 			pBrush->BList = NULL;
 			pBrush->Flags = BRUSH_SOLID;
-			//App->CL_X_FaceList->FaceList_GetBounds(fl, &pBrush->BoundingBox);
+			p_FaceList.FaceList_GetBounds(fl, &pBrush->BoundingBox);
 			break;
 
 		default:
@@ -100,4 +105,54 @@ Brush* CX_Brush::Brush_Create(int Type, const FaceList* fl, const BrushList* BLi
 	}
 
 	return pBrush;
+}
+//#include "G_Box.h"
+// *************************************************************************
+// *						BrushList_GetBounds							   *
+// *************************************************************************
+void CX_Brush::BrushList_GetBounds(const BrushList* BList, Box3d* pBounds)
+{
+	auto p_Box = CX_Box();
+
+	Box3d	Bounds;
+	Box3d	BrushBounds;
+	Brush* b;
+
+	assert(BList != NULL);
+	assert(pBounds != NULL);
+
+	b = BList->First;
+	Brush_Bound(b);
+	Bounds = b->BoundingBox;
+
+	for (; b; b = b->Next)
+	{
+		Brush_Bound(b);
+		BrushBounds = b->BoundingBox;
+
+		p_Box.Box3d_Union(&Bounds, &BrushBounds, &Bounds);
+	}
+	*pBounds = Bounds;
+}
+
+#include "CX_FaceList.h"
+// *************************************************************************
+// *							Brush_Bound								   *
+// *************************************************************************
+void CX_Brush::Brush_Bound(Brush* b)
+{
+	auto p_Box = CX_Box();
+	auto p_FaceList = CX_FaceList();
+	assert(b);
+
+	p_Box.Box3d_SetBogusBounds(&b->BoundingBox);
+
+	if (b->Type == BRUSH_MULTI)
+	{
+		BrushList_GetBounds(b->BList, &b->BoundingBox);
+	}
+	else
+	{
+		p_FaceList.FaceList_GetBounds(b->Faces, &b->BoundingBox);
+	}
 }

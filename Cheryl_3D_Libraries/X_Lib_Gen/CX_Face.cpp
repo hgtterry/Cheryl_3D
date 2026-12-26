@@ -271,3 +271,22 @@ void CX_Face::Face_SetTexInfoPlane(TexInfo* t, T_Vec3 const* pNormal)
 
 	t->DirtyFlag = true;
 }
+
+// *************************************************************************
+// *						Face_GetBounds								   *
+// *************************************************************************
+void CX_Face::Face_GetBounds(const Face* f, Box3d* b)
+{
+	auto p_Box = CX_Box();
+
+	int i;
+
+	assert(f != NULL);
+	assert(b != NULL);
+
+	p_Box.Box3d_SetBogusBounds(b);
+	for (i = 0; i < f->NumPoints; i++)
+	{
+		p_Box.Box3d_AddPoint(b, f->Points[i].x, f->Points[i].y, f->Points[i].z);
+	}
+}

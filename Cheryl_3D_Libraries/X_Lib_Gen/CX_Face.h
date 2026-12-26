@@ -16,6 +16,6 @@ public:
 	void Face_SetTexturePos(Face* f);
 	signed int Face_SetPlaneFromFace(Face* f);
 	void Face_SetTexInfoPlane(TexInfo* t, T_Vec3 const* pNormal);
-
+	void Face_GetBounds(const Face* f, Box3d* b);
 };
 
