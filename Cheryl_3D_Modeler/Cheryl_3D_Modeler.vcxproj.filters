@@ -158,6 +158,9 @@
     <ClCompile Include="CL64_Listener_OGL.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Structures.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Cheryl_3D_Modeler.rc">
