@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 - 2026 HGT_Software W.T.Flanigan H.C.Flanigan
+Copyright (c) 2024 - 2027 HGT_Software W.T.Flanigan H.C.Flanigan
 
 Cheryl 3D Modeler
 

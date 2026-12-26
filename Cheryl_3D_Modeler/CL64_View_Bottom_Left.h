@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 - 2026 HGT_Software W.T.Flanigan H.C.Flanigan
+Copyright (c) 2024 - 2027 HGT_Software W.T.Flanigan H.C.Flanigan
 
 Cheryl 3D Modeler
 
@@ -35,6 +35,8 @@ public:
 	float m_GridSize;
 	float m_GridSnapSize;
 	float m_Zoom_Scale;
+
+	float m_ZoomFactor;
 
 	HWND Bottom_Left_Window_Hwnd;
 	HWND Bottom_Left_Banner_Hwnd;

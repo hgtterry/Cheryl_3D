@@ -16,9 +16,11 @@ public:
 
 	void Reset_Model();
 	void Clear_Model();
-	void Show_Model(bool Show);
 
-	bool Ogre_Model_Visible;
+	// Show Hide the Imported Ogre Model (Imported_Ogre_Ent)
+	void Show_Model(bool Show); 
+
+	bool Ogre_Model_Visible; //Is the Imported Ogre Model (Imported_Ogre_Ent) Visibile
 
 };
 

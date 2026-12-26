@@ -1,5 +1,5 @@
 /*
-Copyright (c) 2024 - 2026 HGT_Software W.T.Flanigan H.C.Flanigan
+Copyright (c) 2024 - 2027 HGT_Software W.T.Flanigan H.C.Flanigan
 
 Cheryl 3D Modeler
 
@@ -37,7 +37,7 @@ CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 	m_GridSize = 128;
 	m_GridSnapSize = 8;
 	m_Zoom_Scale = (float)0.1;
-
+	m_ZoomFactor = (float)0.5;
 	BackGround_Brush = CreateSolidBrush(RGB(60, 60, 60));
 
 	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
