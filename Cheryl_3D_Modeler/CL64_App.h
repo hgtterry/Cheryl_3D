@@ -30,7 +30,9 @@ THE SOFTWARE.
 #include "CL64_View_Top_Right.h"
 #include "CL64_View_Bottom_Left.h"
 #include "CL64_View_3D.h"
+
 #include "CL64_Lib_Maths.h"
+
 #include "CX_Box.h"
 #include "CL64_Ogre3D_Setup.h"
 #include "CL64_ImGui.h"
