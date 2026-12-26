@@ -7,6 +7,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Cheryl_3D_Modeler", "Cheryl
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "X_Lib_Maths", "Cheryl_3D_Libraries\X_Lib_Maths\X_Lib_Maths.vcxproj", "{94A993C8-4310-41C3-90DB-56C8E3E38E4C}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "X_Lib_Gen", "Cheryl_3D_Libraries\X_Lib_Gen\X_Lib_Gen.vcxproj", "{5D0335FC-CD6C-4833-905C-B4A594172CA0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Release|x64 = Release|x64
@@ -15,6 +17,8 @@ Global
 		{C05B71EB-66D2-4A9D-AF5D-BB79FDB41BDD}.Release|x64.ActiveCfg = Release|x64
 		{C05B71EB-66D2-4A9D-AF5D-BB79FDB41BDD}.Release|x64.Build.0 = Release|x64
 		{94A993C8-4310-41C3-90DB-56C8E3E38E4C}.Release|x64.ActiveCfg = Release|x64
+		{5D0335FC-CD6C-4833-905C-B4A594172CA0}.Release|x64.ActiveCfg = Release|x64
+		{5D0335FC-CD6C-4833-905C-B4A594172CA0}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

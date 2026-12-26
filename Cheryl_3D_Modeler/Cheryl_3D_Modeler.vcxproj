@@ -141,7 +141,7 @@
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
       <OutputFile>$(OutDir)Cheryl_3D_Modeler.exe</OutputFile>
-      <AdditionalDependencies>comctl32.lib;OgreMain.lib;OgreOverlay.lib;OgreRTShaderSystem.lib;OgreBites.lib;opengl32.lib;glu32.lib;Lib_Maths.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>comctl32.lib;OgreMain.lib;OgreOverlay.lib;OgreRTShaderSystem.lib;OgreBites.lib;opengl32.lib;glu32.lib;Lib_Maths.lib;X_Lib_Gen.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>..\Cheryl_3D_Libraries\bin;..\Common_64\Ogre3D\libs;..\Common_64\Bullet\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
@@ -167,7 +167,6 @@
     <ClInclude Include="CL64_View_Bottom_Left.h" />
     <ClInclude Include="CL64_View_Top_Left.h" />
     <ClInclude Include="CL64_View_Top_Right.h" />
-    <ClInclude Include="CX_Box.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Resource.h" />
@@ -195,7 +194,6 @@
     <ClCompile Include="CL64_View_Bottom_Left.cpp" />
     <ClCompile Include="CL64_View_Top_Left.cpp" />
     <ClCompile Include="CL64_View_Top_Right.cpp" />
-    <ClCompile Include="CX_Box.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

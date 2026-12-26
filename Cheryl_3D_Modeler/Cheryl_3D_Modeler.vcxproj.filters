@@ -51,9 +51,6 @@
     <ClInclude Include="CL64_View_3D.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CX_Box.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="CL64_Ogre3D_Setup.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -120,9 +117,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CL64_View_3D.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="CX_Box.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CL64_Ogre3D_Setup.cpp">

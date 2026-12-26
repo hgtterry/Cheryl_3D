@@ -33,7 +33,7 @@ THE SOFTWARE.
 
 #include "CL64_Lib_Maths.h"
 
-#include "CX_Box.h"
+#include "G_Box.h"
 #include "CL64_Ogre3D_Setup.h"
 #include "CL64_ImGui.h"
 #include "CL64_ImGui_System_Data.h"

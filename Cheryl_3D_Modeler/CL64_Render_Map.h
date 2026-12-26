@@ -36,6 +36,12 @@ enum ViewTypes
 	VIEWOGRE = 64
 };
 
+typedef struct PlaneTag
+{
+	T_Vec3	Normal;
+	float	Dist;
+} GPlane;
+
 typedef struct ViewVarsTag
 {
 	HWND				hDlg = nullptr; // The Views HWND
