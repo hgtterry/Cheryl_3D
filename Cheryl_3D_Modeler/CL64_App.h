@@ -59,7 +59,9 @@ public:
 	CL64_View_Top_Right*	CL_View_Top_Right;
 	CL64_View_Bottom_Left*	CL_View_Bottom_Left;
 	CL64_View_3D*			CL_View_3D;
+
 	CL64_Lib_Maths*			CL_X_Maths;
+
 	CX_Box*					CL_X_Box;
 	CL64_Ogre3D_Setup*		CL_Ogre;
 	CL64_ImGui*				CL_ImGui;

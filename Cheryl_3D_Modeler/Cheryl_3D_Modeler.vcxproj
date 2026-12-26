@@ -134,15 +134,15 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>..\Common_64\Ogre3D\include\OGRE\RTShaderSystem;..\Common_64\Ogre3D\include\OGRE\Bites;..\Common_64\Ogre3D\include\OGRE;..\Common_64\Ogre3D\include\OGRE\Overlay;..\Common_64\Bullet\Source;..\Common_64\Bullet\Source\LinearMath;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\Cheryl_3D_Libraries\include;..\Common_64\Ogre3D\include\OGRE\RTShaderSystem;..\Common_64\Ogre3D\include\OGRE\Bites;..\Common_64\Ogre3D\include\OGRE;..\Common_64\Ogre3D\include\OGRE\Overlay;..\Common_64\Bullet\Source;..\Common_64\Bullet\Source\LinearMath;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
       <OutputFile>$(OutDir)Cheryl_3D_Modeler.exe</OutputFile>
-      <AdditionalDependencies>comctl32.lib;OgreMain.lib;OgreOverlay.lib;OgreRTShaderSystem.lib;OgreBites.lib;opengl32.lib;glu32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>..\Common_64\Ogre3D\libs;..\Common_64\Bullet\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>comctl32.lib;OgreMain.lib;OgreOverlay.lib;OgreRTShaderSystem.lib;OgreBites.lib;opengl32.lib;glu32.lib;Lib_Maths.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\Cheryl_3D_Libraries\bin;..\Common_64\Ogre3D\libs;..\Common_64\Bullet\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -155,7 +155,6 @@
     <ClInclude Include="CL64_ImGui_System_Data.h" />
     <ClInclude Include="CL64_Interface.h" />
     <ClInclude Include="CL64_Keyboard.h" />
-    <ClInclude Include="CL64_Lib_Maths.h" />
     <ClInclude Include="CL64_Listener_OGL.h" />
     <ClInclude Include="CL64_Main_Listener.h" />
     <ClInclude Include="CL64_Mesh.h" />
@@ -184,7 +183,6 @@
     <ClCompile Include="CL64_ImGui_System_Data.cpp" />
     <ClCompile Include="CL64_Interface.cpp" />
     <ClCompile Include="CL64_Keyboard.cpp" />
-    <ClCompile Include="CL64_Lib_Maths.cpp" />
     <ClCompile Include="CL64_Listener_OGL.cpp" />
     <ClCompile Include="CL64_Main_Listener.cpp" />
     <ClCompile Include="CL64_Mesh.cpp" />
