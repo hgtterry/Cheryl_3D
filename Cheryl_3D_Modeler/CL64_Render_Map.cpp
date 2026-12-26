@@ -23,7 +23,7 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
-#include "CL64_App.h"
+//#include "CL64_App.h"
 #include "CL64_Render_Map.h"
 
 CL64_Render_Map::CL64_Render_Map(void)
@@ -44,13 +44,14 @@ static const T_Vec3	VecOrigin = { 0.0f, 0.0f, 0.0f };
 #define	VectorToSUB(a, b) (*((((float *)(&a))) + (b)))
 
 #pragma warning(disable : 6385)
-
+#include "G_Box.h"
 // *************************************************************************
 // *	  					Render_Grid_FromSize						   *
 // *************************************************************************
 void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, RECT Rect)
 {
-	auto& m_Maths = App->CL_X_Maths; // Maths Library
+	auto Maths_Lib = CL64_Lib_Maths();
+	auto Box_Lib = CX_Box();
 
 	cv->Width = Rect.right;
 	cv->Height = Rect.bottom;
@@ -67,7 +68,8 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 	Render_ViewToWorld(cv, Units_Round(cv->Width + Interval), Units_Round(cv->Height + Interval), &Delt2);
 
 	Box3d ViewBox;
-	App->CL_X_Box->Box3d_Set(&ViewBox, Delt.x, Delt.y, Delt.z, Delt2.x, Delt2.y, Delt2.z);
+
+	Box_Lib.Box3d_Set(&ViewBox, Delt.x, Delt.y, Delt.z, Delt2.x, Delt2.y, Delt2.z);
 
 	VectorToSUB(ViewBox.Min, inidx) = -FLT_MAX;
 	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;
@@ -81,36 +83,36 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 	}
 
 	// Initialize step vectors for grid lines
-	m_Maths->Vector3_Copy(&VecOrigin, &xstep);
-	m_Maths->Vector3_Copy(&VecOrigin, &ystep);
+	Maths_Lib.Vector3_Copy(&VecOrigin, &xstep);
+	Maths_Lib.Vector3_Copy(&VecOrigin, &ystep);
 	VectorToSUB(ystep, yaxis) = static_cast<float>(Interval);
 	VectorToSUB(xstep, xaxis) = static_cast<float>(Interval);
 
 	POINT sp{ 0, 0 };
 
 	//                                                 Draw horizontal lines
-	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt);
-	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt2);
+	Maths_Lib.Vector3_Copy(&ViewBox.Min, &Delt);
+	Maths_Lib.Vector3_Copy(&ViewBox.Min, &Delt2);
 	VectorToSUB(Delt2, xaxis) = VectorToSUB(ViewBox.Max, xaxis);
 	int cnt_horiz = Units_Round((VectorToSUB(ViewBox.Max, yaxis) - VectorToSUB(ViewBox.Min, yaxis)) * gsinv);
 
 	for (int count = 0; count < cnt_horiz; count++)
 	{
-		sp = App->CL_Render_Map->Render_OrthoWorldToView(cv, &Delt);
+		sp = Render_OrthoWorldToView(cv, &Delt);
 		MoveToEx(hDC, 0, sp.y, NULL);
 
-		sp = App->CL_Render_Map->Render_OrthoWorldToView(cv, &Delt2);
+		sp = Render_OrthoWorldToView(cv, &Delt2);
 		LineTo(hDC, cv->Width, sp.y);
 
-		m_Maths->Vector3_Add(&Delt, &ystep, &Delt);
-		m_Maths->Vector3_Add(&Delt2, &ystep, &Delt2);
+		Maths_Lib.Vector3_Add(&Delt, &ystep, &Delt);
+		Maths_Lib.Vector3_Add(&Delt2, &ystep, &Delt2);
 		
 	}
 
 	//Sleep(100);
 	//                                                 Draw vertical lines
-	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt);
-	m_Maths->Vector3_Copy(&ViewBox.Min, &Delt2);
+	Maths_Lib.Vector3_Copy(&ViewBox.Min, &Delt);
+	Maths_Lib.Vector3_Copy(&ViewBox.Min, &Delt2);
 	VectorToSUB(Delt2, yaxis) = VectorToSUB(ViewBox.Max, yaxis);
 	int cnt_vert = Units_Round((VectorToSUB(ViewBox.Max, xaxis) - VectorToSUB(ViewBox.Min, xaxis)) * gsinv);
 
@@ -122,8 +124,8 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 		sp = Render_OrthoWorldToView(cv, &Delt2);
 		LineTo(hDC, sp.x, cv->Height);
 
-		m_Maths->Vector3_Add(&Delt, &xstep, &Delt);
-		m_Maths->Vector3_Add(&Delt2, &xstep, &Delt2);
+		Maths_Lib.Vector3_Add(&Delt, &xstep, &Delt);
+		Maths_Lib.Vector3_Add(&Delt2, &xstep, &Delt2);
 	}
 }
 
@@ -132,35 +134,35 @@ void CL64_Render_Map::Render_Grid_FromSize(ViewVars* cv, int Interval, HDC hDC, 
 // *************************************************************************
 void CL64_Render_Map::Render_ViewToWorld(const ViewVars* cv, const int x, const int y, T_Vec3* wp)
 {
+	auto Maths_Lib = CL64_Lib_Maths();
 	float	ZoomInv = 1.0f / cv->ZoomFactor;
 
 	switch (cv->ViewType)
 	{
 	case TOP_LEFT_VIEW:
 	{
-		App->CL_X_Maths->Vector3_Set(wp, (x - cv->XCenter), 0.0f, (y - cv->YCenter));
-		App->CL_X_Maths->Vector3_Scale(wp, ZoomInv, wp);
-		App->CL_X_Maths->Vector3_Add(wp, &cv->CamPos, wp);
+		Maths_Lib.Vector3_Set(wp, (x - cv->XCenter), 0.0f, (y - cv->YCenter));
+		Maths_Lib.Vector3_Scale(wp, ZoomInv, wp);
+		Maths_Lib.Vector3_Add(wp, &cv->CamPos, wp);
 		break;
 	}
 	case BOTTOM_LEFT_VIEW:
 	{
-
-		App->CL_X_Maths->Vector3_Set(wp, (x - cv->XCenter), -(y - cv->YCenter), 0.0f);
-		App->CL_X_Maths->Vector3_Scale(wp, ZoomInv, wp);
-		App->CL_X_Maths->Vector3_Add(wp, &cv->CamPos, wp);
+		Maths_Lib.Vector3_Set(wp, (x - cv->XCenter), -(y - cv->YCenter), 0.0f);
+		Maths_Lib.Vector3_Scale(wp, ZoomInv, wp);
+		Maths_Lib.Vector3_Add(wp, &cv->CamPos, wp);
 		break;
 	}
 	case TOP_RIGHT_VIEW:
 	{
-		App->CL_X_Maths->Vector3_Set(wp, 0.0f, -(y - cv->YCenter), (x - cv->XCenter));
-		App->CL_X_Maths->Vector3_Scale(wp, ZoomInv, wp);
-		App->CL_X_Maths->Vector3_Add(wp, &cv->CamPos, wp);
+		Maths_Lib.Vector3_Set(wp, 0.0f, -(y - cv->YCenter), (x - cv->XCenter));
+		Maths_Lib.Vector3_Scale(wp, ZoomInv, wp);
+		Maths_Lib.Vector3_Add(wp, &cv->CamPos, wp);
 		break;
 	}
 	default:
 	{
-		App->CL_X_Maths->Vector3_Set
+		Maths_Lib.Vector3_Set
 		(
 			wp,
 			-(x - cv->XCenter) * (cv->MaxScreenScaleInv),
@@ -173,7 +175,7 @@ void CL64_Render_Map::Render_ViewToWorld(const ViewVars* cv, const int x, const 
 		break;
 	}
 
-	App->CL_X_Maths->Vector3_Normalize(wp);
+	Maths_Lib.Vector3_Normalize(wp);
 
 	}
 }
@@ -183,6 +185,7 @@ void CL64_Render_Map::Render_ViewToWorld(const ViewVars* cv, const int x, const 
 // *************************************************************************
 POINT CL64_Render_Map::Render_OrthoWorldToView(const ViewVars* cv, T_Vec3 const* wp)
 {
+	auto Maths_Lib = CL64_Lib_Maths();
 	POINT	sc = { 0, 0 };
 	T_Vec3 ptView;
 
@@ -190,8 +193,8 @@ POINT CL64_Render_Map::Render_OrthoWorldToView(const ViewVars* cv, T_Vec3 const*
 	{
 	case TOP_LEFT_VIEW:
 	{
-		App->CL_X_Maths->Vector3_Subtract(wp, &cv->CamPos, &ptView);
-		App->CL_X_Maths->Vector3_Scale(&ptView, cv->ZoomFactor, &ptView);
+		Maths_Lib.Vector3_Subtract(wp, &cv->CamPos, &ptView);
+		Maths_Lib.Vector3_Scale(&ptView, cv->ZoomFactor, &ptView);
 
 		sc.x = (int)(cv->XCenter + ptView.x);
 		sc.y = (int)(cv->YCenter + ptView.z);
@@ -199,8 +202,8 @@ POINT CL64_Render_Map::Render_OrthoWorldToView(const ViewVars* cv, T_Vec3 const*
 	}
 	case BOTTOM_LEFT_VIEW:
 	{
-		App->CL_X_Maths->Vector3_Subtract(wp, &cv->CamPos, &ptView);
-		App->CL_X_Maths->Vector3_Scale(&ptView, cv->ZoomFactor, &ptView);
+		Maths_Lib.Vector3_Subtract(wp, &cv->CamPos, &ptView);
+		Maths_Lib.Vector3_Scale(&ptView, cv->ZoomFactor, &ptView);
 
 		sc.x = (int)(cv->XCenter + ptView.x);
 		sc.y = (int)(cv->YCenter - ptView.y);
@@ -208,8 +211,8 @@ POINT CL64_Render_Map::Render_OrthoWorldToView(const ViewVars* cv, T_Vec3 const*
 	}
 	case TOP_RIGHT_VIEW:
 	{
-		App->CL_X_Maths->Vector3_Subtract(wp, &cv->CamPos, &ptView);
-		App->CL_X_Maths->Vector3_Scale(&ptView, cv->ZoomFactor, &ptView);
+		Maths_Lib.Vector3_Subtract(wp, &cv->CamPos, &ptView);
+		Maths_Lib.Vector3_Scale(&ptView, cv->ZoomFactor, &ptView);
 
 		sc.x = (int)(cv->XCenter + ptView.z);
 		sc.y = (int)(cv->YCenter - ptView.y);

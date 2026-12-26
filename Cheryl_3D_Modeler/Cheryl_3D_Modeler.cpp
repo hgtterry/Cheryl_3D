@@ -26,6 +26,8 @@ THE SOFTWARE.
 #include "framework.h"
 #include "Cheryl_3D_Modeler.h"
 
+#include "G_Box.h"
+
 #define MAX_LOADSTRING 100
 
 // Global Variables:
@@ -243,8 +245,10 @@ INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
     {
     case WM_INITDIALOG:
     {
-        char buf[MAX_PATH];
+        auto Maths_Lib = CL64_Lib_Maths();
+        auto Box_Lib = CX_Box();
 
+        char buf[MAX_PATH];
        /* strcpy(buf, "");
         strcat(buf, App->App_Title);
         strcat(buf, "  (64bit Build)");*/
@@ -262,11 +266,12 @@ INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 
         SendDlgItemMessage(hDlg, IDC_LIST_ABOUT_VERSIONS, LB_ADDSTRING, (WPARAM)0, (LPARAM)" ");
 
-        SendDlgItemMessage(hDlg, IDC_LIST_ABOUT_VERSIONS, LB_ADDSTRING, (WPARAM)0, (LPARAM)App->CL_X_Maths->GetVersion());
+        SendDlgItemMessage(hDlg, IDC_LIST_ABOUT_VERSIONS, LB_ADDSTRING, (WPARAM)0, (LPARAM)Maths_Lib.GetVersion());
 
         SendDlgItemMessage(hDlg, IDC_LIST_ABOUT_VERSIONS, LB_ADDSTRING, (WPARAM)0, (LPARAM)" ");
 
-        SendDlgItemMessage(hDlg, IDC_LIST_ABOUT_VERSIONS, LB_ADDSTRING, (WPARAM)0, (LPARAM)App->CL_X_Box->GetVersion());
+        SendDlgItemMessage(hDlg, IDC_LIST_ABOUT_VERSIONS, LB_ADDSTRING, (WPARAM)0, (LPARAM)Box_Lib.GetVersion());
+       
         return (INT_PTR)TRUE;
     }
 

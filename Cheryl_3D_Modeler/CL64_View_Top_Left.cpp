@@ -505,6 +505,8 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 // *************************************************************************
 void CL64_View_Top_Left::Set_VCam_TL_Defaults()
 {
+	auto Maths_Lib = CL64_Lib_Maths();
+
 	strcpy(VCam_TL->Name, "Top_Left");
 	VCam_TL->ViewType = TOP_LEFT_VIEW;
 	VCam_TL->ZoomFactor = 0.5;
@@ -518,7 +520,7 @@ void CL64_View_Top_Left::Set_VCam_TL_Defaults()
 	VCam_TL->Width = 310;
 	VCam_TL->Height = 174;
 
-	App->CL_X_Maths->Vector3_Set(&VCam_TL->CamPos, 0, 0, 0);
+	Maths_Lib.Vector3_Set(&VCam_TL->CamPos, 0, 0, 0);
 
 	VCam_TL->MaxScreenScaleInv = 100;
 }

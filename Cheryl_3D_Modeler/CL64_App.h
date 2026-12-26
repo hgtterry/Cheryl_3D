@@ -31,9 +31,9 @@ THE SOFTWARE.
 #include "CL64_View_Bottom_Left.h"
 #include "CL64_View_3D.h"
 
-#include "CL64_Lib_Maths.h"
+//#include "CL64_Lib_Maths.h"
+//#include "G_Box.h"
 
-#include "G_Box.h"
 #include "CL64_Ogre3D_Setup.h"
 #include "CL64_ImGui.h"
 #include "CL64_ImGui_System_Data.h"
@@ -60,9 +60,9 @@ public:
 	CL64_View_Bottom_Left*	CL_View_Bottom_Left;
 	CL64_View_3D*			CL_View_3D;
 
-	CL64_Lib_Maths*			CL_X_Maths;
+	//CL64_Lib_Maths*			CL_X_Maths;
+	//CX_Box*					CL_X_Box;
 
-	CX_Box*					CL_X_Box;
 	CL64_Ogre3D_Setup*		CL_Ogre;
 	CL64_ImGui*				CL_ImGui;
 	CL64_ImGui_System_Data* CL_ImGui_System_Data;

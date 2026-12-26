@@ -33,8 +33,10 @@ CL64_App::CL64_App(void)
 	CL_View_Top_Right =		nullptr;
 	CL_View_Bottom_Left =	nullptr;
 	CL_View_3D =			nullptr;
-	CL_X_Maths =			nullptr;
-	CL_X_Box =				nullptr;
+
+	//CL_X_Maths =			nullptr;
+	//CL_X_Box =			nullptr;
+
 	CL_Ogre =				nullptr;
 	CL_ImGui =				nullptr;
 	CL_ImGui_System_Data =	nullptr;
@@ -101,8 +103,10 @@ void CL64_App::InitApp(void)
 	CL_View_Top_Right =		new CL64_View_Top_Right();
 	CL_View_Bottom_Left =	new CL64_View_Bottom_Left();
 	CL_View_3D =			new CL64_View_3D();
-	CL_X_Maths =			new CL64_Lib_Maths();
-	CL_X_Box =				new CX_Box();
+
+	//CL_X_Maths =			new CL64_Lib_Maths();
+	//CL_X_Box =				new CX_Box();
+
 	CL_Ogre =				new CL64_Ogre3D_Setup();
 	CL_ImGui =				new CL64_ImGui();
 	CL_ImGui_System_Data =	new CL64_ImGui_System_Data();
