@@ -24,7 +24,11 @@ void CL64_Test::Load_Test_Model()
 		return;
 	}
 
-	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Sinbad.mesh", "App_Resource_Group");
+	// New_Room.mesh
+	// Sinbad.mesh
+	// Cube.mesh
+
+	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Cube.mesh", "App_Resource_Group");
 	m_Model_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	m_Model_Node->attachObject(m_Model_Ent);
 

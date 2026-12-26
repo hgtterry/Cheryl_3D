@@ -11,12 +11,26 @@ CL64_Model::CL64_Model(void)
 	VerticeCount = 0;
 	FaceCount = 0;
 
+	Ogre_Model_Visible = true;
+
 	Imported_Ogre_Ent = nullptr;
 	Imported_Ogre_Node = nullptr;
 }
 
 CL64_Model::~CL64_Model(void)
 {
+}
+
+// *************************************************************************
+// *				Show_Model:- Terry and Hazel Flanigan 2026			   *
+// *************************************************************************
+void CL64_Model::Show_Model(bool Show)
+{
+	if (Imported_Ogre_Node && App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
+	{
+		Ogre_Model_Visible = Show;
+		Imported_Ogre_Node->setVisible(Show);
+	}
 }
 
 // *************************************************************************
@@ -29,6 +43,9 @@ void CL64_Model::Reset_Model()
 		Imported_Ogre_Node->setOrientation(Ogre::Quaternion::IDENTITY);
 		Imported_Ogre_Node->setPosition(0, 0, 0);
 	}
+
+	App->CL_Ogre->Listener_OGL->RX = 0;
+	App->CL_Ogre->Listener_OGL->RZ = 0;
 }
 
 // *************************************************************************

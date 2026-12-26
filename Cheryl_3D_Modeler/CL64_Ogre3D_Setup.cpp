@@ -144,7 +144,8 @@ void CL64_Ogre3D_Setup::Init_Load_Resources()
 		{"Media/Core_Data/GDCore.zip", "Zip"},
 		{"Media/Core_Data/Entitys.zip", "Zip"},
 		{"Media/Core_Data/Files", "FileSystem"},
-		{"Media/Core_Data/Files/New_Particles", "FileSystem"}
+		{"Media/Core_Data/Files/New_Particles", "FileSystem"},
+		{"Media/Demo2/RF_Level", "FileSystem"}
 	};
 
 	// Add resource locations

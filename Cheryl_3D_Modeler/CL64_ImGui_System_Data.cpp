@@ -40,7 +40,7 @@ enum System_Page
 
 CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 {
-	Selected_System_Page = System_Page_Test;
+	Selected_System_Page = System_Page_Model;
 	flag_Dark_Mode = false;
 
 	flag_System_Viewer_Active = false;
@@ -518,16 +518,6 @@ void CL64_ImGui_System_Data::Data_Test(void)
 		App->CL_Gizmos->Reset_Grid();
 		App->CL_Model->Reset_Model();
 	}
-
-	ImGui::Text("Zoom Model:");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Zoom_Model", ImVec2(40, 0)))
-	{
-		if (App->CL_Model->Imported_Ogre_Ent)
-		{
-			App->CL_Camera->Reset_View_and_Zoom();
-		}
-	}
 }
 
 // *************************************************************************
@@ -549,42 +539,7 @@ void CL64_ImGui_System_Data::Data_Model(void)
 
 	ImGui::Text("Imported_Ogre_Ent %s", Buff);
 
-	/*if (App->CL_Mesh_Mgr->World_Ent)
-	{
-		strcpy(Buff, "  -- Loaded -- ");
-	}
-	else
-	{
-		strcpy(Buff, "  -- Nothing --");
-	}
-
-	ImGui::Text("World Entity %s", Buff);
-
-	ImGui::Text(" ");
-	ImGui::Text("Model Name %s", App->CL_File->Model_Just_Name);
 	
-	switch (App->CL_Model->Model_Type)
-	{
-	case Enums::Model_Type_None:
-		strcpy(Buff, "  -- Model_Type_None -- ");
-		break;
-	case Enums::Model_Type_Ogre3D:
-		strcpy(Buff, "  -- Model_Type_Ogre3D -- ");
-		break;
-	case Enums::Model_Type_Assimp:
-		strcpy(Buff, "  -- Model_Type_Assimp -- ");
-		break;
-	case Enums::Model_Type_Brush:
-		strcpy(Buff, "  -- Model_Type_Brush -- ");
-		break;
-
-	default:
-		strcpy(Buff, "Unknown Model Mode");
-		break;
-	}
-
-	ImGui::Text("Model Type %s", Buff);*/
-
 	ImGui::Text(" ");
 	ImGui::Text("Group Count %i", App->CL_Model->GroupCount);
 	ImGui::Text("Texture Count %i", App->CL_Model->TextureCount);
@@ -625,29 +580,30 @@ void CL64_ImGui_System_Data::Data_Model(void)
 		
 	}
 
-	/*ImGui::Text("Model Loaded %i", App->CL_Model->flag_Model_Loaded);
+	ImGui::Text("Hide Model:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Hide_Model", ImVec2(40, 0)))
+	{
+		if (App->CL_Model->Ogre_Model_Visible == true)
+		{
+			App->CL_Model->Show_Model(false);
+		}
+		else
+		{
+			App->CL_Model->Show_Model(true);
+		}
+	}
 
-	if (App->CL_Model->flag_BoundingBox_Created == true)
+	ImGui::Text("Zoom Model:");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Zoom_Model", ImVec2(40, 0)))
 	{
-		strcpy(Buff, "  -- Yes -- ");
+		if (App->CL_Model->Imported_Ogre_Ent)
+		{
+			App->CL_Camera->Reset_View_and_Zoom();
+		}
 	}
-	else
-	{
-		strcpy(Buff, "  -- No --");
-	}
-	ImGui::Text("Bounding Box Created %s", Buff);
 
-	ImGui::Text(" ");
-	if (App->CL_Model->flag_Model_is_Modified == true)
-	{
-		strcpy(Buff, "  -- Yes -- ");
-	}
-	else
-	{
-		strcpy(Buff, "  -- No --");
-	}
-	ImGui::Text("Model Modified %s", Buff);*/
-	
 }
 
 // *************************************************************************

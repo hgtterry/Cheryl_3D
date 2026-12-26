@@ -16,6 +16,9 @@ public:
 
 	void Reset_Model();
 	void Clear_Model();
+	void Show_Model(bool Show);
+
+	bool Ogre_Model_Visible;
 
 };
 

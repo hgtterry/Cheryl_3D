@@ -59,6 +59,9 @@ void CL64_Camera::Reset_View_and_Zoom(void)
 	App->CL_Gizmos->Reset_Grid();
 	App->CL_Model->Reset_Model();
 
+	App->CL_Ogre->Listener_OGL->RX = 0;
+	App->CL_Ogre->Listener_OGL->RZ = 0;
+
 	// Calculate the center of the bounding box
 	const auto& boundingBox = App->CL_Model->Imported_Ogre_Ent->getBoundingBox();
 	float centerY = (boundingBox.getMaximum().y + boundingBox.getMinimum().y) * 0.5f;
