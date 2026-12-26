@@ -1,0 +1,5 @@
+echo f |xcopy X_Lib_Gen\G_Box.h include\G_Box.h /y
+echo f |xcopy X_Lib_Maths\CL64_Lib_Maths.h include\CL64_Lib_Maths.h /y
+
+echo "Cheryl Modeller 26/12/26 NEW 27";
+pause

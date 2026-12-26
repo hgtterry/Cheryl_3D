@@ -24,6 +24,9 @@ THE SOFTWARE.
 
 
 #pragma once
+
+#include "CL64_Render_Map.h"
+
 class CL64_Views_Com
 {
 public:

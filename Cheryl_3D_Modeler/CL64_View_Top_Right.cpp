@@ -376,11 +376,13 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 	bool Do_Grid = true;
 	if (Do_Grid == true)
 	{
+		auto Render_Map = CL64_Render_Map();
+
 		// ---------------------- Draw Grid Fine
 		if (VCam_TR->ZoomFactor > 0.1)
 		{
 			SelectObject(m_MemoryhDC_TR, Pen_Fine_Grid);
-			App->CL_Render_Map->Render_Grid_FromSize(VCam_TR, int(m_GridSnapSize), m_MemoryhDC_TR, Rect);
+			Render_Map.Render_Grid_FromSize(VCam_TR, int(m_GridSnapSize), m_MemoryhDC_TR, Rect);
 		}
 
 		// ---------------------- Draw Grid
@@ -390,7 +392,7 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 		}
 
 		SelectObject(m_MemoryhDC_TR, m_Pen_Grid);
-		App->CL_Render_Map->Render_Grid_FromSize(VCam_TR, int(m_GridSize), m_MemoryhDC_TR, Rect);
+		Render_Map.Render_Grid_FromSize(VCam_TR, int(m_GridSize), m_MemoryhDC_TR, Rect);
 	}
 
 	bool test = 0;

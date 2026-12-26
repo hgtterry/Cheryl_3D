@@ -27,7 +27,7 @@ THE SOFTWARE.
 
 CL64_App::CL64_App(void)
 {
-	CL_Render_Map =			nullptr;
+	//CL_Render_Map =			nullptr;
 	CL_Views_Com =			nullptr;
 	CL_View_Top_Left =		nullptr;
 	CL_View_Top_Right =		nullptr;
@@ -97,7 +97,7 @@ CL64_App::~CL64_App(void)
 // *************************************************************************
 void CL64_App::InitApp(void)
 {
-	CL_Render_Map =			new CL64_Render_Map();
+	//CL_Render_Map =			new CL64_Render_Map();
 	CL_Views_Com =			new CL64_Views_Com();
 	CL_View_Top_Left =		new CL64_View_Top_Left();
 	CL_View_Top_Right =		new CL64_View_Top_Right();

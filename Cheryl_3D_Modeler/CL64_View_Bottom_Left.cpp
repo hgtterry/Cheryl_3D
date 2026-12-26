@@ -320,7 +320,7 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 	return FALSE;
 }
-
+//#include "CL64_Render_Map.h"
 // *************************************************************************
 // *			Draw_Screen_BL:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
@@ -376,11 +376,13 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 	bool Do_Grid = true;
 	if (Do_Grid == true)
 	{
+		auto Render_Map = CL64_Render_Map();
+
 		// ---------------------- Draw Grid Fine
 		if (VCam_BL->ZoomFactor > 0.1)
 		{
 			SelectObject(m_MemoryhDC_BL, Pen_Fine_Grid);
-			App->CL_Render_Map->Render_Grid_FromSize(VCam_BL, int(m_GridSnapSize), m_MemoryhDC_BL, Rect);
+			Render_Map.Render_Grid_FromSize(VCam_BL, int(m_GridSnapSize), m_MemoryhDC_BL, Rect);
 		}
 
 		// ---------------------- Draw Grid
@@ -390,7 +392,7 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 		}
 
 		SelectObject(m_MemoryhDC_BL, m_Pen_Grid);
-		App->CL_Render_Map->Render_Grid_FromSize(VCam_BL, int(m_GridSize), m_MemoryhDC_BL, Rect);
+		Render_Map.Render_Grid_FromSize(VCam_BL, int(m_GridSize), m_MemoryhDC_BL, Rect);
 	}
 
 	bool test = 0;
