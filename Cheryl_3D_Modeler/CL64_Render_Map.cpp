@@ -252,6 +252,73 @@ int	CL64_Render_Map::Render_GetHeight(const ViewVars* v)
 }
 
 // *************************************************************************
+// *			Pan_View:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_Render_Map::Pan_View(ViewVars* currentView, int startPosX, int startPosY)
+{
+	auto p_Maths = CL64_Lib_Maths();
+
+	T_Vec3 startPoint, worldPoint, deltaVector, cameraVector;
+
+	// Get the current cursor position
+	POINT realCursorPosition;
+	GetCursorPos(&realCursorPosition);
+	ScreenToClient(currentView->hDlg, &realCursorPosition);
+
+	// Calculate the difference in position
+	int deltaX = realCursorPosition.x - startPosX;
+	int deltaY = realCursorPosition.y - startPosY;
+
+	// If there is no movement, exit the function
+	if (deltaX == 0 && deltaY == 0)
+	{
+		return;
+	}
+
+	// Convert screen coordinates to world coordinates
+	Render_ViewToWorld(currentView, startPosX, startPosY, &startPoint);
+	Render_ViewToWorld(currentView, realCursorPosition.x, realCursorPosition.y, &worldPoint);
+
+	// Calculate the delta in world space
+	p_Maths.Vector3_Subtract(&worldPoint, &startPoint, &deltaVector);
+	p_Maths.Vector3_Scale(&deltaVector, -1.0f, &cameraVector);
+
+	// Move the camera position
+	p_Maths.Vector3_Add(&currentView->CamPos, &cameraVector, &currentView->CamPos);
+
+	// Set Cursor back to Original Position
+	POINT screenPoint = { startPosX, startPosY };
+	ClientToScreen(currentView->hDlg, &screenPoint);
+	SetCursorPos(screenPoint.x, screenPoint.y);
+
+	// Draw the map based on the current view type
+	switch (currentView->ViewType)
+	{
+	case TOP_LEFT_VIEW:
+		App->CL_View_Top_Left->Redraw_Window_TL();
+		break;
+	case TOP_RIGHT_VIEW:
+		App->CL_View_Top_Right->Redraw_Window_TR();
+		break;
+	case BOTTOM_LEFT_VIEW:
+		App->CL_View_Bottom_Left->Redraw_Window_BL();
+		break;
+	default:
+		// Unexpected view type
+		break;
+	}
+}
+
+// *************************************************************************
+// *	  			Render_MoveCamPosOrtho								   *
+// *************************************************************************
+void CL64_Render_Map::Render_MoveCamPosOrtho(ViewVars* v, const T_Vec3* dv)
+{
+	auto p_Maths = CL64_Lib_Maths();
+	p_Maths.Vector3_Add(&v->CamPos, dv, &v->CamPos);
+}
+
+// *************************************************************************
 // *			Render_Camera:- Terry and Hazel Flanigan 2026	 		   *
 // *************************************************************************
 void CL64_Render_Map::Render_Camera(HDC ViewDC)

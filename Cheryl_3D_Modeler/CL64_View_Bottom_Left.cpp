@@ -196,11 +196,18 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 	case WM_MOUSEMOVE:
 	{
+		auto& Views_Com = App->CL_Views_Com;
+
+		if (Views_Com->flag_Right_Button_Down == false && Views_Com->flag_Left_Button_Down == false)
+		{
+			return true;
+		}
+
 		POINT		RealCursorPosition;
 		GetCursorPos(&RealCursorPosition);
 		ScreenToClient(hDlg, &RealCursorPosition);
 
-		//App->CL_Views_Com->On_Mouse_Move(RealCursorPosition, hDlg);
+		App->CL_Views_Com->On_Mouse_Move(RealCursorPosition, hDlg);
 
 		return 1;
 	}
@@ -499,4 +506,12 @@ void CL64_View_Bottom_Left::Set_VCam_BL_Defaults()
 	//App->CL_X_Maths->Vector3_Set(&VCam_BL->CamPos, 0, 0, 0);
 
 	VCam_BL->MaxScreenScaleInv = 100;
+}
+
+// *************************************************************************
+// *			Redraw_Window_BL:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_View_Bottom_Left::Redraw_Window_BL()
+{
+	RedrawWindow(Bottom_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 }

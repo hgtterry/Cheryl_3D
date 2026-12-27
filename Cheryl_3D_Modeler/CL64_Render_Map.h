@@ -79,6 +79,8 @@ public:
 	int	Render_GetWidth(const ViewVars* v);
 
 	void Render_Camera(HDC ViewDC);
+	void Pan_View(ViewVars* currentView, int startPosX, int startPosY);
+	void Render_MoveCamPosOrtho(ViewVars* v, const T_Vec3* dv);
 
 };
 

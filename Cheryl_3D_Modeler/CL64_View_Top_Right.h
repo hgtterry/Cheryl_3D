@@ -31,6 +31,7 @@ public:
 
 	void Create_Top_Right_Window();
 	void Draw_Screen_TR(HWND hwnd);
+	void Redraw_Window_TR();
 
 	HWND Top_Right_Window_Hwnd;
 	HWND Top_Right_Banner_Hwnd;

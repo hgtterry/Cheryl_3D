@@ -220,7 +220,8 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 		GetCursorPos(&RealCursorPosition);
 		ScreenToClient(hDlg, &RealCursorPosition);
 
-		//Views_Com->On_Mouse_Move(RealCursorPosition, hDlg);
+		Views_Com->On_Mouse_Move(RealCursorPosition, hDlg);
+
 		//App->Flash_Window();
 
 		return 1;

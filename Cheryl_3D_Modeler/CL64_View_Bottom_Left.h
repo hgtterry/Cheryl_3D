@@ -31,6 +31,7 @@ public:
 
 	void Create_Bottom_Left_Window();
 	void Draw_Screen_BL(HWND hwnd);
+	void Redraw_Window_BL();
 
 	float m_GridSize;
 	float m_GridSnapSize;

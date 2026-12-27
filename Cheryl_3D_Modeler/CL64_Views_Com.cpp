@@ -378,6 +378,95 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 }
 
 // *************************************************************************
+// *	  			On_Mouse_Move:- Terry Mo and Hazel 2025				   *
+// *************************************************************************
+void CL64_Views_Com::On_Mouse_Move(POINT CursorPosition, HWND hDlg)
+{
+	auto Render_Map = CL64_Render_Map();
+
+	// Pan
+	if (flag_Right_Button_Down == true)
+	{
+		Render_Map.Pan_View(Current_View, mStartPoint.x, mStartPoint.y);
+		return;
+	}
+
+	// Zoom
+	if (flag_Right_Button_Down == true && GetAsyncKeyState(VK_CONTROL) < 0)
+	{
+		//App->CL_Render->Zoom_View(Current_View, mStartPoint.y, mStartPoint.x, CursorPosition.y);
+		return;
+	}
+
+	//if (KEYDOWN(VK_CONTROL) == true)
+	//{
+	//	return;
+	//}
+
+	//int	dx, dy;
+	//T_Vec3 sp, wp, dv;
+
+	//dx = (CursorPosition.x - mStartPoint.x);
+	//dy = (CursorPosition.y - mStartPoint.y);
+
+	//if ((dx == 0) && (dy == 0))	// don't do anything if no delta
+	//{
+	//	return;
+	//}
+
+	//if (flag_Left_Button_Down == true && KEYDOWN(VK_CONTROL) == false)
+	//{
+	//	App->CL_Render->Render_ViewToWorld(Current_View, mStartPoint.x, mStartPoint.y, &sp);
+	//	App->CL_Render->Render_ViewToWorld(Current_View, CursorPosition.x, CursorPosition.y, &wp);
+	//	App->CL_X_Maths->Vector3_Subtract(&wp, &sp, &dv);
+
+	//	if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_MOVEROTATEBRUSH)
+	//	{
+	//		if (App->CL_Faces_Control->flag_Brush_Move == 1)
+	//		{
+	//			App->CL_Doc->LockAxis(&dv);
+	//			App->CL_Doc->MoveSelectedBrushes(&dv);
+
+	//			Draw_Selected_Screen();
+	//		}
+
+	//		if (App->CL_Faces_Control->flag_Brush_Rotate == 1)
+	//		{
+	//			App->CL_Doc->LockAxis(&dv);
+	//			App->CL_Render->Render_ViewDeltaToRotation(Current_View, (float)dx, &dv);
+
+	//			App->CL_Doc->RotateSelectedBrushes(Current_View, &dv);
+
+	//			Draw_Selected_Screen();
+	//		}
+	//	}
+
+	//	if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_SCALEBRUSH)
+	//	{
+	//		//LockAxisView (&dx, &dy);
+	//		App->CL_Doc->ScaleSelected(dx, dy);
+
+	//		Draw_Selected_Screen();
+	//	}
+
+	//	if (KEYDOWN(VK_CONTROL) == false)
+	//	{
+	//		POINT pt = mStartPoint;	// The position works on the delta mStartPoint...
+	//		ClientToScreen(hDlg, &pt);
+	//		SetCursorPos(pt.x, pt.y);
+	//	}
+	//}
+	//else
+	//{
+
+	//	if (App->CL_Doc->mModeTool == ID_TOOLS_BRUSH_SCALEBRUSH) //|| (Tool == ID_TOOLS_BRUSH_MOVESELECTEDBRUSHES))
+	//	{
+	//		SetEditCursor(ID_TOOLS_BRUSH_SCALEBRUSH, &CursorPosition);
+	//	}
+	//}
+}
+
+// *************************************************************************
 // *			Create_Views:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_Views_Com::Create_Views()

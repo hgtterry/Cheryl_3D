@@ -41,6 +41,8 @@ public:
 	void ResizeOgreWindow();
 	void Update_Banners();
 
+	void On_Mouse_Move(POINT CursorPosition, HWND hDlg);
+
 	HWND Main_View_Dlg_Hwnd; // Background of MDI
 
 	HCURSOR	hcSizeEW;
