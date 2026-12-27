@@ -78,6 +78,7 @@ public:
 	HPEN Pen_Fine_Grid;
 	HPEN m_Pen_Grid;
 	HPEN PenBrushes;
+	HPEN Pen_Camera;
 
 	HDC	m_MemoryhDC_TL;
 	ViewVars* VCam_TL;

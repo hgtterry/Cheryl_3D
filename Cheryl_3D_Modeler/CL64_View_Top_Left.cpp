@@ -27,14 +27,15 @@ THE SOFTWARE.
 #include "CL64_App.h"
 #include "CL64_View_Top_Left.h"
 
+#define	VectorToSUB(a, b) (*((((float *)(&a))) + (b)))
+
 enum BrushTypeFlags
 {
 	BRUSH_MULTI = 0x0001,
 	BRUSH_LEAF = 0x0002,
 	BRUSH_CSG = 0x0004
 };
-// 
-//typedef signed int (*BrushList_CB)(Brush* pBrush, void* pVoid);
+
 
 CL64_View_Top_Left::CL64_View_Top_Left()
 {
@@ -42,6 +43,7 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 	Top_Left_Banner_Hwnd = nullptr;
 
 	VCam_TL = { 0 };
+	m_brushDrawData_TL = { 0 };
 
 	m_GridSize = 128;
 	m_GridSnapSize = 8;
@@ -52,6 +54,7 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
 	m_Pen_Grid = CreatePen(PS_SOLID, 0, RGB(0, 112, 112));
 	PenBrushes = CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
+	Pen_Camera = CreatePen(PS_SOLID, 0, RGB(0, 255, 0));
 
 	m_MemoryhDC_TL = nullptr;
 }
@@ -347,6 +350,8 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 {
 	// Initialize variables
+	auto Render_Map = CL64_Render_Map();
+	auto Box_Lib = CX_Box();
 	auto& Views_Com = App->CL_Views_Com;
 
 	int			inidx = 0;
@@ -365,19 +370,19 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	VCam_TL->YScreenScale = (float)Rect.bottom;
 
 	// Set up view box
-	/*T_Vec3 XTemp;
+	T_Vec3 XTemp;
 	Box3d ViewBox;
-	inidx = App->CL_Render->Render_GetInidx(VCam_TL);
-	App->CL_X_Box->Box3d_SetBogusBounds(&ViewBox);
-	App->CL_Render->Render_ViewToWorld(VCam_TL, 0, 0, &XTemp);
-	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
-	App->CL_Render->Render_ViewToWorld(VCam_TL, App->CL_Render->Render_GetWidth(VCam_TL), App->CL_Render->Render_GetHeight(VCam_TL), &XTemp);
-	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	inidx = Render_Map.Render_GetInidx(VCam_TL);
+	Box_Lib.Box3d_SetBogusBounds(&ViewBox);
+	Render_Map.Render_ViewToWorld(VCam_TL, 0, 0, &XTemp);
+	Box_Lib.Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	Render_Map.Render_ViewToWorld(VCam_TL, Render_Map.Render_GetWidth(VCam_TL), Render_Map.Render_GetHeight(VCam_TL), &XTemp);
+	Box_Lib.Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
 	VectorToSUB(ViewBox.Min, inidx) = -FLT_MAX;
-	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;*/
+	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;
 
 	// Prepare brush draw data
-	//m_brushDrawData_TL.pViewBox = &ViewBox;
+	m_brushDrawData_TL.pViewBox = &ViewBox;
 	m_brushDrawData_TL.pDC = m_MemoryhDC_TL;
 	m_brushDrawData_TL.v = VCam_TL;
 	//m_brushDrawData_TL.pDoc = App->CL_Doc;
@@ -386,8 +391,6 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 
 	GetClipBox(RealhDC, &Rect);
 
-	//SetDCBrushColor(m_MemoryhDC_TL, (RGB(Views_Com->Background_Colour.R, Views_Com->Background_Colour.G, Views_Com->Background_Colour.B)));
-
 	HBITMAP OffScreenBitmap = CreateCompatibleBitmap(RealhDC, Rect.right - Rect.left, Rect.bottom - Rect.top);
 	SelectObject(m_MemoryhDC_TL, OffScreenBitmap);
 	FillRect(m_MemoryhDC_TL, &Rect, (HBRUSH)BackGround_Brush); // BackGround
@@ -395,8 +398,6 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	bool Do_Grid = true;
 	if (Do_Grid == true)
 	{
-		auto Render_Map = CL64_Render_Map();
-
 		// ---------------------- Draw Grid Fine
 		if (VCam_TL->ZoomFactor > 0.1)
 		{
@@ -489,12 +490,13 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 		//App->CL_X_Brush->BrushList_EnumLeafBrushes(BList, &m_brushDrawData_TL, BrushDrawSelFacesOrtho);
 
 
-		//// Draw camera if tracking
-		//if (App->CL_Doc->flag_Track_Camera == true)
-		//{
-		//	SelectObject(m_MemoryhDC_TL, Pen_Camera);
-		//	App->CL_Render->Render_Camera(m_MemoryhDC_TL);
-		//}
+		// Draw camera if tracking
+		bool Tracking = true;
+		if (Tracking == true)
+		{
+			SelectObject(m_MemoryhDC_TL, Pen_Camera);
+			Render_Map.Render_Camera(m_MemoryhDC_TL);
+		}
 
 	}
 
@@ -502,12 +504,9 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	BitBlt(RealhDC, Rect.left, Rect.top + 17, Rect.right - Rect.left, Rect.bottom - Rect.top, m_MemoryhDC_TL, 0, 0, SRCCOPY);
 
 	// Clean up
-	//SetDCBrushColor(m_MemoryhDC_TL, (RGB(255, 255, 255)));
-
 	DeleteObject(OffScreenBitmap);
 	DeleteDC(m_MemoryhDC_TL);
 	ReleaseDC(hwnd, RealhDC);
-
 }
 
 // *************************************************************************

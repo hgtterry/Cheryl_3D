@@ -48,4 +48,6 @@ void CL64_Test::Load_Test_Model()
 	App->CL_Mesh->Ogre_To_Mesh_Data(m_Model_Ent);
 
 	App->CL_Brush_Mgr->Create_Brush_Test();
+
+	App->CL_Views_Com->Reset_Views_All();
 }

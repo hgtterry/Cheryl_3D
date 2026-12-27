@@ -74,6 +74,11 @@ public:
 	void Render_ViewToWorld(const ViewVars* cv, const int x, const int y, T_Vec3* wp);
 	POINT Render_OrthoWorldToView(const ViewVars* cv, T_Vec3 const* wp);
 
+	int	Render_GetInidx(const ViewVars* v);
+	int	Render_GetHeight(const ViewVars* v);
+	int	Render_GetWidth(const ViewVars* v);
+
+	void Render_Camera(HDC ViewDC);
 
 };
 

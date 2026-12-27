@@ -468,11 +468,11 @@ void CL64_Views_Com::Reset_Views_All()
 	Cam_TL->XCenter = (float)Rect.right / 2;
 	Cam_TL->YCenter = (float)Rect.bottom / 2;
 
-	/*Cam_TL->CamPos.x = 0;
+	Cam_TL->CamPos.x = 0;
 	Cam_TL->CamPos.y = 0;
 	Cam_TL->CamPos.z = 0;
 
-	Cam_TL->ZoomFactor = App->CL_Libs->CL_Preference->Defalut_Zoom;*/
+	Cam_TL->ZoomFactor = 0.5;
 
 	//------------------------ Top Right
 	auto& Cam_TR = App->CL_View_Top_Right->VCam_TR;
@@ -482,11 +482,11 @@ void CL64_Views_Com::Reset_Views_All()
 	Cam_TR->XCenter = (float)Rect.right / 2;
 	Cam_TR->YCenter = (float)Rect.bottom / 2;
 
-	/*Cam_TR->CamPos.x = 0;
+	Cam_TR->CamPos.x = 0;
 	Cam_TR->CamPos.y = 0;
 	Cam_TR->CamPos.z = 0;
 
-	Cam_TR->ZoomFactor = App->CL_Libs->CL_Preference->Defalut_Zoom;*/
+	Cam_TR->ZoomFactor = 0.5;;
 
 	//------------------------ Bottom Left
 	auto& Cam_BL = App->CL_View_Bottom_Left->VCam_BL;
@@ -496,18 +496,18 @@ void CL64_Views_Com::Reset_Views_All()
 	Cam_BL->XCenter = (float)Rect.right / 2;
 	Cam_BL->YCenter = (float)Rect.bottom / 2;
 
-	/*Cam_BL->CamPos.x = 0;
+	Cam_BL->CamPos.x = 0;
 	Cam_BL->CamPos.y = 0;
 	Cam_BL->CamPos.z = 0;
 
-	Cam_BL->ZoomFactor = App->CL_Libs->CL_Preference->Defalut_Zoom;*/
+	Cam_BL->ZoomFactor = 0.5;
 
 
 	//App->CL_View_Top_Left->Zoom_To_Model();
 	//App->CL_View_Top_Right->Zoom_To_Model();
 	//App->CL_View_Bottom_Left->Zoom_To_Model();
 
-	//App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
+	App->CL_Brush_Mgr->UpdateAllViews(Enums::UpdateViews_Grids);
 
 }
 
