@@ -452,7 +452,7 @@ void CL64_Views_Com::Init_Views(int View)
 // *************************************************************************
 // *	  		Reset_Views_All:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
-void CL64_Views_Com::Reset_Views_All()
+void CL64_Views_Com::Reset_Views_All(float Default_Zoom)
 {
 	Init_Views(Enums::Selected_Map_View_None);
 	Resize_Windows(Main_View_Dlg_Hwnd, nleftWnd_width, nleftWnd_Depth);
@@ -472,7 +472,7 @@ void CL64_Views_Com::Reset_Views_All()
 	Cam_TL->CamPos.y = 0;
 	Cam_TL->CamPos.z = 0;
 
-	Cam_TL->ZoomFactor = 0.5;
+	Cam_TL->ZoomFactor = Default_Zoom;
 
 	//------------------------ Top Right
 	auto& Cam_TR = App->CL_View_Top_Right->VCam_TR;
@@ -486,7 +486,7 @@ void CL64_Views_Com::Reset_Views_All()
 	Cam_TR->CamPos.y = 0;
 	Cam_TR->CamPos.z = 0;
 
-	Cam_TR->ZoomFactor = 0.5;;
+	Cam_TR->ZoomFactor = Default_Zoom;;
 
 	//------------------------ Bottom Left
 	auto& Cam_BL = App->CL_View_Bottom_Left->VCam_BL;
@@ -500,12 +500,14 @@ void CL64_Views_Com::Reset_Views_All()
 	Cam_BL->CamPos.y = 0;
 	Cam_BL->CamPos.z = 0;
 
-	Cam_BL->ZoomFactor = 0.5;
+	Cam_BL->ZoomFactor = Default_Zoom;
 
-
-	//App->CL_View_Top_Left->Zoom_To_Model();
-	//App->CL_View_Top_Right->Zoom_To_Model();
-	//App->CL_View_Bottom_Left->Zoom_To_Model();
+	if (App->CL_Model->flag_Model_Loaded == true)
+	{
+		App->CL_View_Top_Left->Zoom_To_Model();
+		//App->CL_View_Top_Right->Zoom_To_Model();
+		//App->CL_View_Bottom_Left->Zoom_To_Model();
+	}
 
 	App->CL_Brush_Mgr->UpdateAllViews(Enums::UpdateViews_Grids);
 

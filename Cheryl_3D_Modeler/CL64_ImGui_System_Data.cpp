@@ -507,7 +507,7 @@ void CL64_ImGui_System_Data::Data_Test(void)
 	ImGui::SameLine(Space);
 	if (ImGui::Button("##Reset     ", ImVec2(40, 0)))
 	{
-		App->CL_Views_Com->Reset_Views_All();
+		App->CL_Views_Com->Reset_Views_All(1);
 	}
 
 	ImGui::Text("Reset 3D View:");
@@ -528,15 +528,16 @@ void CL64_ImGui_System_Data::Data_Model(void)
 	float Space = 150;
 	char Buff[MAX_PATH];
 	
-	if (App->CL_Model->Imported_Ogre_Ent)
-	{
-		strcpy(Buff, "  -- Loaded -- ");
-	}
-	else
-	{
-		strcpy(Buff, "  -- Nothing --");
-	}
+	// Check if the model is loaded
+	strcpy(Buff, App->CL_Model->flag_Model_Loaded ? "  -- Yes -- " : "  -- No -- ");
+	ImGui::Text("Model Loaded %s", Buff);
 
+	// Check if the bounding box is created
+	strcpy(Buff, App->CL_Model->flag_BoundingBox_Created ? "  -- Yes -- " : "  -- No -- ");
+	ImGui::Text("Bounding Box %s", Buff);
+
+	// Check if the Ogre entity is imported
+	strcpy(Buff, App->CL_Model->Imported_Ogre_Ent ? "  -- Loaded -- " : "  -- Nothing -- ");
 	ImGui::Text("Imported_Ogre_Ent %s", Buff);
 
 	

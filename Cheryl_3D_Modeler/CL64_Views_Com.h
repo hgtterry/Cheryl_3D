@@ -36,7 +36,7 @@ public:
 	void Init_Map_Views();
 	void Create_Views();
 	void Init_Views(int View);
-	void Reset_Views_All();
+	void Reset_Views_All(float Default_Zoom);
 	void Resize_Windows(HWND hDlg, int newWidth, int newDepth);
 	void ResizeOgreWindow();
 	void Update_Banners();

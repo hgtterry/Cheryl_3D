@@ -12,9 +12,17 @@ CL64_Model::CL64_Model(void)
 	FaceCount = 0;
 
 	Ogre_Model_Visible = true;
+	flag_Model_Loaded = false;
 
 	Imported_Ogre_Ent = nullptr;
 	Imported_Ogre_Node = nullptr;
+
+	BBox_Max = Ogre::Vector3::ZERO;
+	BBox_Min = Ogre::Vector3::ZERO;
+	BBox_Size = Ogre::Vector3::ZERO;
+	BBox_Centre = Ogre::Vector3::ZERO;
+	BBox_Radius = 0;
+	flag_BoundingBox_Created = false;
 }
 
 CL64_Model::~CL64_Model(void)
@@ -92,6 +100,15 @@ void CL64_Model::Clear_Model()
 		}
 	}
 
+	App->CL_Model->flag_Model_Loaded = false;
+
+	if (App->CL_Brush_Mgr->Model_Brush)
+	{
+		App->CL_Brush_Mgr->RemoveBrush(App->CL_Brush_Mgr->Model_Brush);
+		App->CL_Brush_Mgr->Model_Brush = NULL;
+		App->CL_Views_Com->Reset_Views_All(1);
+	}
+
 	// Reset counts to zero
 	GroupCount = 0;
 	TextureCount = 0;
@@ -104,4 +121,44 @@ void CL64_Model::Clear_Model()
 	App->CL_Gizmos->Reset_Grid();
 
 	App->CL_Model->Model_Type = Enums::Model_Type_None;
+	
+}
+
+// *************************************************************************
+// *		Create_BondingBox_Model:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Model::Set_BondingBox_Model()
+{
+	auto& p_Mesh_Group = App->CL_Mesh->Mesh_Group;
+
+	if (GroupCount > 0 && App->CL_Model->VerticeCount > 4)
+	{
+		// Initialize bounding box with the first vertex
+		const auto& firstVertex = p_Mesh_Group[0]->vertex_Data[0];
+		BBox_Min = BBox_Max = Ogre::Vector3(firstVertex.x, firstVertex.y, firstVertex.z);
+
+		// Iterate through each group and vertex to find the min and max
+		for (int count = 0; count < GroupCount; ++count)
+		{
+			for (int vertCount = 0; vertCount < p_Mesh_Group[count]->GroupVertCount; ++vertCount)
+			{
+				const auto& vertex = p_Mesh_Group[count]->vertex_Data[vertCount];
+				BBox_Min.x = std::min(BBox_Min.x, vertex.x);
+				BBox_Min.y = std::min(BBox_Min.y, vertex.y);
+				BBox_Min.z = std::min(BBox_Min.z, vertex.z);
+				BBox_Max.x = std::max(BBox_Max.x, vertex.x);
+				BBox_Max.y = std::max(BBox_Max.y, vertex.y);
+				BBox_Max.z = std::max(BBox_Max.z, vertex.z);
+			}
+		}
+
+		// Calculate size and radius
+		BBox_Size = BBox_Max - BBox_Min;
+		BBox_Radius = std::min(BBox_Size.x, BBox_Size.z) / 2.0f;
+
+		// Calculate center
+		BBox_Centre = (BBox_Min + BBox_Max) / 2.0f;
+	}
+
+	flag_BoundingBox_Created = true;
 }

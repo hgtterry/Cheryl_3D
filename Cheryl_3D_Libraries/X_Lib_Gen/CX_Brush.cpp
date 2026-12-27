@@ -194,3 +194,39 @@ void CX_Brush::BrushList_Append(BrushList* pList, Brush* pBrush)
 	}
 }
 
+// *************************************************************************
+// *						BrushList_Remove							   *
+// *************************************************************************
+void CX_Brush::BrushList_Remove(BrushList* pList, Brush* pBrush)
+{
+	Brush* pPrev;
+	Brush* pNext;
+
+	pPrev = pBrush->Prev;
+	pNext = pBrush->Next;
+
+	pBrush->Prev = NULL;
+	pBrush->Next = NULL;
+
+	if (pPrev != NULL)
+	{
+		pPrev->Next = pNext;
+	}
+	if (pNext != NULL)
+	{
+		pNext->Prev = pPrev;
+	}
+
+	if (pList->First == pBrush)
+	{
+		assert(pPrev == NULL);
+		pList->First = pNext;
+	}
+
+	if (pList->Last == pBrush)
+	{
+		assert(pNext == NULL);
+		pList->Last = pPrev;
+	}
+}
+

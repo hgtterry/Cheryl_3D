@@ -16,11 +16,20 @@ public:
 
 	void Reset_Model();
 	void Clear_Model();
+	void Set_BondingBox_Model();
 
 	// Show Hide the Imported Ogre Model (Imported_Ogre_Ent)
 	void Show_Model(bool Show); 
 
 	bool Ogre_Model_Visible; //Is the Imported Ogre Model (Imported_Ogre_Ent) Visibile
+	bool flag_Model_Loaded;
+	bool flag_BoundingBox_Created;
 
+	Ogre::Vector3 BBox_Max;
+	Ogre::Vector3 BBox_Min;
+	Ogre::Vector3 BBox_Size;
+	Ogre::Vector3 BBox_Centre;
+	float BBox_Radius;
+	
 };
 

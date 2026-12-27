@@ -84,6 +84,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     App->CL_Brush_Mgr->Init_Brush_System();
     App->CL_Views_Com->Init_Map_Views();
    
+    // Reset views and initialize components
+    App->CL_Views_Com->Reset_Views_All(1);
+
     App->CL_Ogre->Init_3D();
    
     // Set timer for the main window

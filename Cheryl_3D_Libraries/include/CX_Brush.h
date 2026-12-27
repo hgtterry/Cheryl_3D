@@ -23,6 +23,7 @@ public:
 	void Brush_Bound(Brush* b);
 
 	void BrushList_Append(BrushList* pList, Brush* pBrush);
+	void BrushList_Remove(BrushList* pList, Brush* pBrush);
 
 };
 

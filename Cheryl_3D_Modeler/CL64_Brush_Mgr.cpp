@@ -21,6 +21,15 @@ CL64_Brush_Mgr::~CL64_Brush_Mgr()
 }
 
 // *************************************************************************
+// *						RemoveBrush									   *
+// *************************************************************************
+void CL64_Brush_Mgr::RemoveBrush(Brush* pBrush)
+{
+	auto p_Brush = CX_Brush();
+	p_Brush.BrushList_Remove(Current_Level->Brushes, pBrush);
+}
+
+// *************************************************************************
 // *		    Init_Brush_System:- Terry and Hazel Flanigan 2026 	 	   *
 // *************************************************************************
 void CL64_Brush_Mgr::Init_Brush_System()

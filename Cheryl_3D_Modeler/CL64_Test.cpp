@@ -30,7 +30,7 @@ void CL64_Test::Load_Test_Model()
 	// Sinbad.mesh
 	// Cube.mesh
 
-	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Cube.mesh", "App_Resource_Group");
+	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "New_Room.mesh", "App_Resource_Group");
 	m_Model_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	m_Model_Node->attachObject(m_Model_Ent);
 
@@ -43,11 +43,13 @@ void CL64_Test::Load_Test_Model()
 
 	App->CL_Model->Model_Type = Enums::Model_Type_Ogre3D;
 
+	App->CL_Model->flag_Model_Loaded = true;
+
 	App->CL_Camera->Reset_View_and_Zoom();
 
 	App->CL_Mesh->Ogre_To_Mesh_Data(m_Model_Ent);
 
 	App->CL_Brush_Mgr->Create_Brush_Test();
 
-	App->CL_Views_Com->Reset_Views_All();
+	App->CL_Views_Com->Reset_Views_All(1);
 }

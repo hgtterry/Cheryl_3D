@@ -59,6 +59,8 @@ public:
 	static int Draw_Brush_2D(Brush* pBrush, void* lParam);
 
 	void Draw_Faces_TL(Brush* SB);
+	void Zoom_To_Model();
+	void Redraw_Window_TL();
 
 	int Get_Brush_Count(void);
 	Brush* Get_Brush_ByIndex(int Index);

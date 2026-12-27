@@ -13,6 +13,7 @@ public:
 	void Init_Brush_System();
 	Level* Level_Create();
 
+	void RemoveBrush(Brush* pBrush);
 	void Create_Brush_Test();
 	void Level_AppendBrush(Brush* pBrush);
 	void UpdateAllViews(int Update_Mode);

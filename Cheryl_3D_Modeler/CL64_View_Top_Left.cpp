@@ -674,3 +674,46 @@ signed int CL64_View_Top_Left::Brush_IsMulti(const Brush* b)
 
 	return (b->Type == BRUSH_MULTI) ? true : false;
 }
+
+// *************************************************************************
+// *          Zoom_To_Model:- Terry and Hazel Flanigan 2026                *
+// *************************************************************************
+void CL64_View_Top_Left::Zoom_To_Model()
+{
+	// No model is loaded.
+	if (!App->CL_Model->flag_Model_Loaded)
+	{
+		return;
+	}
+
+	App->CL_Model->Set_BondingBox_Model();
+
+	constexpr float ViewMargin = 140.0f;
+	float AvailableHeight = VCam_TL->Height - ViewMargin;
+
+	// Scale the view so the model's depth (z-size) fits the available height.
+	float ZoomValue = AvailableHeight / App->CL_Model->BBox_Size.z;
+	VCam_TL->ZoomFactor = ZoomValue;
+
+	// Center the camera on the client area of the viewport window.
+	RECT ClientRect;
+	GetClientRect(VCam_TL->hDlg, &ClientRect);
+	VCam_TL->XCenter = static_cast<float>(ClientRect.right) / 2;
+	VCam_TL->YCenter = static_cast<float>(ClientRect.bottom) / 2;
+
+	// Point the grid camera at the model's bounding-box centre.
+	VCam_TL->CamPos.x = App->CL_Model->BBox_Centre.x;
+	VCam_TL->CamPos.y = App->CL_Model->BBox_Centre.y;
+	VCam_TL->CamPos.z = App->CL_Model->BBox_Centre.z;
+
+	// Redraw Grid
+	Redraw_Window_TL();
+}
+
+// *************************************************************************
+// *			Redraw_Window_TL:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_View_Top_Left::Redraw_Window_TL()
+{
+	RedrawWindow(Top_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+}
