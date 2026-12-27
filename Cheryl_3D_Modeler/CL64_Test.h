@@ -9,9 +9,5 @@ public:
 	~CL64_Test();
 
 	void Load_Test_Model();
-	void Create_Brush();
-
-	Brush* Model_Brush;
-
 };
 

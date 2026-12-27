@@ -43,6 +43,7 @@ THE SOFTWARE.
 #include "CL64_Gizmos.h"
 #include "CL64_Camera.h"
 #include "CL64_Mesh.h"
+#include "CL64_Brush_Mgr.h"
 
 #include "CL64_Test.h"
 
@@ -73,6 +74,7 @@ public:
 	CL64_Gizmos*			CL_Gizmos;
 	CL64_Camera*			CL_Camera;
 	CL64_Mesh*				CL_Mesh;
+	CL64_Brush_Mgr*			CL_Brush_Mgr;
 
 	void InitApp(void);
 	void StartOgre();

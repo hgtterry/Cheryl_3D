@@ -27,6 +27,15 @@ THE SOFTWARE.
 #include "CL64_App.h"
 #include "CL64_View_Top_Left.h"
 
+enum BrushTypeFlags
+{
+	BRUSH_MULTI = 0x0001,
+	BRUSH_LEAF = 0x0002,
+	BRUSH_CSG = 0x0004
+};
+// 
+//typedef signed int (*BrushList_CB)(Brush* pBrush, void* pVoid);
+
 CL64_View_Top_Left::CL64_View_Top_Left()
 {
 	Top_Left_Window_Hwnd = nullptr;
@@ -42,6 +51,7 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 
 	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
 	m_Pen_Grid = CreatePen(PS_SOLID, 0, RGB(0, 112, 112));
+	PenBrushes = CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
 
 	m_MemoryhDC_TL = nullptr;
 }
@@ -369,12 +379,12 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;*/
 
 	// Prepare brush draw data
-	/*m_brushDrawData_TL.pViewBox = &ViewBox;
+	//m_brushDrawData_TL.pViewBox = &ViewBox;
 	m_brushDrawData_TL.pDC = m_MemoryhDC_TL;
 	m_brushDrawData_TL.v = VCam_TL;
-	m_brushDrawData_TL.pDoc = App->CL_Doc;
+	//m_brushDrawData_TL.pDoc = App->CL_Doc;
 	m_brushDrawData_TL.GroupId = 0;
-	m_brushDrawData_TL.FlagTest = NULL;*/
+	//m_brushDrawData_TL.FlagTest = NULL;
 
 	GetClipBox(RealhDC, &Rect);
 
@@ -430,23 +440,23 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 			}
 		}*/
 
-		//SelectObject(m_MemoryhDC_TL, PenBrushes);
-		//// Iterate through all brushes
-		//int brushCount = App->CL_X_Brush->Get_Brush_Count();
+		SelectObject(m_MemoryhDC_TL, PenBrushes);
+		// Iterate through all brushes
+		int brushCount = Get_Brush_Count();
 
-		//for (int count = 0; count < brushCount; ++count)
-		//{
-		//	Brush* sb = App->CL_X_Brush->Get_By_Index(count);
+		for (int count = 0; count < brushCount; ++count)
+		{
+			Brush* sb = Get_Brush_ByIndex(count);
 
-		//	if (App->CL_X_Brush->Brush_IsMulti(sb))
-		//	{
-		//		App->CL_X_Brush->BrushList_EnumLeafBrushes(App->CL_X_Brush->Brush_GetBrushList(sb), &m_brushDrawData_TL, Draw_Brush_2D);
-		//	}
-		//	else
-		//	{
-		//		Draw_Faces_TL(sb);
-		//	}
-		//}
+			if (Brush_IsMulti(sb))
+			{
+				BrushList_EnumLeafBrushes(sb->BList, &m_brushDrawData_TL, Draw_Brush_2D);
+			}
+			else
+			{
+				Draw_Faces_TL(sb);
+			}
+		}
 
 		bool Draw_Sel = true;
 		if (Draw_Sel == true)
@@ -503,6 +513,93 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 }
 
 // *************************************************************************
+// *	  	Draw_Faces_TL:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_View_Top_Left::Draw_Faces_TL(Brush* SB)
+{
+	auto Maths_Lib = CL64_Lib_Maths();
+
+	T_Vec3 ptView;
+	int Num_Faces = SB->Faces->NumFaces;
+
+	for (int i = 0; i < Num_Faces; i++)
+	{
+		Face* f = SB->Faces->Faces[i];
+
+		const T_Vec3* pnts = f->Points;
+		int Num_Points = f->NumPoints;
+
+		//// Create a temporary array to hold the transformed points
+		std::vector<POINT> transformedPoints(Num_Points);
+
+		for (int j = 0; j < Num_Points; j++)
+		{
+			// Calculate the view position
+			Maths_Lib.Vector3_Subtract(&pnts[j], &VCam_TL->CamPos, &ptView);
+			Maths_Lib.Vector3_Scale(&ptView, VCam_TL->ZoomFactor, &ptView);
+
+			// Store the transformed points in the vector
+			transformedPoints[j].x = static_cast<int>(VCam_TL->XCenter + ptView.x);
+			transformedPoints[j].y = static_cast<int>(VCam_TL->YCenter + ptView.z);
+		}
+
+		// Close the polygon by adding the first point at the end
+		transformedPoints.push_back(transformedPoints[0]);
+		Polyline(m_MemoryhDC_TL, transformedPoints.data(), transformedPoints.size());
+	}
+}
+
+// *************************************************************************
+// *	  						BrushDraw								   *
+// *************************************************************************
+signed int CL64_View_Top_Left::Draw_Brush_2D(Brush* pBrush, void* lParam)
+{
+	BrushDrawData_TL* pData = (BrushDrawData_TL*)lParam;
+
+	//if (App->CL_Brush->Brush_GetGroupId(pBrush) == pData->GroupId))
+	{
+		/*if ((pData->FlagTest == NULL) || pData->FlagTest(pBrush))
+		{
+			if (App->CL_View_Top_Left->fdocShowBrush(pBrush, pData->pViewBox))
+			{
+				App->CL_View_Top_Left->Draw_Faces_TL(pBrush);
+			}
+		}*/
+	}
+
+	return true;
+}
+
+// *************************************************************************
+// *						BrushList_EnumLeafBrushes					   *
+// *************************************************************************
+signed int	CL64_View_Top_Left::BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack)
+{
+	signed int	bResult = true;	// TRUE means entire list was processed
+	Brush* b;
+
+	for (b = pList->First; b; b = b->Next)
+	{
+		assert(b->Type != BRUSH_CSG);
+
+		if (b->Type == BRUSH_MULTI)
+		{
+			if (!BrushList_EnumLeafBrushes(b->BList, pVoid, CallBack))
+			{
+				break;
+			}
+		}
+		else if ((bResult = CallBack(b, pVoid)) == false)
+		{
+
+			break;
+		}
+	}
+
+	return bResult;
+}
+
+// *************************************************************************
 // *			Set_VCam_TL_Defaults:- Terry and Hazel Flanigan 2026	   *
 // *************************************************************************
 void CL64_View_Top_Left::Set_VCam_TL_Defaults()
@@ -525,4 +622,58 @@ void CL64_View_Top_Left::Set_VCam_TL_Defaults()
 	Maths_Lib.Vector3_Set(&VCam_TL->CamPos, 0, 0, 0);
 
 	VCam_TL->MaxScreenScaleInv = 100;
+}
+
+// *************************************************************************
+// *							Get_Brush_Count							   *
+// *************************************************************************
+int CL64_View_Top_Left::Get_Brush_Count(void)
+{
+	int Count = 0;
+	Brush* b;
+
+	BrushList* pList = App->CL_Brush_Mgr->Current_Level->Brushes;
+
+	b = pList->First;
+	while (b != NULL)
+	{
+		Count++;
+		b = b->Next;
+	}
+
+	return Count;
+}
+
+// *************************************************************************
+// *							Get_Brush_ByIndex						   *
+// *************************************************************************
+Brush* CL64_View_Top_Left::Get_Brush_ByIndex(int Index)
+{
+	BrushList* pList = App->CL_Brush_Mgr->Current_Level->Brushes;
+
+	int Count = 0;
+	Brush* b;
+	b = pList->First;
+	while (b != NULL)
+	{
+		if (Count == Index)
+		{
+			return b;
+		}
+
+		Count++;
+		b = b->Next;
+	}
+
+	return NULL;
+}
+
+// *************************************************************************
+// *						Brush_IsMulti								   *
+// *************************************************************************
+signed int CL64_View_Top_Left::Brush_IsMulti(const Brush* b)
+{
+	assert(b != NULL);
+
+	return (b->Type == BRUSH_MULTI) ? true : false;
 }

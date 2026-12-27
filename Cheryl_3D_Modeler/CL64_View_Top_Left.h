@@ -23,6 +23,27 @@ THE SOFTWARE.
 */
 
 #pragma once
+#include "structs.h"
+
+//enum BrushTypeFlags
+//{
+//	BRUSH_MULTI = 0x0001,
+//	BRUSH_LEAF = 0x0002,
+//	BRUSH_CSG = 0x0004
+//};
+
+typedef struct tagBrushDrawData_TL
+{
+	const Box3d* pViewBox;
+	HDC 			pDC;
+	ViewVars* v;
+	int				GroupId;
+	//CL64_Doc* pDoc;
+	//BrushFlagTest	FlagTest;
+	Ogre::uint32	Color;
+} BrushDrawData_TL;
+
+typedef signed int (*BrushList_CB)(Brush* pBrush, void* pVoid);
 
 class CL64_View_Top_Left
 {
@@ -33,9 +54,21 @@ public:
 	void Create_Top_Left_Window();
 	void Draw_Screen_TL(HWND hwnd);
 
+	signed int	BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack);
+
+	static int Draw_Brush_2D(Brush* pBrush, void* lParam);
+
+	void Draw_Faces_TL(Brush* SB);
+
+	int Get_Brush_Count(void);
+	Brush* Get_Brush_ByIndex(int Index);
+	signed int Brush_IsMulti(const Brush* b);
+
 	float m_GridSize;
 	float m_GridSnapSize;
 	float m_Zoom_Scale;
+
+	BrushDrawData_TL m_brushDrawData_TL;
 
 	HWND Top_Left_Window_Hwnd;
 	HWND Top_Left_Banner_Hwnd;
@@ -44,6 +77,7 @@ public:
 
 	HPEN Pen_Fine_Grid;
 	HPEN m_Pen_Grid;
+	HPEN PenBrushes;
 
 	HDC	m_MemoryhDC_TL;
 	ViewVars* VCam_TL;

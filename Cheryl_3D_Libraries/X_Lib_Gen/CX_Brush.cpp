@@ -106,7 +106,23 @@ Brush* CX_Brush::Brush_Create(int Type, const FaceList* fl, const BrushList* BLi
 
 	return pBrush;
 }
-//#include "G_Box.h"
+
+// *************************************************************************
+// *							BrushList_Create						   *
+// *************************************************************************
+BrushList* CX_Brush::BrushList_Create(void)
+{
+	BrushList* pList;
+
+	pList = (BrushList*)Ram_Allocate(sizeof(BrushList), "BrushList_Create");
+	if (pList != NULL)
+	{
+		pList->First = NULL;
+		pList->Last = NULL;
+	}
+	return pList;
+}
+
 // *************************************************************************
 // *						BrushList_GetBounds							   *
 // *************************************************************************
@@ -156,3 +172,25 @@ void CX_Brush::Brush_Bound(Brush* b)
 		p_FaceList.FaceList_GetBounds(b->Faces, &b->BoundingBox);
 	}
 }
+
+// *************************************************************************
+// *						BrushList_Append							   *
+// *************************************************************************
+void CX_Brush::BrushList_Append(BrushList* pList, Brush* pBrush)
+{
+	if (pList->First == NULL)
+	{
+		pList->First = pBrush;
+		pList->Last = pBrush;
+		pBrush->Next = NULL;
+		pBrush->Prev = NULL;
+	}
+	else
+	{
+		pBrush->Next = NULL;			// it's the end of the list
+		pBrush->Prev = pList->Last;		// point back to previous end
+		pList->Last->Next = pBrush;		// previous end points to me
+		pList->Last = pBrush;			// and we're now the list end
+	}
+}
+

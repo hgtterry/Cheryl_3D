@@ -6,7 +6,7 @@
 
 CL64_Test::CL64_Test()
 {
-	Model_Brush = NULL;
+	
 }
 
 CL64_Test::~CL64_Test()
@@ -30,7 +30,7 @@ void CL64_Test::Load_Test_Model()
 	// Sinbad.mesh
 	// Cube.mesh
 
-	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Cube.mesh", "App_Resource_Group");
+	m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "New_Room.mesh", "App_Resource_Group");
 	m_Model_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	m_Model_Node->attachObject(m_Model_Ent);
 
@@ -47,91 +47,5 @@ void CL64_Test::Load_Test_Model()
 
 	App->CL_Mesh->Ogre_To_Mesh_Data(m_Model_Ent);
 
-	Create_Brush();
-}
-
-#include "CX_FaceList.h"
-#include "CX_Face.h"
-#include "CX_Brush.h"
-
-// *************************************************************************
-// *			Create_Brush:- Terry and Hazel Flanigan 2026 			   *
-// *************************************************************************
-void CL64_Test::Create_Brush()
-{
-	auto p_Face_List = CX_FaceList();
-	auto p_Face = CX_Face();
-	auto p_Brush = CX_Brush();
-
-	Face* f;
-	
-	int NumFaces = App->CL_Model->FaceCount;
-	FaceList* fl = p_Face_List.FaceList_Create(NumFaces);
-	if (!fl)
-	{
-		App->Say_Win("Can not create Faces");
-		return;
-	}
-
-	int GroupCount = App->CL_Model->GroupCount;
-	int Count = 0;
-
-	while (Count < GroupCount)
-	{
-		//MeshData_Face_Groups(Count);
-		auto& p_Group = App->CL_Mesh->Mesh_Group[Count];
-		int faceCount = p_Group->GroupFaceCount;
-
-		// Iterate through each face in the group
-		for (int i = 0; i < faceCount; ++i)
-		{
-			T_Vec3 FaceVerts[3];
-
-			// Retrieve vertex indices for the current face
-			int A = p_Group->Face_Data[i].a;
-			int B = p_Group->Face_Data[i].b;
-			int C = p_Group->Face_Data[i].c;
-
-			// Specify the vertices of the polygon
-			FaceVerts[0].x = p_Group->vertex_Data[A].x;
-			FaceVerts[0].y = p_Group->vertex_Data[A].y;
-			FaceVerts[0].z = p_Group->vertex_Data[A].z;
-
-			FaceVerts[1].x = p_Group->vertex_Data[B].x;
-			FaceVerts[1].y = p_Group->vertex_Data[B].y;
-			FaceVerts[1].z = p_Group->vertex_Data[B].z;
-
-			FaceVerts[2].x = p_Group->vertex_Data[C].x;
-			FaceVerts[2].y = p_Group->vertex_Data[C].y;
-			FaceVerts[2].z = p_Group->vertex_Data[C].z;
-
-			f = p_Face.Face_Create(3, FaceVerts, 0);
-
-			if (f)
-			{
-				p_Face_List.FaceList_AddFace(fl, f);
-			}
-		}
-
-		Count++;
-	}
-
-	Model_Brush = NULL;
-	Model_Brush = p_Brush.Brush_Create(BRUSH_LEAF, fl, NULL);
-
-	if (Model_Brush)
-	{
-	//	App->CL_Level->Level_AppendBrush(Model_Brush);
-
-	//	App->CL_Doc->SetDefaultBrushTexInfo(Model_Brush);
-	//	App->CL_X_Brush->Brush_Bound(Model_Brush);
-
-	//	App->CL_X_Brush->Brush_SetName(Model_Brush, App->CL_File->Model_Just_Name);
-
-	//	App->CL_Doc->CurBrush = Model_Brush;
-	//	App->CL_Brush_X->Set_Brush_Faces_Name(App->CL_Doc->CurBrush);
-
-	//	App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
-		//App->Say("Brush Created");
-	}
+	App->CL_Brush_Mgr->Create_Brush();
 }

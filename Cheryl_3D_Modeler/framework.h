@@ -52,4 +52,12 @@ namespace Enums
 		Model_Type_Assimp = 2,
 		Model_Type_Brush = 3
 	};
+
+	enum UpdateViews
+	{
+		UpdateViews_None = 0,
+		UpdateViews_Grids = 1,
+		UpdateViews_3D = 2,
+		UpdateViews_All = 3
+	};
 }
