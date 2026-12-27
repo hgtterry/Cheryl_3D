@@ -66,7 +66,7 @@ void CX_Face::Face_SetVisible(Face* f, const signed int bState)
 // *************************************************************************
 Face* CX_Face::Face_Create(int NumPnts, const T_Vec3* pnts, int DibId)
 {
-	Face* f;
+	Face* f = nullptr;
 
 	f = (Face*)Ram_Allocate(sizeof(Face), "Face_Create");
 	if (f)
@@ -97,13 +97,13 @@ Face* CX_Face::Face_Create(int NumPnts, const T_Vec3* pnts, int DibId)
 			{
 				Ram_Free(f->Points); //hgtterry Debug
 				Ram_Free(f);
-				f = NULL;
+				f = nullptr;
 			}
 		}
 		else
 		{
 			Ram_Free(f);
-			f = NULL;
+			f = nullptr;
 		}
 	}
 

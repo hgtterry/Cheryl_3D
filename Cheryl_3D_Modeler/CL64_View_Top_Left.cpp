@@ -346,9 +346,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 // *************************************************************************
 void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 {
-	//Sleep(5000);
 	// Initialize variables
-
 	auto& Views_Com = App->CL_Views_Com;
 
 	int			inidx = 0;

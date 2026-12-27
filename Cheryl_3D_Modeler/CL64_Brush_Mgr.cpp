@@ -21,9 +21,9 @@ CL64_Brush_Mgr::~CL64_Brush_Mgr()
 }
 
 // *************************************************************************
-// *		    Init_Doc:- Terry and Hazel Flanigan 2025 	    		   *
+// *		    Init_Brush_System:- Terry and Hazel Flanigan 2026 	 	   *
 // *************************************************************************
-void CL64_Brush_Mgr::Init_Doc()
+void CL64_Brush_Mgr::Init_Brush_System()
 {
 	strcpy(LastTemplateTypeName, "Box");
 
@@ -124,15 +124,15 @@ Level* CL64_Brush_Mgr::Level_Create()
 }
 
 // *************************************************************************
-// *			Create_Brush:- Terry and Hazel Flanigan 2026 			   *
+// *		Create_Brush_Test:- Terry and Hazel Flanigan 2026 			   *
 // *************************************************************************
-void CL64_Brush_Mgr::Create_Brush()
+void CL64_Brush_Mgr::Create_Brush_Test()
 {
 	auto p_Face_List = CX_FaceList();
 	auto p_Face = CX_Face();
 	auto p_Brush = CX_Brush();
 
-	Face* f;
+	Face* f = NULL;
 
 	int NumFaces = App->CL_Model->FaceCount;
 	FaceList* fl = p_Face_List.FaceList_Create(NumFaces);
@@ -185,7 +185,7 @@ void CL64_Brush_Mgr::Create_Brush()
 		Count++;
 	}
 
-	Model_Brush = NULL;
+	Model_Brush = nullptr;
 	Model_Brush = p_Brush.Brush_Create(BRUSH_LEAF, fl, NULL);
 
 	if (Model_Brush)
@@ -204,7 +204,7 @@ void CL64_Brush_Mgr::Create_Brush()
 
 			UpdateAllViews(Enums::UpdateViews_Grids);
 
-			App->Say_Win("Brush Created");
+			//App->Say_Win("Brush Created");
 	}
 }
 

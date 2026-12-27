@@ -10,10 +10,10 @@ public:
 	CL64_Brush_Mgr();
 	~CL64_Brush_Mgr();
 
-	void Init_Doc();
+	void Init_Brush_System();
 	Level* Level_Create();
 
-	void Create_Brush();
+	void Create_Brush_Test();
 	void Level_AppendBrush(Brush* pBrush);
 	void UpdateAllViews(int Update_Mode);
 	void Redraw_Grid_Views();

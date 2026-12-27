@@ -81,7 +81,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     ShowWindow(App->MainHwnd, SW_SHOWMAXIMIZED);
     UpdateWindow(App->MainHwnd);
 
-    App->CL_Brush_Mgr->Init_Doc();
+    App->CL_Brush_Mgr->Init_Brush_System();
     App->CL_Views_Com->Init_Map_Views();
    
     App->CL_Ogre->Init_3D();
