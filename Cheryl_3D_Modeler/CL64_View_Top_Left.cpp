@@ -450,7 +450,7 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 
 			if (App->CL_Brush_Mgr->Brush_IsMulti(sb))
 			{
-				BrushList_EnumLeafBrushes(sb->BList, &m_brushDrawData_TL, Draw_Brush_2D);
+				App->CL_Brush_Mgr->BrushList_EnumLeafBrushes(sb->BList, &m_brushDrawData_TL, Draw_Brush_2D);
 			}
 			else
 			{
@@ -569,35 +569,6 @@ signed int CL64_View_Top_Left::Draw_Brush_2D(Brush* pBrush, void* lParam)
 }
 
 // *************************************************************************
-// *						BrushList_EnumLeafBrushes					   *
-// *************************************************************************
-signed int	CL64_View_Top_Left::BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack)
-{
-	signed int	bResult = true;	// TRUE means entire list was processed
-	Brush* b;
-
-	for (b = pList->First; b; b = b->Next)
-	{
-		assert(b->Type != BRUSH_CSG);
-
-		if (b->Type == BRUSH_MULTI)
-		{
-			if (!BrushList_EnumLeafBrushes(b->BList, pVoid, CallBack))
-			{
-				break;
-			}
-		}
-		else if ((bResult = CallBack(b, pVoid)) == false)
-		{
-
-			break;
-		}
-	}
-
-	return bResult;
-}
-
-// *************************************************************************
 // *			Set_VCam_TL_Defaults:- Terry and Hazel Flanigan 2026	   *
 // *************************************************************************
 void CL64_View_Top_Left::Set_VCam_TL_Defaults()
@@ -654,7 +625,7 @@ void CL64_View_Top_Left::Zoom_To_Model()
 	VCam_TL->CamPos.z = App->CL_Model->BBox_Centre.z;
 
 	// Redraw Grid
-	Redraw_Window_TL();
+	//Redraw_Window_TL();
 }
 
 // *************************************************************************

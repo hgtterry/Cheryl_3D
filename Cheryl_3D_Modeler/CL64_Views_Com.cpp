@@ -594,7 +594,7 @@ void CL64_Views_Com::Reset_Views_All(float Default_Zoom)
 	if (App->CL_Model->flag_Model_Loaded == true)
 	{
 		App->CL_View_Top_Left->Zoom_To_Model();
-		//App->CL_View_Top_Right->Zoom_To_Model();
+		App->CL_View_Top_Right->Zoom_To_Model();
 		//App->CL_View_Bottom_Left->Zoom_To_Model();
 	}
 

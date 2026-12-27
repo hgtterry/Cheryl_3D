@@ -18,6 +18,7 @@ public:
 	int Get_Brush_Count(void);
 	Brush* Get_Brush_ByIndex(int Index);
 	signed int Brush_IsMulti(const Brush* b);
+	signed int	BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack);
 
 	void Level_AppendBrush(Brush* pBrush);
 	void UpdateAllViews(int Update_Mode);

@@ -228,6 +228,35 @@ void CL64_Brush_Mgr::Level_AppendBrush(Brush* pBrush)
 }
 
 // *************************************************************************
+// *						BrushList_EnumLeafBrushes					   *
+// *************************************************************************
+signed int	CL64_Brush_Mgr::BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack)
+{
+	signed int	bResult = true;	// TRUE means entire list was processed
+	Brush* b;
+
+	for (b = pList->First; b; b = b->Next)
+	{
+		assert(b->Type != BRUSH_CSG);
+
+		if (b->Type == BRUSH_MULTI)
+		{
+			if (!BrushList_EnumLeafBrushes(b->BList, pVoid, CallBack))
+			{
+				break;
+			}
+		}
+		else if ((bResult = CallBack(b, pVoid)) == false)
+		{
+
+			break;
+		}
+	}
+
+	return bResult;
+}
+
+// *************************************************************************
 // *							Get_Brush_Count							   *
 // *************************************************************************
 int CL64_Brush_Mgr::Get_Brush_Count(void)

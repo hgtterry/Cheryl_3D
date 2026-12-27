@@ -44,10 +44,10 @@ public:
 	void Create_Top_Right_Window();
 	void Draw_Screen_TR(HWND hwnd);
 	void Redraw_Window_TR();
-
+	void Zoom_To_Model();
 	void Draw_Faces_TR(Brush* SB);
 
-	static signed int Draw_Brush_2D(Brush* pBrush, void* lParam);
+	static int Draw_Brush_TR(Brush* pBrush, void* lParam);
 
 	HWND Top_Right_Window_Hwnd;
 	HWND Top_Right_Banner_Hwnd;
@@ -70,8 +70,6 @@ public:
 
 private:
 	static LRESULT CALLBACK Proc_Top_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
-
-	signed int	BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack);
 
 	void Set_VCam_TR_Defaults();
 };

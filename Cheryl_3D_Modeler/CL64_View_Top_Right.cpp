@@ -434,7 +434,7 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 
 			if (App->CL_Brush_Mgr->Brush_IsMulti(SB))
 			{
-				BrushList_EnumLeafBrushes(SB->BList, &m_brushDrawData_TR, Draw_Brush_2D);
+				App->CL_Brush_Mgr->BrushList_EnumLeafBrushes(SB->BList, &m_brushDrawData_TR, Draw_Brush_TR);
 			}
 			else
 			{
@@ -562,7 +562,7 @@ void CL64_View_Top_Right::Set_VCam_TR_Defaults()
 // *************************************************************************
 // *	  						BrushDraw								   *
 // *************************************************************************
-signed int CL64_View_Top_Right::Draw_Brush_2D(Brush* pBrush, void* lParam)
+signed int CL64_View_Top_Right::Draw_Brush_TR(Brush* pBrush, void* lParam)
 {
 	BrushDrawData_TL* pData = (BrushDrawData_TL*)lParam;
 
@@ -581,32 +581,34 @@ signed int CL64_View_Top_Right::Draw_Brush_2D(Brush* pBrush, void* lParam)
 }
 
 // *************************************************************************
-// *						BrushList_EnumLeafBrushes					   *
+// *	  	Zoom_To_Model:- Terry and Hazel Flanigan 2026				   *
 // *************************************************************************
-signed int	CL64_View_Top_Right::BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack)
+void CL64_View_Top_Right::Zoom_To_Model()
 {
-	signed int	bResult = true;	// TRUE means entire list was processed
-	Brush* b;
-
-	for (b = pList->First; b; b = b->Next)
+	// No model is loaded.
+	if (!App->CL_Model->flag_Model_Loaded)
 	{
-		assert(b->Type != BRUSH_CSG);
-
-		if (b->Type == BRUSH_MULTI)
-		{
-			if (!BrushList_EnumLeafBrushes(b->BList, pVoid, CallBack))
-			{
-				break;
-			}
-		}
-		else if ((bResult = CallBack(b, pVoid)) == false)
-		{
-
-			break;
-		}
+		return;
 	}
 
-	return bResult;
+	RECT		Rect;
+
+	float Sc_Size = VCam_TR->Height - 140;
+	float zoomValue = Sc_Size / App->CL_Model->BBox_Size.z;
+
+	VCam_TR->ZoomFactor = zoomValue;
+
+	GetClientRect(VCam_TR->hDlg, &Rect);
+
+	VCam_TR->XCenter = static_cast<float>(Rect.right) / 2;
+	VCam_TR->YCenter = static_cast<float>(Rect.bottom) / 2;
+
+	VCam_TR->CamPos.x = App->CL_Model->BBox_Centre.x;
+	VCam_TR->CamPos.y = App->CL_Model->BBox_Centre.y;
+	VCam_TR->CamPos.z = App->CL_Model->BBox_Centre.z;
+
+	//Redraw_Window_TR();
+
 }
 
 // *************************************************************************

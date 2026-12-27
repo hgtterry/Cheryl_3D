@@ -54,8 +54,6 @@ public:
 	void Create_Top_Left_Window();
 	void Draw_Screen_TL(HWND hwnd);
 
-	signed int	BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack);
-
 	static int Draw_Brush_2D(Brush* pBrush, void* lParam);
 
 	void Draw_Faces_TL(Brush* SB);
