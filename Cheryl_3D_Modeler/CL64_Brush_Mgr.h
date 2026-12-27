@@ -15,6 +15,10 @@ public:
 
 	void RemoveBrush(Brush* pBrush);
 	void Create_Brush_Test();
+	int Get_Brush_Count(void);
+	Brush* Get_Brush_ByIndex(int Index);
+	signed int Brush_IsMulti(const Brush* b);
+
 	void Level_AppendBrush(Brush* pBrush);
 	void UpdateAllViews(int Update_Mode);
 	void Redraw_Grid_Views();

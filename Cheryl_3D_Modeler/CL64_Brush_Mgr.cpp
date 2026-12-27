@@ -228,6 +228,60 @@ void CL64_Brush_Mgr::Level_AppendBrush(Brush* pBrush)
 }
 
 // *************************************************************************
+// *							Get_Brush_Count							   *
+// *************************************************************************
+int CL64_Brush_Mgr::Get_Brush_Count(void)
+{
+	int Count = 0;
+	Brush* b;
+
+	BrushList* pList = Current_Level->Brushes;
+
+	b = pList->First;
+	while (b != NULL)
+	{
+		Count++;
+		b = b->Next;
+	}
+
+	return Count;
+}
+
+// *************************************************************************
+// *							Get_Brush_ByIndex						   *
+// *************************************************************************
+Brush* CL64_Brush_Mgr::Get_Brush_ByIndex(int Index)
+{
+	BrushList* pList = App->CL_Brush_Mgr->Current_Level->Brushes;
+
+	int Count = 0;
+	Brush* b;
+	b = pList->First;
+	while (b != NULL)
+	{
+		if (Count == Index)
+		{
+			return b;
+		}
+
+		Count++;
+		b = b->Next;
+	}
+
+	return NULL;
+}
+
+// *************************************************************************
+// *						Brush_IsMulti								   *
+// *************************************************************************
+signed int CL64_Brush_Mgr::Brush_IsMulti(const Brush* b)
+{
+	assert(b != NULL);
+
+	return (b->Type == BRUSH_MULTI) ? true : false;
+}
+
+// *************************************************************************
 // *         UpdateAllViews:- Terry and Hazel Flanigan 2026                *
 // *************************************************************************
 void CL64_Brush_Mgr::UpdateAllViews(int Update_Mode)

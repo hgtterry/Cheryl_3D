@@ -23,6 +23,18 @@ THE SOFTWARE.
 */
 
 #pragma once
+
+typedef struct tagBrushDrawData_TR
+{
+	const Box3d* pViewBox;
+	HDC 			pDC;
+	ViewVars* v;
+	int				GroupId;
+	//CL64_Doc* pDoc;
+	//BrushFlagTest	FlagTest;
+	Ogre::uint32	Color;
+} BrushDrawData_TR;
+
 class CL64_View_Top_Right
 {
 public:
@@ -33,6 +45,10 @@ public:
 	void Draw_Screen_TR(HWND hwnd);
 	void Redraw_Window_TR();
 
+	void Draw_Faces_TR(Brush* SB);
+
+	static signed int Draw_Brush_2D(Brush* pBrush, void* lParam);
+
 	HWND Top_Right_Window_Hwnd;
 	HWND Top_Right_Banner_Hwnd;
 
@@ -40,19 +56,22 @@ public:
 	float m_GridSnapSize;
 	float m_Zoom_Scale;
 
-	HWND Top_Left_Window_Hwnd;
-	HWND Top_Left_Banner_Hwnd;
-
 	HBRUSH BackGround_Brush;
 
 	HPEN Pen_Fine_Grid;
 	HPEN m_Pen_Grid;
+	HPEN PenBrushes;
+	HPEN Pen_Camera;
 
 	HDC	m_MemoryhDC_TR;
 	ViewVars* VCam_TR;
 
+	BrushDrawData_TR m_brushDrawData_TR;
+
 private:
 	static LRESULT CALLBACK Proc_Top_Right_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
+
+	signed int	BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack);
 
 	void Set_VCam_TR_Defaults();
 };

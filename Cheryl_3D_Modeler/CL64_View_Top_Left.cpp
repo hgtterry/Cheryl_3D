@@ -442,13 +442,13 @@ void CL64_View_Top_Left::Draw_Screen_TL(HWND hwnd)
 
 		SelectObject(m_MemoryhDC_TL, PenBrushes);
 		// Iterate through all brushes
-		int brushCount = Get_Brush_Count();
+		int brushCount = App->CL_Brush_Mgr->Get_Brush_Count();
 
 		for (int count = 0; count < brushCount; ++count)
 		{
-			Brush* sb = Get_Brush_ByIndex(count);
+			Brush* sb = App->CL_Brush_Mgr->Get_Brush_ByIndex(count);
 
-			if (Brush_IsMulti(sb))
+			if (App->CL_Brush_Mgr->Brush_IsMulti(sb))
 			{
 				BrushList_EnumLeafBrushes(sb->BList, &m_brushDrawData_TL, Draw_Brush_2D);
 			}
@@ -620,60 +620,6 @@ void CL64_View_Top_Left::Set_VCam_TL_Defaults()
 	Maths_Lib.Vector3_Set(&VCam_TL->CamPos, 0, 0, 0);
 
 	VCam_TL->MaxScreenScaleInv = 100;
-}
-
-// *************************************************************************
-// *							Get_Brush_Count							   *
-// *************************************************************************
-int CL64_View_Top_Left::Get_Brush_Count(void)
-{
-	int Count = 0;
-	Brush* b;
-
-	BrushList* pList = App->CL_Brush_Mgr->Current_Level->Brushes;
-
-	b = pList->First;
-	while (b != NULL)
-	{
-		Count++;
-		b = b->Next;
-	}
-
-	return Count;
-}
-
-// *************************************************************************
-// *							Get_Brush_ByIndex						   *
-// *************************************************************************
-Brush* CL64_View_Top_Left::Get_Brush_ByIndex(int Index)
-{
-	BrushList* pList = App->CL_Brush_Mgr->Current_Level->Brushes;
-
-	int Count = 0;
-	Brush* b;
-	b = pList->First;
-	while (b != NULL)
-	{
-		if (Count == Index)
-		{
-			return b;
-		}
-
-		Count++;
-		b = b->Next;
-	}
-
-	return NULL;
-}
-
-// *************************************************************************
-// *						Brush_IsMulti								   *
-// *************************************************************************
-signed int CL64_View_Top_Left::Brush_IsMulti(const Brush* b)
-{
-	assert(b != NULL);
-
-	return (b->Type == BRUSH_MULTI) ? true : false;
 }
 
 // *************************************************************************

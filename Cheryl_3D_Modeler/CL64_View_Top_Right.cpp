@@ -27,12 +27,23 @@ THE SOFTWARE.
 #include "CL64_App.h"
 #include "CL64_View_Top_Right.h"
 
+enum BrushTypeFlags
+{
+	BRUSH_MULTI = 0x0001,
+	BRUSH_LEAF = 0x0002,
+	BRUSH_CSG = 0x0004
+};
+
+#define	VectorToSUB(a, b) (*((((float *)(&a))) + (b)))
+
 CL64_View_Top_Right::CL64_View_Top_Right()
 {
 	VCam_TR = { 0 };
 
 	Top_Right_Window_Hwnd = nullptr;
 	Top_Right_Banner_Hwnd = nullptr;
+
+	m_brushDrawData_TR = { 0 };
 
 	m_GridSize = 128;
 	m_GridSnapSize = 8;
@@ -42,6 +53,8 @@ CL64_View_Top_Right::CL64_View_Top_Right()
 
 	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
 	m_Pen_Grid = CreatePen(PS_SOLID, 0, RGB(0, 112, 112));
+	PenBrushes = CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
+	Pen_Camera = CreatePen(PS_SOLID, 0, RGB(0, 255, 0));
 
 	m_MemoryhDC_TR = nullptr;
 }
@@ -336,6 +349,8 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 // *************************************************************************
 void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 {
+	auto Render_Map = CL64_Render_Map();
+	auto Box_Lib = CX_Box();
 	auto& Views_Com = App->CL_Views_Com;
 
 	// Initialize variables
@@ -355,28 +370,26 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 	VCam_TR->YScreenScale = (float)Rect.bottom;
 
 	// Set up view box
-	/*T_Vec3 XTemp;
+	T_Vec3 XTemp;
 	Box3d ViewBox;
-	inidx = App->CL_Render->Render_GetInidx(VCam_TR);
-	App->CL_X_Box->Box3d_SetBogusBounds(&ViewBox);
-	App->CL_Render->Render_ViewToWorld(VCam_TR, 0, 0, &XTemp);
-	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
-	App->CL_Render->Render_ViewToWorld(VCam_TR, App->CL_Render->Render_GetWidth(VCam_TR), App->CL_Render->Render_GetHeight(VCam_TR), &XTemp);
-	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	inidx = Render_Map.Render_GetInidx(VCam_TR);
+	Box_Lib.Box3d_SetBogusBounds(&ViewBox);
+	Render_Map.Render_ViewToWorld(VCam_TR, 0, 0, &XTemp);
+	Box_Lib.Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	Render_Map.Render_ViewToWorld(VCam_TR, Render_Map.Render_GetWidth(VCam_TR), Render_Map.Render_GetHeight(VCam_TR), &XTemp);
+	Box_Lib.Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
 	VectorToSUB(ViewBox.Min, inidx) = -FLT_MAX;
-	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;*/
+	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;
 
 	// Prepare brush draw data
-	/*m_brushDrawData_TR.pViewBox = &ViewBox;
+	m_brushDrawData_TR.pViewBox = &ViewBox;
 	m_brushDrawData_TR.pDC = m_MemoryhDC_TR;
 	m_brushDrawData_TR.v = VCam_TR;
-	m_brushDrawData_TR.pDoc = App->CL_Doc;
+	//m_brushDrawData_TR.pDoc = App->CL_Doc;
 	m_brushDrawData_TR.GroupId = 0;
-	m_brushDrawData_TR.FlagTest = NULL;*/
+	//m_brushDrawData_TR.FlagTest = NULL;
 
 	GetClipBox(RealhDC, &Rect);
-
-	//SetDCBrushColor(m_MemoryhDC_TR, (RGB(Views_Com->Background_Colour.R, Views_Com->Background_Colour.G, Views_Com->Background_Colour.B)));
 
 	HBITMAP OffScreenBitmap = CreateCompatibleBitmap(RealhDC, Rect.right - Rect.left, Rect.bottom - Rect.top);
 	SelectObject(m_MemoryhDC_TR, OffScreenBitmap);
@@ -408,28 +421,28 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 	if (test == 0)
 	{
 		// ------------------------------------------ Draw Brushes
-		//SelectObject(m_MemoryhDC_TR, PenBrushes);
+		SelectObject(m_MemoryhDC_TR, PenBrushes);
 
-		//// Iterate through all brushes
-		//int BrushCount = App->CL_X_Brush->Get_Brush_Count();
-		//int Count = 0;
-		//Brush* SB = nullptr;
+		// Iterate through all brushes
+		int BrushCount = App->CL_Brush_Mgr->Get_Brush_Count();
+		int Count = 0;
+		Brush* SB = nullptr;
 
-		//while (Count < BrushCount)
-		//{
-		//	SB = App->CL_X_Brush->Get_By_Index(Count);
+		while (Count < BrushCount)
+		{
+			SB = App->CL_Brush_Mgr->Get_Brush_ByIndex(Count);
 
-		//	if (App->CL_X_Brush->Brush_IsMulti(SB))
-		//	{
-		//		App->CL_X_Brush->BrushList_EnumLeafBrushes(App->CL_X_Brush->Brush_GetBrushList(SB), &m_brushDrawData_TR, Draw_Brush);
-		//	}
-		//	else
-		//	{
-		//		Draw_Faces_TR(SB);
-		//	}
+			if (App->CL_Brush_Mgr->Brush_IsMulti(SB))
+			{
+				BrushList_EnumLeafBrushes(SB->BList, &m_brushDrawData_TR, Draw_Brush_2D);
+			}
+			else
+			{
+				Draw_Faces_TR(SB);
+			}
 
-		//	Count++;
-		//}
+			Count++;
+		}
 
 		bool Draw_Sel = 0;
 		if (Draw_Sel == 0)
@@ -486,10 +499,48 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 }
 
 // *************************************************************************
+// *	  	Draw_Faces_TR:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_View_Top_Right::Draw_Faces_TR(Brush* SB)
+{
+	auto Maths_Lib = CL64_Lib_Maths();
+
+	T_Vec3 ptView;
+	int Num_Faces = SB->Faces->NumFaces;
+
+	for (int i = 0; i < Num_Faces; i++)
+	{
+		Face* f = SB->Faces->Faces[i];
+		const T_Vec3* pnts = f->Points;
+		int Num_Points = f->NumPoints;
+
+		// Create a temporary array to hold the transformed points
+		std::vector<POINT> transformedPoints(Num_Points);
+
+		for (int j = 0; j < Num_Points; j++)
+		{
+			// Calculate the view position
+			Maths_Lib.Vector3_Subtract(&pnts[j], &VCam_TR->CamPos, &ptView);
+			Maths_Lib.Vector3_Scale(&ptView, VCam_TR->ZoomFactor, &ptView);
+
+			// Store the transformed points in the vector
+			transformedPoints[j].x = static_cast<int>(VCam_TR->XCenter + ptView.z);
+			transformedPoints[j].y = static_cast<int>(VCam_TR->YCenter - ptView.y);
+		}
+
+		// Close the polygon by adding the first point at the end
+		transformedPoints.push_back(transformedPoints[0]);
+		Polyline(m_MemoryhDC_TR, transformedPoints.data(), transformedPoints.size());
+	}
+}
+
+// *************************************************************************
 // *			Set_VCam_TR_Defaults:- Terry and Hazel Flanigan 2026	   *
 // *************************************************************************
 void CL64_View_Top_Right::Set_VCam_TR_Defaults()
 {
+	auto Maths_Lib = CL64_Lib_Maths();
+
 	strcpy(VCam_TR->Name, "Top_Right");
 	VCam_TR->ViewType = TOP_RIGHT_VIEW;
 	VCam_TR->ZoomFactor = 0.5;
@@ -503,9 +554,59 @@ void CL64_View_Top_Right::Set_VCam_TR_Defaults()
 	VCam_TR->Width = 310;
 	VCam_TR->Height = 174;
 
-	//App->CL_X_Maths->Vector3_Set(&VCam_TR->CamPos, 0, 0, 0);
+	Maths_Lib.Vector3_Set(&VCam_TR->CamPos, 0, 0, 0);
 
 	VCam_TR->MaxScreenScaleInv = 100;
+}
+
+// *************************************************************************
+// *	  						BrushDraw								   *
+// *************************************************************************
+signed int CL64_View_Top_Right::Draw_Brush_2D(Brush* pBrush, void* lParam)
+{
+	BrushDrawData_TL* pData = (BrushDrawData_TL*)lParam;
+
+	//if (App->CL_Brush->Brush_GetGroupId(pBrush) == pData->GroupId))
+	{
+		/*if ((pData->FlagTest == NULL) || pData->FlagTest(pBrush))
+		{
+			if (App->CL_View_Top_Left->fdocShowBrush(pBrush, pData->pViewBox))
+			{
+				App->CL_View_Top_Left->Draw_Faces_TL(pBrush);
+			}
+		}*/
+	}
+
+	return true;
+}
+
+// *************************************************************************
+// *						BrushList_EnumLeafBrushes					   *
+// *************************************************************************
+signed int	CL64_View_Top_Right::BrushList_EnumLeafBrushes(const BrushList* pList, void* pVoid, BrushList_CB	CallBack)
+{
+	signed int	bResult = true;	// TRUE means entire list was processed
+	Brush* b;
+
+	for (b = pList->First; b; b = b->Next)
+	{
+		assert(b->Type != BRUSH_CSG);
+
+		if (b->Type == BRUSH_MULTI)
+		{
+			if (!BrushList_EnumLeafBrushes(b->BList, pVoid, CallBack))
+			{
+				break;
+			}
+		}
+		else if ((bResult = CallBack(b, pVoid)) == false)
+		{
+
+			break;
+		}
+	}
+
+	return bResult;
 }
 
 // *************************************************************************

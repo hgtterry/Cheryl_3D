@@ -62,10 +62,6 @@ public:
 	void Zoom_To_Model();
 	void Redraw_Window_TL();
 
-	int Get_Brush_Count(void);
-	Brush* Get_Brush_ByIndex(int Index);
-	signed int Brush_IsMulti(const Brush* b);
-
 	float m_GridSize;
 	float m_GridSnapSize;
 	float m_Zoom_Scale;
