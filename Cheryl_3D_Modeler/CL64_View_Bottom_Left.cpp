@@ -554,6 +554,8 @@ void CL64_View_Bottom_Left::Draw_Faces_BL(Brush* SB)
 // *************************************************************************
 void CL64_View_Bottom_Left::Set_VCam_BL_Defaults()
 {
+	auto Maths_Lib = CL64_Lib_Maths();
+
 	strcpy(VCam_BL->Name, "Bottom_Left");
 	VCam_BL->ViewType = BOTTOM_LEFT_VIEW;
 	VCam_BL->ZoomFactor = 0.5;
@@ -567,9 +569,36 @@ void CL64_View_Bottom_Left::Set_VCam_BL_Defaults()
 	VCam_BL->Width = 310;
 	VCam_BL->Height = 174;
 
-	//App->CL_X_Maths->Vector3_Set(&VCam_BL->CamPos, 0, 0, 0);
+	Maths_Lib.Vector3_Set(&VCam_BL->CamPos, 0, 0, 0);
 
 	VCam_BL->MaxScreenScaleInv = 100;
+}
+
+// *************************************************************************
+// *	  	Zoom_To_Model:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_View_Bottom_Left::Zoom_To_Model()
+{
+	if (App->CL_Model->flag_Model_Loaded == true)
+	{
+		RECT		Rect;
+
+		float Sc_Size = VCam_BL->Height - 80;
+		float zoomValue = Sc_Size / App->CL_Model->BBox_Size.z;
+
+		VCam_BL->ZoomFactor = zoomValue;
+
+		GetClientRect(VCam_BL->hDlg, &Rect);
+
+		VCam_BL->XCenter = static_cast<float>(Rect.right) / 2;
+		VCam_BL->YCenter = static_cast<float>(Rect.bottom) / 2;
+
+		VCam_BL->CamPos.x = App->CL_Model->BBox_Centre.x;
+		VCam_BL->CamPos.y = App->CL_Model->BBox_Centre.y;
+		VCam_BL->CamPos.z = App->CL_Model->BBox_Centre.z;
+
+		//Redraw_Window_BL();
+	}
 }
 
 // *************************************************************************

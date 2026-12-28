@@ -45,6 +45,7 @@ public:
 	void Draw_Screen_BL(HWND hwnd);
 	void Redraw_Window_BL();
 	void Draw_Faces_BL(Brush* SB);
+	void Zoom_To_Model();
 
 	static int Draw_Brush_BL(Brush* pBrush, void* lParam);
 
