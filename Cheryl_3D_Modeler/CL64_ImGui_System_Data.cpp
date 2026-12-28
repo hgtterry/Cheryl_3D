@@ -51,6 +51,13 @@ CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 	flag_Click_On_ShowMesh = false;
 	flag_Click_On_HideModel = false;
 
+	flag_Click_On_HideGrid = true;
+	flag_Click_On_HideHair = true;
+
+	Fog_Colour_Int_Red = 0;
+	Fog_Colour_Int_Green = 0;
+	Fog_Colour_Int_Blue = 0;
+
 	Render_hWnd = nullptr;
 	SD_Dlg_hWnd = nullptr;
 
@@ -95,6 +102,13 @@ LRESULT CALLBACK CL64_ImGui_System_Data::Proc_Ogre_Dialog(HWND hDlg, UINT messag
 		SendDlgItemMessage(hDlg, IDCANCEL, WM_SETFONT, (WPARAM)App->Font_CB15, MAKELPARAM(TRUE, 0));
 
 		App->CL_ImGui_System_Data->Render_hWnd = CreateDialog(App->hInst, (LPCTSTR)IDD_OGRE_CANVAS, hDlg, (DLGPROC)Proc_Viewer_3D);
+		
+		Ogre::ColourValue fadeColour = App->CL_Ogre->mWindow->getViewport(0)->getBackgroundColour();
+
+		App->CL_ImGui_System_Data->Fog_Colour.x = fadeColour[0];
+		App->CL_ImGui_System_Data->Fog_Colour.y = fadeColour[1];
+		App->CL_ImGui_System_Data->Fog_Colour.z = fadeColour[2];
+
 		App->CL_ImGui_System_Data->Set_OgreWindow();
 		return TRUE;
 	}
@@ -534,7 +548,7 @@ void CL64_ImGui_System_Data::Data_Test(void)
 	if (ImGui::Button("##Reset Cam", ImVec2(40, 0)))
 	{
 		App->CL_Camera->Reset_Camera(0, 5, 35);
-		App->CL_Gizmos->Reset_Grid();
+		App->CL_Gizmos->Reset_Grid_And_Hair();
 		App->CL_Model->Reset_Model();
 	}
 }
@@ -705,6 +719,9 @@ void CL64_ImGui_System_Data::Data_Grids(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_3D_View(void)
 {
+	float Space = 150;
+	ImGuiColorEditFlags misc_flags2 = (ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_Uint8);
+
 	// ----------------- 3D Zoom Speed
 	ImGui::Text("Zoom Speed:- ", App->CL_Keyboard->Mouse_Wheel_Zoom);
 	ImGui::SameLine();
@@ -712,6 +729,51 @@ void CL64_ImGui_System_Data::Data_3D_View(void)
 	if (ImGui::InputFloat("##Zoom Speed", &App->CL_Keyboard->Mouse_Wheel_Zoom, 0.5, 0, "%.3f"))
 	{
 		
+	}
+
+	// ----------------- Hide Grid
+	ImGui::Text("Show Grid:   ");
+	ImGui::SameLine(Space);
+	int test = ImGui::Checkbox("##Hide_Grid", &flag_Click_On_HideGrid);
+	if (test == 1)
+	{
+		if (flag_Click_On_HideGrid == false)
+		{
+			App->CL_Gizmos->Enable_Grid(false);
+		}
+		else
+		{
+			App->CL_Gizmos->Enable_Grid(true);
+		}
+	}
+
+	// ----------------- Hide Hair
+	
+	ImGui::Text("Show Hair:   ");
+	ImGui::SameLine(Space);
+	test = ImGui::Checkbox("##Hide_Hair", &flag_Click_On_HideHair);
+	if (test == 1)
+	{
+		if (flag_Click_On_HideHair == false)
+		{
+			App->CL_Gizmos->Enable_Hair(false);
+		}
+		else
+		{
+			App->CL_Gizmos->Enable_Hair(true);
+		}
+	}
+
+	ImGui::Spacing();
+	ImGui::Spacing();
+
+	// ----------------- Background Colour
+	ImGui::Text("Background Colour:");
+	ImGui::SameLine();
+	if (ImGui::ColorEdit3("", (float*)&Fog_Colour, ImGuiColorEditFlags_NoInputs | misc_flags2))
+	{
+		Ogre::ColourValue fadeColour(Fog_Colour.x, Fog_Colour.y, Fog_Colour.z);
+		App->CL_Ogre->mWindow->getViewport(0)->setBackgroundColour(fadeColour);
 	}
 	
 }

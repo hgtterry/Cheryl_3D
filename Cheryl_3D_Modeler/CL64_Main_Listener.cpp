@@ -160,7 +160,7 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 		if (App->CL_Gizmos->flag_Grid_Created == true)
 		{
 			App->CL_Gizmos->Grid_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
-			//App->CL_Gizmos->Hair_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
+			App->CL_Gizmos->Hair_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
 		}
 
 		App->CL_Ogre->Listener_OGL->RZ = App->CL_Ogre->Listener_OGL->RZ + (Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2);
@@ -188,7 +188,7 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 		if (App->CL_Gizmos->flag_Grid_Created == true)
 		{
 			App->CL_Gizmos->Grid_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
-			//App->CL_Gizmos->Hair_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
+			App->CL_Gizmos->Hair_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
 		}
 		App->CL_Ogre->Listener_OGL->RX = App->CL_Ogre->Listener_OGL->RX + (Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2);
 

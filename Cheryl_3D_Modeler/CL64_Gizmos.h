@@ -31,9 +31,14 @@ public:
 	~CL64_Gizmos(void);
 
 	void Init_Gizmos(Ogre::SceneManager* m_SceneMgr);
-
+	void Hair_Update(bool Create);
+	void Enable_Hair(bool Enable);
+	
 	void Grid_Update(bool Create);
 	void Reset_Grid();
+	void Enable_Grid(bool Enable);
+
+	void Reset_Grid_And_Hair();
 
 	// Grid
 	Ogre::ManualObject* Grid_Manual;
@@ -55,6 +60,14 @@ public:
 
 	Ogre::Vector2 Grid_Division;
 	Ogre::Vector3 Grid_Scale;
+
+	Ogre::ManualObject* Hair_Manual;
+	Ogre::SceneNode* Hair_Node;
+
+	int Hair_Extend;
+	Ogre::ColourValue Colour_HairX;
+	Ogre::ColourValue Colour_HairZ;
+	Ogre::ColourValue Colour_HairY;
 
 private:
 	Ogre::SceneManager* mSceneMgr;

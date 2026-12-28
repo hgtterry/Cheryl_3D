@@ -55,6 +55,9 @@ public:
 	bool flag_Click_On_ShowMesh;
 	bool flag_Click_On_HideModel;
 
+	bool flag_Click_On_HideGrid;
+	bool flag_Click_On_HideHair;
+
 	int Selected_System_Page;
 
 	HWND Render_hWnd;
@@ -77,6 +80,13 @@ private:
 	void Data_Prefs(void);
 	void Data_Test(void);
 	void Data_3D_View(void);
+
+	// Fog Colour
+	int Fog_Colour_Int_Red;
+	int Fog_Colour_Int_Green;
+	int Fog_Colour_Int_Blue;
+	ImVec4 Fog_Colour_Copy;
+	ImVec4 Fog_Colour;
 
 	CL64_ImGui_Sytem_Listener* RenderListener;
 	Ogre::RenderWindow* Ogre_MV_Window;
