@@ -78,7 +78,7 @@ public:
 
 	HDC	m_MemoryhDC_TL;
 	ViewVars* VCam_TL;
-
+	
 private:
 	static LRESULT CALLBACK Proc_Top_Left_Window(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 

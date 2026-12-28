@@ -35,7 +35,8 @@ enum System_Page
 	System_Page_Grids = 3,
 	System_Page_File = 4,
 	System_Page_Prefs = 5,
-	System_Page_Test = 6
+	System_Page_Test = 6,
+	System_Page_3D_View = 7
 };
 
 CL64_ImGui_System_Data::CL64_ImGui_System_Data()
@@ -46,6 +47,9 @@ CL64_ImGui_System_Data::CL64_ImGui_System_Data()
 	flag_System_Viewer_Active = false;
 	flag_Loop_Enabled = false;
 	flag_Show_System_Data = false;
+
+	flag_Click_On_ShowMesh = false;
+	flag_Click_On_HideModel = false;
 
 	Render_hWnd = nullptr;
 	SD_Dlg_hWnd = nullptr;
@@ -334,6 +338,16 @@ void CL64_ImGui_System_Data::Imgui_System_Dlg(void)
 		ImGui::SetColumnWidth(-1, 120);
 
 		// Just Bottons
+		if (ImGui::Button(" Grid Views ", ImVec2(100, 0)))
+		{
+			Selected_System_Page = System_Page_Grids;
+		}
+
+		if (ImGui::Button(" 3D View ", ImVec2(100, 0)))
+		{
+			Selected_System_Page = System_Page_3D_View;
+		}
+
 		if (ImGui::Button(" Camera ", ImVec2(100, 0)))
 		{
 			Selected_System_Page = System_Page_Camera;
@@ -347,11 +361,6 @@ void CL64_ImGui_System_Data::Imgui_System_Dlg(void)
 		if (ImGui::Button(" Model ", ImVec2(100, 0)))
 		{
 			Selected_System_Page = System_Page_Model;
-		}
-
-		if (ImGui::Button(" Grids ", ImVec2(100, 0)))
-		{
-			Selected_System_Page = System_Page_Grids;
 		}
 
 		if (ImGui::Button(" File ", ImVec2(100, 0)))
@@ -435,6 +444,16 @@ void CL64_ImGui_System_Data::Imgui_System_Dlg(void)
 			break;
 		}
 
+		case System_Page_3D_View:
+		{
+			ImGui::NextColumn();
+			ImGui::AlignTextToFramePadding();
+			ImGui::Text("3D_View:");
+			Data_3D_View();
+			break;
+		}
+
+		
 		default:
 			ImGui::Text("Unknown Page");
 			break;
@@ -552,11 +571,25 @@ void CL64_ImGui_System_Data::Data_Model(void)
 	ImGui::Text(" ");
 	ImGui::Text(" ");
 
-	ImGui::Text("Test Load:   ");
+	ImGui::Text("Test Load: Room");
 	ImGui::SameLine(Space);
-	if (ImGui::Button("##Load Model", ImVec2(40, 0)))
+	if (ImGui::Button("##Load Model1", ImVec2(40, 0)))
 	{
-		App->CL_Test->Load_Test_Model();
+		App->CL_Test->Load_Test_Model(1);
+	}
+
+	ImGui::Text("Test Load: Cube");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Model2", ImVec2(40, 0)))
+	{
+		App->CL_Test->Load_Test_Model(2);
+	}
+
+	ImGui::Text("Test Load: Sinbad");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Mode3", ImVec2(40, 0)))
+	{
+		App->CL_Test->Load_Test_Model(3);
 	}
 
 	ImGui::Text("Clear Model:   ");
@@ -566,35 +599,6 @@ void CL64_ImGui_System_Data::Data_Model(void)
 		App->CL_Model->Clear_Model();
 	}
 
-	ImGui::Text("Render Mesh:   ");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Render Mesh", ImVec2(40, 0)))
-	{
-		if (App->CL_Ogre->Listener_OGL->flag_Render_Groups == true)
-		{
-			App->CL_Ogre->Listener_OGL->flag_Render_Groups = false;
-		}
-		else
-		{
-			App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
-		}
-		
-	}
-
-	ImGui::Text("Hide Model:   ");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Hide_Model", ImVec2(40, 0)))
-	{
-		if (App->CL_Model->Ogre_Model_Visible == true)
-		{
-			App->CL_Model->Show_Model(false);
-		}
-		else
-		{
-			App->CL_Model->Show_Model(true);
-		}
-	}
-
 	ImGui::Text("Zoom Model:");
 	ImGui::SameLine(Space);
 	if (ImGui::Button("##Zoom_Model", ImVec2(40, 0)))
@@ -602,6 +606,36 @@ void CL64_ImGui_System_Data::Data_Model(void)
 		if (App->CL_Model->Imported_Ogre_Ent)
 		{
 			App->CL_Camera->Reset_View_and_Zoom();
+		}
+	}
+
+	ImGui::Text("Render Mesh:   ");
+	ImGui::SameLine(Space);
+	int test = ImGui::Checkbox("##Render Mesh", &flag_Click_On_ShowMesh);
+	if (test == 1)
+	{
+		if (flag_Click_On_ShowMesh == true)
+		{
+			App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
+		}
+		else
+		{
+			App->CL_Ogre->Listener_OGL->flag_Render_Groups = false;
+		}
+	}
+
+	ImGui::Text("Hide Model:   ");
+	ImGui::SameLine(Space);
+	test = ImGui::Checkbox("##Hide_Model", &flag_Click_On_HideModel);
+	if (test == 1)
+	{
+		if (flag_Click_On_HideModel == true)
+		{
+			App->CL_Model->Show_Model(false);
+		}
+		else
+		{
+			App->CL_Model->Show_Model(true);
 		}
 	}
 
@@ -667,6 +701,22 @@ void CL64_ImGui_System_Data::Data_Grids(void)
 }
 
 // *************************************************************************
+// *				Data_3D_View:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_ImGui_System_Data::Data_3D_View(void)
+{
+	// ----------------- 3D Zoom Speed
+	ImGui::Text("Zoom Speed:- ", App->CL_Keyboard->Mouse_Wheel_Zoom);
+	ImGui::SameLine();
+
+	if (ImGui::InputFloat("##Zoom Speed", &App->CL_Keyboard->Mouse_Wheel_Zoom, 0.5, 0, "%.3f"))
+	{
+		
+	}
+	
+}
+
+// *************************************************************************
 // *				Data_File:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_File(void)
@@ -686,11 +736,11 @@ void CL64_ImGui_System_Data::Data_File(void)
 	ImGui::Text(" ");
 
 	ImGui::Text("Texture Library Zip File");
-	
+
 	ImGui::Text("Texture Library File Name %s", App->CL_Level->TXL_Just_File_Name);
 	ImGui::Text("Path");
 	ImGui::TextWrapped("%s", App->CL_Level->TXL_PathAndFile);*/
-	
+
 }
 
 // ************************************************************************

@@ -69,7 +69,7 @@ CL64_View_Top_Left::~CL64_View_Top_Left()
 void CL64_View_Top_Left::Create_Top_Left_Window()
 {
 	VCam_TL = new ViewVars;
-
+	
 	Set_VCam_TL_Defaults();
 
 	Top_Left_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_TOP_LEFT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Top_Left_Window);

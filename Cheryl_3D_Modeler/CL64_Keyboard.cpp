@@ -30,7 +30,7 @@ THE SOFTWARE.
 
 CL64_Keyboard::CL64_Keyboard(void)
 {
-	Mouse_Wheel_Zoom = 0.5;
+	Mouse_Wheel_Zoom = 10.5;
 }
 
 CL64_Keyboard::~CL64_Keyboard(void)

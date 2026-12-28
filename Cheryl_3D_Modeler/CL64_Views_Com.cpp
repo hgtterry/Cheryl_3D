@@ -127,6 +127,50 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 		return (LRESULT)1;
 	}
 
+	//case WM_PAINT:
+	//{
+	//	PAINTSTRUCT ps;
+	//	HDC hdcScreen = BeginPaint(hDlg, &ps);
+
+	//	// 1. Get the dimensions of the client area
+	//	RECT rc;
+	//	GetClientRect(hDlg, &rc);
+	//	int width = rc.right - rc.left;
+	//	int height = rc.bottom - rc.top;
+
+	//	if (width > 0 && height > 0)
+	//	{
+	//		// 2. Create an off-screen DC and a compatible bitmap
+	//		HDC hdcMem = CreateCompatibleDC(hdcScreen);
+	//		HBITMAP hbmMem = CreateCompatibleBitmap(hdcScreen, width, height);
+	//		HBITMAP hbmOld = (HBITMAP)SelectObject(hdcMem, hbmMem);
+
+	//		// 3. Draw everything to the off-screen buffer (hdcMem)
+	//		// Fill the background manually
+	//		HBRUSH hbrBg = CreateSolidBrush(RGB(30, 30, 30));
+	//		FillRect(hdcMem, &rc, hbrBg);
+	//		DeleteObject(hbrBg);
+
+	//		// Example custom drawing (a red ellipse)
+	//		HBRUSH hbrShape = CreateSolidBrush(RGB(220, 50, 50));
+	//		HBRUSH hbrOld = (HBRUSH)SelectObject(hdcMem, hbrShape);
+	//		Ellipse(hdcMem, 50, 50, width - 50, height - 50);
+	//		SelectObject(hdcMem, hbrOld);
+	//		DeleteObject(hbrShape);
+
+	//		// 4. Copy the finished image to the screen in a single operation
+	//		BitBlt(hdcScreen, 0, 0, width, height, hdcMem, 0, 0, SRCCOPY);
+
+	//		// 5. Clean up GDI objects in reverse order
+	//		SelectObject(hdcMem, hbmOld);
+	//		DeleteObject(hbmMem);
+	//		DeleteDC(hdcMem);
+	//	}
+
+	//	EndPaint(hDlg, &ps);
+	//	return 0;
+	//}
+
 	case WM_PAINT:
 	{
 		PAINTSTRUCT ps;
@@ -617,8 +661,19 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 	GetClientRect(hDlg, &clientRect);
 
 	const int adjustedDepth = newDepth - 3;
-	const int bannerHeight = 16;
+	const int bannerHeight = 17;
 
+	//                                                       Resize Ogre Window
+	MoveWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd,
+		newWidth + WIDTH_ADJUST,
+		newDepth,
+		clientRect.right - (newWidth + WIDTH_ADJUST),
+		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT), FALSE);
+	MoveWindow(App->CL_View_3D->Bottom_3D_Banner, 0, 0, clientRect.right - newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
+
+
+	ResizeOgreWindow();
+	//Sleep(500);
 	//                                                     Resize Top Left Window
 	MoveWindow(App->CL_View_Top_Left->Top_Left_Window_Hwnd,
 		0,
@@ -644,20 +699,12 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),FALSE);
 	MoveWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, 0, 0, newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
-
-	//                                                       Resize Ogre Window
-	MoveWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd,
-		newWidth + WIDTH_ADJUST,
-		newDepth,
-		clientRect.right - (newWidth + WIDTH_ADJUST),
-		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),FALSE);
-	MoveWindow(App->CL_View_3D->Bottom_3D_Banner, 0, 0, clientRect.right - newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
-
+	/*RedrawWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_View_Top_Left->Top_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_View_Top_Right->Top_Right_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);*/
 
 	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
-
-	ResizeOgreWindow();
-
 }
 
 // ************************************************************************

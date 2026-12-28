@@ -8,6 +8,6 @@ public:
 	CL64_Test();
 	~CL64_Test();
 
-	void Load_Test_Model();
+	void Load_Test_Model(int Model);
 };
 

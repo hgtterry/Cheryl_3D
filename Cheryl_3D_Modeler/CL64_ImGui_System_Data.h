@@ -52,6 +52,9 @@ public:
 	bool flag_System_Viewer_Active;
 	bool flag_Dark_Mode;
 
+	bool flag_Click_On_ShowMesh;
+	bool flag_Click_On_HideModel;
+
 	int Selected_System_Page;
 
 	HWND Render_hWnd;
@@ -73,6 +76,7 @@ private:
 	void Data_File(void);
 	void Data_Prefs(void);
 	void Data_Test(void);
+	void Data_3D_View(void);
 
 	CL64_ImGui_Sytem_Listener* RenderListener;
 	Ogre::RenderWindow* Ogre_MV_Window;
