@@ -594,7 +594,7 @@ void CL64_View_Top_Right::Zoom_To_Model()
 	RECT		Rect;
 
 	float Sc_Size = VCam_TR->Height - 140;
-	float zoomValue = Sc_Size / App->CL_Model->BBox_Size.z;
+	float zoomValue = Sc_Size / App->CL_Model->BBox_Size.x;
 
 	VCam_TR->ZoomFactor = zoomValue;
 

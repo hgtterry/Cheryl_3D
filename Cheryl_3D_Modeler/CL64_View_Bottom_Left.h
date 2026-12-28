@@ -23,6 +23,18 @@ THE SOFTWARE.
 */
 
 #pragma once
+
+typedef struct tagBrushDrawData_BL
+{
+	const Box3d* pViewBox;
+	HDC 			pDC;
+	ViewVars* v;
+	int				GroupId;
+	//CL64_Doc* pDoc;
+	//BrushFlagTest	FlagTest;
+	Ogre::uint32	Color;
+} BrushDrawData_BL;
+
 class CL64_View_Bottom_Left
 {
 public:
@@ -32,6 +44,9 @@ public:
 	void Create_Bottom_Left_Window();
 	void Draw_Screen_BL(HWND hwnd);
 	void Redraw_Window_BL();
+	void Draw_Faces_BL(Brush* SB);
+
+	static int Draw_Brush_BL(Brush* pBrush, void* lParam);
 
 	float m_GridSize;
 	float m_GridSnapSize;
@@ -46,6 +61,10 @@ public:
 
 	HPEN Pen_Fine_Grid;
 	HPEN m_Pen_Grid;
+	HPEN PenBrushes;
+	HPEN Pen_Camera;
+
+	BrushDrawData_BL m_brushDrawData_BL;
 
 	HDC	m_MemoryhDC_BL;
 	ViewVars* VCam_BL;

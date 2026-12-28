@@ -27,9 +27,12 @@ THE SOFTWARE.
 #include "CL64_App.h"
 #include "CL64_View_Bottom_Left.h"
 
+#define	VectorToSUB(a, b) (*((((float *)(&a))) + (b)))
+
 CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 {
 	VCam_BL = { 0 };
+	m_brushDrawData_BL = { 0 };
 
 	Bottom_Left_Window_Hwnd = nullptr;
 	Bottom_Left_Banner_Hwnd = nullptr;
@@ -42,6 +45,8 @@ CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 
 	Pen_Fine_Grid = CreatePen(PS_SOLID, 0, RGB(0, 0, 0));
 	m_Pen_Grid = CreatePen(PS_SOLID, 0, RGB(0, 112, 112));
+	PenBrushes = CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
+	Pen_Camera = CreatePen(PS_SOLID, 0, RGB(0, 255, 0));
 
 	m_MemoryhDC_BL = nullptr;
 }
@@ -334,6 +339,10 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 {
 	// Initialize variables
+	auto Render_Map = CL64_Render_Map();
+	auto Box_Lib = CX_Box();
+	auto& Views_Com = App->CL_Views_Com;
+
 	int			inidx = 0;
 	HDC RealhDC = GetDC(hwnd);
 	m_MemoryhDC_BL = CreateCompatibleDC(RealhDC);
@@ -350,28 +359,26 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 	VCam_BL->YScreenScale = (float)Rect.bottom;
 
 	// Set up view box
-	/*T_Vec3 XTemp;
+	T_Vec3 XTemp;
 	Box3d ViewBox;
-	inidx = App->CL_Render->Render_GetInidx(VCam_BL);
-	App->CL_X_Box->Box3d_SetBogusBounds(&ViewBox);
-	App->CL_Render->Render_ViewToWorld(VCam_BL, 0, 0, &XTemp);
-	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
-	App->CL_Render->Render_ViewToWorld(VCam_BL, App->CL_Render->Render_GetWidth(VCam_BL), App->CL_Render->Render_GetHeight(VCam_BL), &XTemp);
-	App->CL_X_Box->Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	inidx = Render_Map.Render_GetInidx(VCam_BL);
+	Box_Lib.Box3d_SetBogusBounds(&ViewBox);
+	Render_Map.Render_ViewToWorld(VCam_BL, 0, 0, &XTemp);
+	Box_Lib.Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
+	Render_Map.Render_ViewToWorld(VCam_BL, Render_Map.Render_GetWidth(VCam_BL), Render_Map.Render_GetHeight(VCam_BL), &XTemp);
+	Box_Lib.Box3d_AddPoint(&ViewBox, XTemp.x, XTemp.y, XTemp.z);
 	VectorToSUB(ViewBox.Min, inidx) = -FLT_MAX;
-	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;*/
+	VectorToSUB(ViewBox.Max, inidx) = FLT_MAX;
 
 	// Prepare brush draw data
-	/*m_brushDrawData_BL.pViewBox = &ViewBox;
+	m_brushDrawData_BL.pViewBox = &ViewBox;
 	m_brushDrawData_BL.pDC = m_MemoryhDC_BL;
 	m_brushDrawData_BL.v = VCam_BL;
-	m_brushDrawData_BL.pDoc = App->CL_Doc;
+	//m_brushDrawData_BL.pDoc = App->CL_Doc;
 	m_brushDrawData_BL.GroupId = 0;
-	m_brushDrawData_BL.FlagTest = NULL;*/
+	//m_brushDrawData_BL.FlagTest = NULL;
 
 	GetClipBox(RealhDC, &Rect);
-
-	auto& Views_Com = App->CL_Views_Com;
 
 	//SetDCBrushColor(m_MemoryhDC_BL, (RGB(Views_Com->Background_Colour.R, Views_Com->Background_Colour.G, Views_Com->Background_Colour.B)));
 
@@ -405,31 +412,30 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 	bool test = 0;
 	if (test == 0)
 	{
-		auto& Views_Com = App->CL_Views_Com;
-
+		
 		// ------------------------------------------ Draw Brushes
-		//SelectObject(m_MemoryhDC_BL, PenBrushes);
+		SelectObject(m_MemoryhDC_BL, PenBrushes);
 
 		//// Iterate through all brushes
-		//int BrushCount = App->CL_X_Brush->Get_Brush_Count();
-		//int Count = 0;
-		//Brush* SB = nullptr;
+		int BrushCount = App->CL_Brush_Mgr->Get_Brush_Count();;
+		int Count = 0;
+		Brush* SB = nullptr;
 
-		//while (Count < BrushCount)
-		//{
-		//	SB = App->CL_X_Brush->Get_By_Index(Count);
+		while (Count < BrushCount)
+		{
+			SB = App->CL_Brush_Mgr->Get_Brush_ByIndex(Count);
 
-		//	if (App->CL_X_Brush->Brush_IsMulti(SB))
-		//	{
-		//		App->CL_X_Brush->BrushList_EnumLeafBrushes(App->CL_X_Brush->Brush_GetBrushList(SB), &m_brushDrawData_BL, Draw_Brush);
-		//	}
-		//	else
-		//	{
-		//		Draw_Faces_BL(SB);
-		//	}
+			if (App->CL_Brush_Mgr->Brush_IsMulti(SB))
+			{
+				App->CL_Brush_Mgr->BrushList_EnumLeafBrushes(SB->BList, &m_brushDrawData_BL, Draw_Brush_BL);
+			}
+			else
+			{
+				Draw_Faces_BL(SB);
+			}
 
-		//	Count++;
-		//}
+			Count++;
+		}
 
 		//bool Draw_Sel = 0;
 		//if (Draw_Sel == 0)
@@ -483,6 +489,64 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 	DeleteDC(m_MemoryhDC_BL);
 	ReleaseDC(hwnd, RealhDC);
 
+}
+
+// *************************************************************************
+// *	  						BrushDraw								   *
+// *************************************************************************
+signed int CL64_View_Bottom_Left::Draw_Brush_BL(Brush* pBrush, void* lParam)
+{
+	BrushDrawData_BL* pData = (BrushDrawData_BL*)lParam;
+
+
+	////if (App->CL_Brush->Brush_GetGroupId(pBrush) == pData->GroupId))
+	//{
+	//	if ((pData->FlagTest == NULL) || pData->FlagTest(pBrush))
+	//	{
+	//		if (App->CL_View_Bottom_Left->fdocShowBrush(pBrush, pData->pViewBox))
+	//		{
+	//			App->CL_View_Bottom_Left->Draw_Faces_BL(pBrush);
+	//		}
+	//	}
+	//}
+
+	return true;
+}
+
+// *************************************************************************
+// *	  	Draw_Faces_BL:- Terry and Hazel Flanigan 2026				   *
+// *************************************************************************
+void CL64_View_Bottom_Left::Draw_Faces_BL(Brush* SB)
+{
+	auto Maths_Lib = CL64_Lib_Maths();
+
+	T_Vec3 ptView;
+	int Num_Faces = SB->Faces->NumFaces;
+
+	for (int i = 0; i < Num_Faces; i++)
+	{
+		Face* f = SB->Faces->Faces[i];
+		const T_Vec3* pnts = pnts = f->Points;
+		int Num_Points = f->NumPoints;
+
+		// Create a temporary array to hold the transformed points
+		std::vector<POINT> transformedPoints(Num_Points);
+
+		for (int j = 0; j < Num_Points; j++)
+		{
+			// Calculate the view position
+			Maths_Lib.Vector3_Subtract(&pnts[j], &VCam_BL->CamPos, &ptView);
+			Maths_Lib.Vector3_Scale(&ptView, VCam_BL->ZoomFactor, &ptView);
+
+			// Store the transformed points in the vector
+			transformedPoints[j].x = static_cast<int>(VCam_BL->XCenter + ptView.x);
+			transformedPoints[j].y = static_cast<int>(VCam_BL->YCenter - ptView.y);
+		}
+
+		// Close the polygon by adding the first point at the end
+		transformedPoints.push_back(transformedPoints[0]);
+		Polyline(m_MemoryhDC_BL, transformedPoints.data(), transformedPoints.size());
+	}
 }
 
 // *************************************************************************

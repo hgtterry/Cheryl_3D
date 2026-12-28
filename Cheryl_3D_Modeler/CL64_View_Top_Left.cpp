@@ -123,7 +123,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 	case WM_CTLCOLORDLG:
 	{
-		return (LRESULT)App->AppBackground;
+		return (LRESULT)App->Brush_Green;
 	}
 
 	case WM_NOTIFY:

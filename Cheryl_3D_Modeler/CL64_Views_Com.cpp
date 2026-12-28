@@ -112,6 +112,11 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 		return TRUE;
 	}
 
+	/*case WM_CTLCOLORDLG:
+	{
+		return (LRESULT)App->Brush_Green;
+	}*/
+
 	case WM_CTLCOLORSTATIC:
 	{
 		return FALSE;
@@ -137,6 +142,7 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 		}
 
 		EndPaint(hDlg, &ps);
+		//Sleep(500);
 		return 0;
 	}
 
