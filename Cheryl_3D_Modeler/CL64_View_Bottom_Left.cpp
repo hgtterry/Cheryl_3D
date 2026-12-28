@@ -48,6 +48,8 @@ CL64_View_Bottom_Left::CL64_View_Bottom_Left()
 	PenBrushes = CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
 	Pen_Camera = CreatePen(PS_SOLID, 0, RGB(0, 255, 0));
 
+	Saved_Cam_Position = { 0 };
+
 	m_MemoryhDC_BL = nullptr;
 }
 
@@ -289,6 +291,7 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 	// Right Mouse Up
 	case WM_RBUTTONUP:
 	{
+		auto Maths_Lib = CL64_Lib_Maths();
 		auto& Views_Com = App->CL_Views_Com;
 
 		Views_Com->flag_Right_Button_Down = false;
@@ -296,23 +299,23 @@ LRESULT CALLBACK CL64_View_Bottom_Left::Proc_Bottom_Left_Window(HWND hDlg, UINT 
 
 		App->CUR = SetCursor(App->CUR);
 
-		/*int cameraComparison = App->CL_X_Maths->Vector3_Compare(&App->CL_View_Bottom_Left->VCam_BL->CamPos, &App->CL_View_Bottom_Left->Saved_Cam_Position, 0);
+		int cameraComparison = Maths_Lib.Vector3_Compare(&App->CL_View_Bottom_Left->VCam_BL->CamPos, &App->CL_View_Bottom_Left->Saved_Cam_Position, 0);
 
 		if (cameraComparison == 1)
 		{
 			Views_Com->Current_View = App->CL_View_Bottom_Left->VCam_BL;
 			Views_Com->Context_Grids_Menu(hDlg);
-		}*/
+		}
 
 		return 1;
 	}
 
 	case WM_COMMAND:
 	{
-		/*if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
+		if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
 		{
 			return TRUE;
-		}*/
+		}
 
 		break;
 	}

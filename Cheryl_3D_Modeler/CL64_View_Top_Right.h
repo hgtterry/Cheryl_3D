@@ -63,6 +63,8 @@ public:
 	HPEN PenBrushes;
 	HPEN Pen_Camera;
 
+	T_Vec3 Saved_Cam_Position;
+
 	HDC	m_MemoryhDC_TR;
 	ViewVars* VCam_TR;
 

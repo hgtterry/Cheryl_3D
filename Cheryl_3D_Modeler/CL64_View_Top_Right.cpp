@@ -40,6 +40,8 @@ CL64_View_Top_Right::CL64_View_Top_Right()
 {
 	VCam_TR = { 0 };
 
+	Saved_Cam_Position = { 0 };
+
 	Top_Right_Window_Hwnd = nullptr;
 	Top_Right_Banner_Hwnd = nullptr;
 
@@ -291,7 +293,7 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 
 		App->CUR = SetCursor(NULL);
 
-		//App->CL_View_Top_Right->Saved_Cam_Position = App->CL_View_Top_Right->VCam_TR->CamPos;
+		App->CL_View_Top_Right->Saved_Cam_Position = App->CL_View_Top_Right->VCam_TR->CamPos;
 
 		return 1;
 	}
@@ -300,6 +302,7 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 	case WM_RBUTTONUP:
 	{
 		auto& Views_Com = App->CL_Views_Com;
+		auto Maths_Lib = CL64_Lib_Maths();
 
 		Views_Com->flag_Right_Button_Down = false;
 		Views_Com->flag_Left_Button_Down = false;
@@ -307,23 +310,23 @@ LRESULT CALLBACK CL64_View_Top_Right::Proc_Top_Right_Window(HWND hDlg, UINT mess
 		App->CUR = SetCursor(App->CUR);
 
 
-		/*int cameraComparison = App->CL_X_Maths->Vector3_Compare(&App->CL_View_Top_Right->VCam_TR->CamPos, &App->CL_View_Top_Right->Saved_Cam_Position, 0);
+		int cameraComparison = Maths_Lib.Vector3_Compare(&App->CL_View_Top_Right->VCam_TR->CamPos, &App->CL_View_Top_Right->Saved_Cam_Position, 0);
 
 		if (cameraComparison == 1)
 		{
 			Views_Com->Current_View = App->CL_View_Top_Right->VCam_TR;
 			Views_Com->Context_Grids_Menu(hDlg);
-		}*/
+		}
 
 		return 1;
 	}
 
 	case WM_COMMAND:
 	{
-		/*if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
+		if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
 		{
 			return TRUE;
-		}*/
+		}
 
 		break;
 	}

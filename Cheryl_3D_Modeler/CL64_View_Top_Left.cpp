@@ -56,6 +56,8 @@ CL64_View_Top_Left::CL64_View_Top_Left()
 	PenBrushes = CreatePen(PS_SOLID, 1, RGB(255, 255, 255));
 	Pen_Camera = CreatePen(PS_SOLID, 0, RGB(0, 255, 0));
 
+	Saved_Cam_Position = { 0 };
+
 	m_MemoryhDC_TL = nullptr;
 }
 
@@ -292,7 +294,7 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 
 		App->CUR = SetCursor(NULL);
 
-		//App->CL_View_Top_Left->Saved_Cam_Position = App->CL_View_Top_Left->VCam_TL->CamPos;
+		App->CL_View_Top_Left->Saved_Cam_Position = App->CL_View_Top_Left->VCam_TL->CamPos;
 
 		return 1;
 	}
@@ -301,6 +303,8 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 	case WM_RBUTTONUP:
 	{
 		auto& Views_Com = App->CL_Views_Com;
+		auto Maths_Lib = CL64_Lib_Maths();
+
 
 		Views_Com->flag_Right_Button_Down = false;
 		Views_Com->flag_Left_Button_Down = false;
@@ -308,23 +312,23 @@ LRESULT CALLBACK CL64_View_Top_Left::Proc_Top_Left_Window(HWND hDlg, UINT messag
 		App->CUR = SetCursor(App->CUR);
 
 
-		//int cameraComparison = App->CL_X_Maths->Vector3_Compare(&App->CL_View_Top_Left->VCam_TL->CamPos, &App->CL_View_Top_Left->Saved_Cam_Position, 0);
+		int cameraComparison = Maths_Lib.Vector3_Compare(&App->CL_View_Top_Left->VCam_TL->CamPos, &App->CL_View_Top_Left->Saved_Cam_Position, 0);
 
-		/*if (cameraComparison == 1)
+		if (cameraComparison == 1)
 		{
 			Views_Com->Current_View = App->CL_View_Top_Left->VCam_TL;
 			Views_Com->Context_Grids_Menu(hDlg);
-		}*/
+		}
 
 		return 1;
 	}
 
 	case WM_COMMAND:
 	{
-		/*if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
+		if (App->CL_Views_Com->Context_Grids_Command(LOWORD(wParam)))
 		{
 			return TRUE;
-		}*/
+		}
 
 		break;
 	}

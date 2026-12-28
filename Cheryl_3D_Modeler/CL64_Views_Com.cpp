@@ -33,6 +33,8 @@ THE SOFTWARE.
 #define	TOP_POS					2
 #define	SPLITTER_BAR_WIDTH		5
 
+#define IDM_GRID_SNAP 1
+
 CL64_Views_Com::CL64_Views_Com()
 {
 	Main_View_Dlg_Hwnd = nullptr;
@@ -53,6 +55,8 @@ CL64_Views_Com::CL64_Views_Com()
 	flag_Do_All = false;
 
 	mStartPoint = { 0,0 };
+
+	hMenu = 0;
 
 	hcSizeEW = LoadCursor(NULL, IDC_SIZEWE);
 	hcSizeNS = LoadCursor(NULL, IDC_SIZENS);
@@ -746,4 +750,57 @@ void CL64_Views_Com::Update_Banners()
 	RedrawWindow(App->CL_View_Top_Right->Top_Right_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 	RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 	RedrawWindow(App->CL_View_3D->Bottom_3D_Banner, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+}
+
+// *************************************************************************
+// *		Context_Grids_Command:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+bool CL64_Views_Com::Context_Grids_Command(WPARAM wParam)
+{
+	switch (LOWORD(wParam))
+	{
+	case IDM_GRID_SNAP:
+	{
+		if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)
+		{
+			App->CL_ImGui_System_Data->Selected_System_Page = 3;
+			App->CL_ImGui_System_Data->Start_Ogre_Window();
+		}
+		else
+		{
+
+		}
+		return TRUE;
+	}
+
+	return TRUE;
+	}
+
+	return true;
+}
+
+// *************************************************************************
+// *		Context_Grids_Menu:- Terry and Hazel Flanigan 2026		 	   *
+// *************************************************************************
+void CL64_Views_Com::Context_Grids_Menu(HWND hDlg)
+{
+	RECT rcTree;
+	TVHITTESTINFO htInfo = { 0 };
+	POINT pt;
+	GetCursorPos(&pt);
+
+	long xPos = pt.x;   // x position from message, in screen coordinates
+	long yPos = pt.y;   // y position from message, in screen coordinates 
+
+	GetWindowRect(hDlg, &rcTree);        // get its window coordinates
+	htInfo.pt.x = xPos - rcTree.left;    // convert to client coordinates
+	htInfo.pt.y = yPos - rcTree.top;
+
+	hMenu = CreatePopupMenu();
+
+	AppendMenuW(hMenu, MF_STRING, IDM_GRID_SNAP, L"&Grid Optioins");
+
+	TrackPopupMenu(hMenu, TPM_RIGHTBUTTON, pt.x, pt.y, 0, hDlg, NULL);
+	
+	DestroyMenu(hMenu);
 }
