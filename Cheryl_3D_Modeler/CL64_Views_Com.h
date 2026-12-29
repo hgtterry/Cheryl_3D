@@ -33,6 +33,7 @@ public:
 	CL64_Views_Com();
 	~CL64_Views_Com();
 
+	void Show_Main_Dialog(bool Show);
 	void Init_Map_Views();
 	void Create_Views();
 	void Init_Views(int View);
@@ -47,6 +48,7 @@ public:
 	void Context_Grids_Menu(HWND hDlg);
 
 	void Context_3D_Menu(HWND hDlg);
+	bool Context_3D_Command(WPARAM wParam);
 
 	HMENU hMenu;
 

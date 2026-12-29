@@ -125,7 +125,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
     wcex.hInstance      = hInstance;
     wcex.hIcon          = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_CHERYL3DMODELER));
     wcex.hCursor        = LoadCursor(nullptr, IDC_ARROW);
-    wcex.hbrBackground  = (HBRUSH)(CreateSolidBrush(RGB(213, 222, 242)));
+    wcex.hbrBackground  = (HBRUSH)(CreateSolidBrush(RGB(0, 0, 0)));
     wcex.lpszMenuName   = MAKEINTRESOURCE(IDC_CHERYL3DMODELER);
     wcex.lpszClassName  = szWindowClass;
     wcex.hIconSm        = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));

@@ -248,15 +248,14 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 		}
 	}*/
 
-	/*case WM_COMMAND:
+	case WM_COMMAND:
 	{
-		bool isSceneEditorActive = (App->CL_Editor_Control->flag_Scene_Editor_Active == 1);
 		bool commandHandled = false;
 
 		commandHandled = App->CL_Views_Com->Context_3D_Command(LOWORD(wParam));
 
 		return commandHandled ? TRUE : FALSE;
-	}*/
+	}
 
 	case WM_MOUSEWHEEL:
 	{
@@ -436,7 +435,8 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 				listener->flag_RightMouseDown = true;
 				App->CUR = SetCursor(NULL);
 
-				//App->CL_Camera->Camera_Save_Location();
+				App->CL_View_3D->Saved_Cam_Position = App->CL_Ogre->Main_Camera_Node->getPosition();
+				
 
 				return 1;
 			}
@@ -448,6 +448,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 	// Right Mouse Up
 	case WM_RBUTTONUP:
 	{
+		
 		if (App->flag_3D_Started == true)
 		{
 			
@@ -479,6 +480,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 					if (cameraComparison == 1)
 					{
+						
 						auto& Views_Com = App->CL_Views_Com;
 						Views_Com->Context_3D_Menu(hDlg);
 						

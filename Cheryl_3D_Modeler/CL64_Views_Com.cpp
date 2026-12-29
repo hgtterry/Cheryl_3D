@@ -76,6 +76,14 @@ CL64_Views_Com::~CL64_Views_Com()
 }
 
 // *************************************************************************
+// *			Show_Main_Dialog:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Views_Com::Show_Main_Dialog(bool Show)
+{
+	ShowWindow(Main_View_Dlg_Hwnd, Show);
+}
+
+// *************************************************************************
 // *			Init_Map_Views:- Terry and Hazel Flanigan 2026			   *
 // *************************************************************************
 void CL64_Views_Com::Init_Map_Views()
@@ -183,6 +191,8 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 
 		if (App->flag_3D_Started == true)
 		{
+			App->CL_Views_Com->Show_Main_Dialog(false);
+
 			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->AppBackground);
 		}
 		else
@@ -190,7 +200,11 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->BlackBrush);
 		}
 
+		App->CL_Views_Com->Show_Main_Dialog(false);
+
 		EndPaint(hDlg, &ps);
+
+		App->CL_Views_Com->Show_Main_Dialog(true);
 		//Sleep(500);
 		return 0;
 	}
@@ -807,7 +821,7 @@ void CL64_Views_Com::Context_Grids_Menu(HWND hDlg)
 }
 
 // *************************************************************************
-// *			Context_3D_Menu:- Terry Mo and Hazel 2025			 	   *
+// *			Context_3D_Menu:- Terry and Hazel Flanigan 2026		 	   *
 // *************************************************************************
 void CL64_Views_Com::Context_3D_Menu(HWND hDlg)
 {
@@ -822,6 +836,25 @@ void CL64_Views_Com::Context_3D_Menu(HWND hDlg)
 	HMENU hMenu = CreatePopupMenu();
 
 	AppendMenuW(hMenu, MF_STRING, IDM_3D_OPTIONS, L"&Reset View");
+	TrackPopupMenu(hMenu, TPM_RIGHTBUTTON, pt.x, pt.y, 0, hDlg, NULL);
 
 	DestroyMenu(hMenu);
+}
+
+// *************************************************************************
+// *			Context_3D_Command:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+bool CL64_Views_Com::Context_3D_Command(WPARAM wParam)
+{
+	switch (LOWORD(wParam))
+	{
+	case IDM_3D_OPTIONS:
+	{
+		App->Say_Win("here");
+		return TRUE;
+	}
+
+	default:
+		return FALSE;
+	}
 }

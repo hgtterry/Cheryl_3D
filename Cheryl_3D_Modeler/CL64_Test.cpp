@@ -67,5 +67,12 @@ void CL64_Test::Load_Test_Model(int Model)
 
 	App->CL_Brush_Mgr->Create_Brush_Test();
 
+	if (App->CL_Model->flag_Model_Loaded == true)
+	{
+		App->CL_View_Top_Left->Zoom_To_Model();
+		App->CL_View_Top_Right->Zoom_To_Model();
+		App->CL_View_Bottom_Left->Zoom_To_Model();
+	}
+
 	App->CL_Views_Com->Reset_Views_All(1);
 }

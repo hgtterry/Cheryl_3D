@@ -211,7 +211,7 @@ void CL64_Brush_Mgr::Create_Brush_Test()
 
 		//	App->CL_Brush_X->Set_Brush_Faces_Name(App->CL_Doc->CurBrush);
 
-			UpdateAllViews(Enums::UpdateViews_Grids);
+		//	UpdateAllViews(Enums::UpdateViews_Grids);
 
 			//App->Say_Win("Brush Created");
 	}
