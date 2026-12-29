@@ -44,6 +44,8 @@ THE SOFTWARE.
 #include "CL64_Camera.h"
 #include "CL64_Mesh.h"
 #include "CL64_Brush_Mgr.h"
+#include "CL64_Dialogs.h"
+#include "CL64_Top_ToolBar.h"
 
 #include "CL64_Test.h"
 
@@ -67,7 +69,6 @@ public:
 	CL64_Ogre3D_Setup*		CL_Ogre;
 	CL64_ImGui*				CL_ImGui;
 	CL64_ImGui_System_Data* CL_ImGui_System_Data;
-	CL64_Test*				CL_Test;
 	CL64_Model*				CL_Model;
 	CL64_Keyboard*			CL_Keyboard;
 	CL64_Interface*			CL_Interface;
@@ -75,6 +76,9 @@ public:
 	CL64_Camera*			CL_Camera;
 	CL64_Mesh*				CL_Mesh;
 	CL64_Brush_Mgr*			CL_Brush_Mgr;
+	CL64_Dialogs*			CL_Dialogs;
+	CL64_Top_ToolBar*		CL_Top_ToolBar;
+	CL64_Test*				CL_Test;
 
 	void InitApp(void);
 	void StartOgre();
@@ -82,6 +86,7 @@ public:
 
 	void SetMainWinCentre(void) const;
 	void Say_Win(const char* Message);
+	void Say(const char* Message, const char* Message2 = NULL);
 	void Flash_Window();
 
 	HINSTANCE hInst;

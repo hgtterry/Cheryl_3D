@@ -52,7 +52,7 @@ public:
 
 	HMENU hMenu;
 
-	HWND Main_View_Dlg_Hwnd; // Background of MDI
+	HWND Grids_View_BG_Dlg_Hwnd; // Background of MDI
 
 	HCURSOR	hcSizeEW;
 	HCURSOR	hcSizeNS;

@@ -20,12 +20,18 @@
 #define IDD_MAP_RENDER_WINDOW           134
 #define IDD_OGRE_WINDOW                 135
 #define IDD_OGRE_CANVAS                 136
+#define IDD_MESSAGE                     137
+#define IDD_DIALOG1                     138
+#define IDD_TOP_TOOLBAR                 138
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
 #define IDC_ST_TL_TITLE                 1001
 #define IDC_ST_TR_TITLE                 1002
 #define IDC_ST_BL_TITLE                 1003
 #define IDC_ST_3D_TITLE                 1004
+#define IDC_BANNER                      1005
+#define IDC_STTEXT                      1006
+#define IDC_STMESSAGE                   1007
 #define ID_SYSTEMDATA                   32771
 #define IDC_STATIC                      -1
 
@@ -34,9 +40,9 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        137
+#define _APS_NEXT_RESOURCE_VALUE        139
 #define _APS_NEXT_COMMAND_VALUE         32772
-#define _APS_NEXT_CONTROL_VALUE         1005
+#define _APS_NEXT_CONTROL_VALUE         1008
 #define _APS_NEXT_SYMED_VALUE           110
 #endif
 #endif

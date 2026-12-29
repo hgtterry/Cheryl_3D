@@ -67,7 +67,10 @@ void CL64_View_Bottom_Left::Create_Bottom_Left_Window()
 
 	Set_VCam_BL_Defaults();
 
-	Bottom_Left_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_BOTTOM_LEFT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Bottom_Left_Window);
+	Bottom_Left_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_BOTTOM_LEFT, 
+		App->CL_Views_Com->Grids_View_BG_Dlg_Hwnd, (DLGPROC)Proc_Bottom_Left_Window);
+
+
 	VCam_BL->hDlg = Bottom_Left_Window_Hwnd;
 }
 

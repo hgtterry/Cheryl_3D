@@ -81,6 +81,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     ShowWindow(App->MainHwnd, SW_SHOWMAXIMIZED);
     UpdateWindow(App->MainHwnd);
 
+    App->CL_Top_ToolBar->Start_Top_ToolBar();
+    App->CL_Interface->Resize_Top_ToolBar_Dlg();
+  
     App->CL_Brush_Mgr->Init_Brush_System();
     App->CL_Views_Com->Init_Map_Views();
    

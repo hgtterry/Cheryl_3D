@@ -38,7 +38,7 @@ THE SOFTWARE.
 
 CL64_Views_Com::CL64_Views_Com()
 {
-	Main_View_Dlg_Hwnd = nullptr;
+	Grids_View_BG_Dlg_Hwnd = nullptr;
 
 	LEFT_WINDOW_WIDTH = 500;
 	nleftWnd_width = 500;
@@ -80,7 +80,7 @@ CL64_Views_Com::~CL64_Views_Com()
 // *************************************************************************
 void CL64_Views_Com::Show_Main_Dialog(bool Show)
 {
-	ShowWindow(Main_View_Dlg_Hwnd, Show);
+	ShowWindow(Grids_View_BG_Dlg_Hwnd, Show);
 }
 
 // *************************************************************************
@@ -88,7 +88,7 @@ void CL64_Views_Com::Show_Main_Dialog(bool Show)
 // *************************************************************************
 void CL64_Views_Com::Init_Map_Views()
 {
-	Main_View_Dlg_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAPEDITOR, App->MainHwnd,(DLGPROC)Proc_Main_Dlg);
+	Grids_View_BG_Dlg_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAPEDITOR, App->MainHwnd,(DLGPROC)Proc_Main_Dlg);
 
 	Create_Views();
 
@@ -96,10 +96,10 @@ void CL64_Views_Com::Init_Map_Views()
 
 	RECT rcl;
 	GetClientRect(App->MainHwnd, &rcl);
-	MoveWindow(Main_View_Dlg_Hwnd, 0, 75, rcl.right, rcl.bottom - 75, TRUE);
+	MoveWindow(Grids_View_BG_Dlg_Hwnd, 0, 75, rcl.right, rcl.bottom - 75, TRUE);
 
 	Init_Views(Enums::Selected_Map_View_None);
-	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(Grids_View_BG_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 
 }
 
@@ -120,7 +120,7 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 
 	case WM_INITDIALOG:
 	{
-		App->CL_Views_Com->Main_View_Dlg_Hwnd = hDlg;
+		App->CL_Views_Com->Grids_View_BG_Dlg_Hwnd = hDlg;
 
 		return TRUE;
 	}
@@ -192,7 +192,6 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 		if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Show_Main_Dialog(false);
-
 			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->AppBackground);
 		}
 		else
@@ -200,12 +199,11 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->BlackBrush);
 		}
 
-		App->CL_Views_Com->Show_Main_Dialog(false);
-
 		EndPaint(hDlg, &ps);
 
 		App->CL_Views_Com->Show_Main_Dialog(true);
-		//Sleep(500);
+
+		//Sleep(100);
 		return 0;
 	}
 
@@ -559,7 +557,7 @@ void CL64_Views_Com::Create_Views()
 void CL64_Views_Com::Init_Views(int View)
 {
 	RECT rect;
-	GetClientRect(Main_View_Dlg_Hwnd, &rect);
+	GetClientRect(Grids_View_BG_Dlg_Hwnd, &rect);
 
 	// Initialize default values
 	LEFT_WINDOW_WIDTH = 0;
@@ -613,7 +611,7 @@ void CL64_Views_Com::Init_Views(int View)
 void CL64_Views_Com::Reset_Views_All(float Default_Zoom)
 {
 	Init_Views(Enums::Selected_Map_View_None);
-	Resize_Windows(Main_View_Dlg_Hwnd, nleftWnd_width, nleftWnd_Depth);
+	Resize_Windows(Grids_View_BG_Dlg_Hwnd, nleftWnd_width, nleftWnd_Depth);
 
 	//Save_Splitter_Width_Depth();
 
@@ -718,12 +716,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 		clientRect.bottom - (newDepth + BOTTOM_POS_BOTLEFT),FALSE);
 	MoveWindow(App->CL_View_Bottom_Left->Bottom_Left_Banner_Hwnd, 0, 0, newWidth - WIDTH_ADJUST, bannerHeight, FALSE);
 
-	/*RedrawWindow(App->CL_View_3D->Bottom_Right_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
-	RedrawWindow(App->CL_View_Top_Left->Top_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
-	RedrawWindow(App->CL_View_Top_Right->Top_Right_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
-	RedrawWindow(App->CL_View_Bottom_Left->Bottom_Left_Window_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);*/
-
-	RedrawWindow(Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(Grids_View_BG_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 }
 
 // ************************************************************************

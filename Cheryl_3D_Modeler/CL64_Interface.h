@@ -31,6 +31,7 @@ public:
 	~CL64_Interface();
 
 	void Show_Grid_Windows(bool Show);
+	void Resize_Top_ToolBar_Dlg(void);
 
 	bool flag_Grids_Are_Visible;
 

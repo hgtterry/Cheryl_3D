@@ -47,6 +47,8 @@ CL64_App::CL64_App(void)
 	CL_Camera =				nullptr;
 	CL_Mesh =				nullptr;
 	CL_Brush_Mgr =			nullptr;
+	CL_Dialogs =			nullptr;
+	CL_Top_ToolBar =		nullptr;
 
 	CL_Test =				nullptr;
 
@@ -118,7 +120,9 @@ void CL64_App::InitApp(void)
 	CL_Camera =				new CL64_Camera();
 	CL_Mesh =				new CL64_Mesh();
 	CL_Brush_Mgr =			new CL64_Brush_Mgr();
-
+	CL_Dialogs =			new CL64_Dialogs();
+	CL_Top_ToolBar =		new CL64_Top_ToolBar();
+	
 	CL_Test =				new CL64_Test();
 
 	Set_Brushes_Fonts();
@@ -137,7 +141,7 @@ void CL64_App::StartOgre()
 
 	App->flag_3D_Started = true;
 
-	RedrawWindow(App->CL_Views_Com->Main_View_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
+	RedrawWindow(App->CL_Views_Com->Grids_View_BG_Dlg_Hwnd, NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
 	App->CL_Interface->Show_Grid_Windows(true);
 
 	App->CL_Ogre->RenderFrame(5);
@@ -228,6 +232,19 @@ void CL64_App::SetMainWinCentre(void) const
 	int AllY = (ClientHeight_Y / 2) - (Control.bottom / 2) - 30;
 
 	SetWindowPos(MainHwnd, NULL, AllX, AllY, 0, 0, SWP_NOSIZE);
+}
+
+// *************************************************************************
+// *				Say:- Terry Mo and Hazel 2024						   *
+// *************************************************************************
+void CL64_App::Say(const char* Message, const char* Message2)
+{
+	// Prepare Message
+	std::string text(Message);
+	std::string text2 = (Message2 != nullptr) ? Message2 : " ";
+
+	// Call the Message function
+	App->CL_Dialogs->Message((LPSTR)text.c_str(), (LPSTR)text2.c_str());
 }
 
 // *************************************************************************

@@ -1,0 +1,85 @@
+/*
+Copyright (c) 2024 - 2027 HGT_Software W.T.Flanigan H.C.Flanigan
+
+Cheryl 3D Modeler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+
+#include "pch.h"
+#include "resource.h"
+#include "CL64_App.h"
+#include "CL64_Top_ToolBar.h"
+
+CL64_Top_ToolBar::CL64_Top_ToolBar(void)
+{
+	Top_ToolBar_Dlg_hWnd = nullptr;
+}
+
+CL64_Top_ToolBar::~CL64_Top_ToolBar(void)
+{
+}
+
+// *************************************************************************
+// *	  		Start_Top_ToolBar:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Top_ToolBar::Start_Top_ToolBar()
+{
+	Top_ToolBar_Dlg_hWnd = CreateDialog(App->hInst, (LPCTSTR)IDD_TOP_TOOLBAR, App->MainHwnd, (DLGPROC)Proc_Top_ToolBar);
+
+}
+
+// *************************************************************************
+// *        	Proc_Top_ToolBar:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+LRESULT CALLBACK CL64_Top_ToolBar::Proc_Top_ToolBar(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+{
+	switch (message)
+	{
+
+	case WM_INITDIALOG:
+	{
+		return TRUE;
+	}
+
+	case WM_CTLCOLORDLG:
+	{
+		return (LONG)App->AppBackground;
+	}
+
+	case WM_COMMAND:
+	{
+		//if (LOWORD(wParam) == IDOK)
+		//{
+		//	//App->CL_Properties_Tabs->Enable_Tabs_Dlg(true);
+		//	EndDialog(hDlg, LOWORD(wParam));
+		//	return TRUE;
+		//}
+
+		//if (LOWORD(wParam) == IDCANCEL)
+		//{
+		//	//App->CL_Properties_Tabs->Enable_Tabs_Dlg(true);
+		//	EndDialog(hDlg, LOWORD(wParam));
+		//	return TRUE;
+		//}
+	}
+	}
+
+	return FALSE;
+}

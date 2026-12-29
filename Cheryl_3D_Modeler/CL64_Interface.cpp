@@ -59,3 +59,14 @@ void CL64_Interface::Show_Grid_Windows(bool Show)
 		flag_Grids_Are_Visible = false;
 	}
 }
+
+// *************************************************************************
+// *		Resize_Top_ToolBar_Dlg:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Interface::Resize_Top_ToolBar_Dlg(void)
+{
+	RECT rcl;
+	GetClientRect(App->MainHwnd, &rcl);
+	MoveWindow(App->CL_Top_ToolBar->Top_ToolBar_Dlg_hWnd, 0, 0, rcl.right, 75, true);
+	UpdateWindow(App->CL_Top_ToolBar->Top_ToolBar_Dlg_hWnd);
+}

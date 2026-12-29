@@ -75,7 +75,10 @@ void CL64_View_Top_Right::Create_Top_Right_Window()
 
 	Set_VCam_TR_Defaults();
 
-	Top_Right_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_TOP_RIGHT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Top_Right_Window);
+	Top_Right_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_TOP_RIGHT, 
+		App->CL_Views_Com->Grids_View_BG_Dlg_Hwnd, (DLGPROC)Proc_Top_Right_Window);
+
+
 	VCam_TR->hDlg = Top_Right_Window_Hwnd;
 }
 

@@ -75,4 +75,5 @@ void CL64_Test::Load_Test_Model(int Model)
 	}
 
 	App->CL_Views_Com->Reset_Views_All(1);
+
 }

@@ -53,7 +53,9 @@ void CL64_View_3D::Create_3D_Bottom_Right()
 
 	Set_VCam_3D_Defaults();
 
-	App->CL_View_3D->Bottom_Right_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_BOTTOM_RIGHT, App->CL_Views_Com->Main_View_Dlg_Hwnd, (DLGPROC)Proc_Bottom_Right_Window);
+	App->CL_View_3D->Bottom_Right_Window_Hwnd = CreateDialog(App->hInst, (LPCTSTR)IDD_MAP_BOTTOM_RIGHT, 
+		App->CL_Views_Com->Grids_View_BG_Dlg_Hwnd, (DLGPROC)Proc_Bottom_Right_Window);
+
 
 	VCam_3D->hDlg = Bottom_Right_Window_Hwnd;
 
