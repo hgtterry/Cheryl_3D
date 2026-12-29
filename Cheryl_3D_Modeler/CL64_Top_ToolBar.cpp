@@ -59,6 +59,10 @@ LRESULT CALLBACK CL64_Top_ToolBar::Proc_Top_ToolBar(HWND hDlg, UINT message, WPA
 		Font = CreateFont(-20, 0, 0, 0, FW_BOLD, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Courier Black");
 		SendDlgItemMessage(hDlg, IDC_ST_MODELNAME, WM_SETFONT, (WPARAM)Font, MAKELPARAM(TRUE, 0));
 
+		char buff[MAX_PATH];
+		sprintf(buff, "%s %s", "Model:", App->CL_File->Loaded_FileName);
+		SetDlgItemText(hDlg, IDC_ST_MODELNAME, buff);
+
 		return TRUE;
 	}
 
@@ -98,4 +102,14 @@ LRESULT CALLBACK CL64_Top_ToolBar::Proc_Top_ToolBar(HWND hDlg, UINT message, WPA
 	}
 
 	return FALSE;
+}
+
+// *************************************************************************
+// *	  		Set_Loaded_Filename:- Terry and Hazel Flanigan 2026		   *
+// *************************************************************************
+void CL64_Top_ToolBar::Set_Loaded_Filename()
+{
+	char buff[MAX_PATH];
+	sprintf(buff, "%s %s", "Model:", App->CL_File->Loaded_FileName);
+	SetDlgItemText(Top_ToolBar_Dlg_hWnd, IDC_ST_MODELNAME, buff);
 }

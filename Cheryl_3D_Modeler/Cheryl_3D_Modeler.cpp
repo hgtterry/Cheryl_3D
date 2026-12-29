@@ -167,6 +167,16 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             // Parse the menu selections:
             switch (wmId)
             {
+            case ID_IMPORT_WAVEFRONTOBJ:
+            {
+                LPCWSTR fileType = L"Wavefront .obj file";
+                LPCWSTR fileExtensions = L"*.obj";
+
+                bool test = App->CL_Importers->Assimp_Loader(true, fileType, fileExtensions);
+
+                return 1;
+            }
+
             case ID_SYSTEMDATA:
             {
                 if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)

@@ -28,5 +28,13 @@ class CL64_File
 public:
 	CL64_File(void);
 	~CL64_File(void);
+
+	bool Open_File(const LPCWSTR Type, const LPCWSTR Extensions);
+
+	std::string s_Path_And_File;
+	std::string s_Just_FileName;
+
+	char Loaded_FileName[MAX_PATH];
+	char Loaded_PathFileName[MAX_PATH];
 };
 

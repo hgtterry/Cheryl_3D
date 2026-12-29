@@ -23,12 +23,94 @@ THE SOFTWARE.
 */
 
 #include "pch.h"
+#include "CL64_App.h"
 #include "CL64_File.h"
+
+#include <string>
+#include <shobjidl_core.h>
 
 CL64_File::CL64_File(void)
 {
+	strcpy(Loaded_FileName, "None Loaded");
+	strcpy(Loaded_PathFileName, "No Path");
 }
 
 CL64_File::~CL64_File(void)
 {
+}
+
+// *************************************************************************
+// *				Open_File:- Terry and Hazel Flanigan 2025			   *
+// *************************************************************************
+bool CL64_File::Open_File(const LPCWSTR Type, const LPCWSTR Extensions)
+{
+	//  CREATE FILE OBJECT INSTANCE
+	HRESULT f_SysHr = CoInitializeEx(NULL, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+	if (FAILED(f_SysHr))
+		return FALSE;
+
+	// CREATE FileOpenDialog OBJECT
+	IFileOpenDialog* f_FileSystem;
+	f_SysHr = CoCreateInstance(CLSID_FileOpenDialog, NULL, CLSCTX_ALL, IID_IFileOpenDialog, reinterpret_cast<void**>(&f_FileSystem));
+	if (FAILED(f_SysHr)) {
+		CoUninitialize();
+		return FALSE;
+	}
+
+	//  SHOW OPEN FILE DIALOG WINDOW
+	COMDLG_FILTERSPEC save_filter[1];
+	save_filter[0].pszName = Type;
+	save_filter[0].pszSpec = Extensions;
+
+	f_SysHr = f_FileSystem->SetFileTypes(1, save_filter);
+	if (FAILED(f_SysHr)) {
+		f_FileSystem->Release();
+		CoUninitialize();
+		return FALSE;
+	}
+
+	//  SHOW OPEN FILE DIALOG WINDOW
+	f_SysHr = f_FileSystem->Show(App->MainHwnd);
+	if (FAILED(f_SysHr)) {
+		f_FileSystem->Release();
+		CoUninitialize();
+		return FALSE;
+	}
+
+	//  RETRIEVE FILE NAME FROM THE SELECTED ITEM
+	IShellItem* f_Files;
+	f_SysHr = f_FileSystem->GetResult(&f_Files);
+	if (FAILED(f_SysHr)) {
+		f_FileSystem->Release();
+		CoUninitialize();
+		return FALSE;
+	}
+
+	//  STORE AND CONVERT THE FILE NAME
+	PWSTR f_Path;
+	f_SysHr = f_Files->GetDisplayName(SIGDN_FILESYSPATH, &f_Path);
+	if (FAILED(f_SysHr)) {
+		f_Files->Release();
+		f_FileSystem->Release();
+
+		CoUninitialize();
+		return FALSE;
+	}
+
+	//  FORMAT AND STORE THE FILE PATH
+	std::wstring path(f_Path);
+	std::string c(path.begin(), path.end());
+	s_Path_And_File = c;
+
+	//  FORMAT STRING FOR EXECUTABLE NAME
+	const size_t slash = s_Path_And_File.find_last_of("/\\");
+	s_Just_FileName = s_Path_And_File.substr(slash + 1);
+
+	//  SUCCESS, CLEAN UP
+	CoTaskMemFree(f_Path);
+	f_Files->Release();
+	f_FileSystem->Release();
+	CoUninitialize();
+
+	return TRUE;
 }

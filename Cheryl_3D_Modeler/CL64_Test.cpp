@@ -35,17 +35,22 @@ void CL64_Test::Load_Test_Model(int Model)
 	if (Model == 1)
 	{
 		m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "New_Room.mesh", "App_Resource_Group");
+		strcpy(App->CL_File->Loaded_FileName, "New_Room.mesh");
 	}
 
 	if (Model == 2)
 	{
 		m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Cube.mesh", "App_Resource_Group");
+		strcpy(App->CL_File->Loaded_FileName, "Cube.mesh");
 	}
 
 	if (Model == 3)
 	{
 		m_Model_Ent = App->CL_Ogre->mSceneMgr->createEntity("TestMesh", "Sinbad.mesh", "App_Resource_Group");
+		strcpy(App->CL_File->Loaded_FileName, "Sinbad.mesh");
 	}
+
+	App->CL_Top_ToolBar->Set_Loaded_Filename();
 
 	m_Model_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	m_Model_Node->attachObject(m_Model_Ent);

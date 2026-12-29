@@ -50,6 +50,8 @@ CL64_App::CL64_App(void)
 	CL_Dialogs =			nullptr;
 	CL_Top_ToolBar =		nullptr;
 	CL_File =				nullptr;
+	CL_Importers =			nullptr;
+	CL_Assimp =				nullptr;
 
 	CL_Test =				nullptr;
 
@@ -124,6 +126,8 @@ void CL64_App::InitApp(void)
 	CL_Dialogs =			new CL64_Dialogs();
 	CL_Top_ToolBar =		new CL64_Top_ToolBar();
 	CL_File =				new CL64_File;
+	CL_Importers =			new CL64_Importers();
+	CL_Assimp =				new CL64_Assimp();
 
 	CL_Test =				new CL64_Test();
 

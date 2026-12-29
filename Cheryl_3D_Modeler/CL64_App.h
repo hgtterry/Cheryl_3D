@@ -47,6 +47,8 @@ THE SOFTWARE.
 #include "CL64_Dialogs.h"
 #include "CL64_Top_ToolBar.h"
 #include "CL64_File.h"
+#include "CL64_Importers.h"
+#include "CL64_Assimp.h"
 
 #include "CL64_Test.h"
 
@@ -80,6 +82,8 @@ public:
 	CL64_Dialogs*			CL_Dialogs;
 	CL64_Top_ToolBar*		CL_Top_ToolBar;
 	CL64_File*				CL_File;
+	CL64_Importers*			CL_Importers;
+	CL64_Assimp*			CL_Assimp;
 
 	CL64_Test*				CL_Test;
 

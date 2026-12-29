@@ -30,6 +30,7 @@ public:
 	~CL64_Top_ToolBar(void);
 
 	void Start_Top_ToolBar();
+	void Set_Loaded_Filename();
 
 	HWND Top_ToolBar_Dlg_hWnd;
 

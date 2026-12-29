@@ -121,6 +121,9 @@ void CL64_Model::Clear_Model()
 	App->CL_Gizmos->Reset_Grid();
 
 	App->CL_Model->Model_Type = Enums::Model_Type_None;
+
+	strcpy(App->CL_File->Loaded_FileName, "None Loaded");	
+	App->CL_Top_ToolBar->Set_Loaded_Filename();
 	
 }
 
