@@ -55,12 +55,28 @@ LRESULT CALLBACK CL64_Top_ToolBar::Proc_Top_ToolBar(HWND hDlg, UINT message, WPA
 
 	case WM_INITDIALOG:
 	{
+		HFONT Font;
+		Font = CreateFont(-20, 0, 0, 0, FW_BOLD, 0, 0, 0, 0, OUT_TT_ONLY_PRECIS, 0, 0, 0, "Courier Black");
+		SendDlgItemMessage(hDlg, IDC_ST_MODELNAME, WM_SETFONT, (WPARAM)Font, MAKELPARAM(TRUE, 0));
+
 		return TRUE;
 	}
 
 	case WM_CTLCOLORDLG:
 	{
-		return (LONG)App->AppBackground;
+		return (LONG)App->Brush_Top_ToolBar;
+	}
+
+	case WM_CTLCOLORSTATIC:
+	{
+		if (GetDlgItem(hDlg, IDC_ST_MODELNAME) == (HWND)lParam)
+		{
+			SetBkColor((HDC)wParam, RGB(0, 255, 0));
+			SetTextColor((HDC)wParam, RGB(255, 255, 255));
+			SetBkMode((HDC)wParam, TRANSPARENT);
+			return (UINT)App->Brush_Top_ToolBar;
+		}
+		return FALSE;
 	}
 
 	case WM_COMMAND:

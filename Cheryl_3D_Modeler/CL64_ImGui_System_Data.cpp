@@ -691,25 +691,41 @@ void CL64_ImGui_System_Data::Data_Grids(void)
 	ImGui::Text("Selected Window %s", Buff);
 	ImGui::Text(" ");
 
-	ImGui::Text("Name %s", App->CL_View_Top_Left->VCam_TL->Name);
-	ImGui::Text("Zoom Speed %f", App->CL_View_Top_Left->m_Zoom_Scale);
-	ImGui::Text("Zoom Amount %f", App->CL_View_Top_Left->VCam_TL->ZoomFactor);
-	ImGui::Text("Height %f", (float)App->CL_View_Top_Left->VCam_TL->Height);
-	ImGui::Text("Width %f", (float)App->CL_View_Top_Left->VCam_TL->Width);
-	ImGui::Text(" ");
+	// -------------------------------------------------------- Top Left
+	ImGui::Text("%s", App->CL_View_Top_Left->VCam_TL->Name);
 
-	ImGui::Text("Name %s", App->CL_View_Top_Right->VCam_TR->Name);
+	ImGui::Text("Zoom Speed:- ", App->CL_View_Top_Left->m_Zoom_Scale);
+	ImGui::SameLine();
+	if (ImGui::InputFloat("##Zoom Speed TL", &App->CL_View_Top_Left->m_Zoom_Scale, 0.01, 0, "%.3f"))
+	{
+		// Ensure the zoom scale is always a positive value
+		if (App->CL_View_Top_Left->m_Zoom_Scale < 0 || App->CL_View_Top_Left->m_Zoom_Scale == 0)
+		{
+			App->CL_View_Top_Left->m_Zoom_Scale = 0.01;
+		}
+	}
+
+	ImGui::Text("Zoom Amount %.3f", App->CL_View_Top_Left->VCam_TL->ZoomFactor);
+	ImGui::Text(" ");
+	//ImGui::Text("Height %f", (float)App->CL_View_Top_Left->VCam_TL->Height);
+	//ImGui::Text("Width %f", (float)App->CL_View_Top_Left->VCam_TL->Width);
+
+
+
+	// -------------------------------------------------------- Top Right
+	ImGui::Text("%s", App->CL_View_Top_Right->VCam_TR->Name);
 	ImGui::Text("Zoom Speed %f", App->CL_View_Top_Right->m_Zoom_Scale);
-	ImGui::Text("Zoom Amount %f", App->CL_View_Top_Right->VCam_TR->ZoomFactor);
-	ImGui::Text("Height %f", (float)App->CL_View_Top_Right->VCam_TR->Height);
-	ImGui::Text("Width %f", (float)App->CL_View_Top_Right->VCam_TR->Width);
+	ImGui::Text("Zoom Amount %.3f", App->CL_View_Top_Right->VCam_TR->ZoomFactor);
+	//ImGui::Text("Height %f", (float)App->CL_View_Top_Right->VCam_TR->Height);
+	//ImGui::Text("Width %f", (float)App->CL_View_Top_Right->VCam_TR->Width);
 	ImGui::Text(" ");
 
-	ImGui::Text("Name %s", App->CL_View_Bottom_Left->VCam_BL->Name);
+	// -------------------------------------------------------- Bottom Left
+	ImGui::Text("%s", App->CL_View_Bottom_Left->VCam_BL->Name);
 	ImGui::Text("Zoom Speed %f", App->CL_View_Bottom_Left->m_Zoom_Scale);
-	ImGui::Text("Zoom Amount %f", App->CL_View_Bottom_Left->VCam_BL->ZoomFactor);
-	ImGui::Text("Height %f", (float)App->CL_View_Bottom_Left->VCam_BL->Height);
-	ImGui::Text("Width %f", (float)App->CL_View_Bottom_Left->VCam_BL->Width);
+	ImGui::Text("Zoom Amount %.3f", App->CL_View_Bottom_Left->VCam_BL->ZoomFactor);
+	//ImGui::Text("Height %f", (float)App->CL_View_Bottom_Left->VCam_BL->Height);
+	//ImGui::Text("Width %f", (float)App->CL_View_Bottom_Left->VCam_BL->Width);
 	ImGui::Text(" ");
 
 }

@@ -49,6 +49,7 @@ CL64_App::CL64_App(void)
 	CL_Brush_Mgr =			nullptr;
 	CL_Dialogs =			nullptr;
 	CL_Top_ToolBar =		nullptr;
+	CL_File =				nullptr;
 
 	CL_Test =				nullptr;
 
@@ -122,7 +123,8 @@ void CL64_App::InitApp(void)
 	CL_Brush_Mgr =			new CL64_Brush_Mgr();
 	CL_Dialogs =			new CL64_Dialogs();
 	CL_Top_ToolBar =		new CL64_Top_ToolBar();
-	
+	CL_File =				new CL64_File;
+
 	CL_Test =				new CL64_Test();
 
 	Set_Brushes_Fonts();
@@ -190,6 +192,7 @@ void CL64_App::Set_Brushes_Fonts(void)
 
 	BlackBrush = CreateSolidBrush(RGB(0, 0, 0));
 	Brush_White = CreateSolidBrush(RGB(255, 255, 255));
+	Brush_Top_ToolBar = CreateSolidBrush(RGB(90, 90, 90));
 
 	GreenPen = CreatePen(PS_INSIDEFRAME, 0, RGB(0, 255, 0));
 	WhitePen = CreatePen(PS_INSIDEFRAME, 0, RGB(255, 255, 255));

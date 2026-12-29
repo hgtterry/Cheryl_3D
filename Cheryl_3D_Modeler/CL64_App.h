@@ -46,6 +46,7 @@ THE SOFTWARE.
 #include "CL64_Brush_Mgr.h"
 #include "CL64_Dialogs.h"
 #include "CL64_Top_ToolBar.h"
+#include "CL64_File.h"
 
 #include "CL64_Test.h"
 
@@ -78,6 +79,8 @@ public:
 	CL64_Brush_Mgr*			CL_Brush_Mgr;
 	CL64_Dialogs*			CL_Dialogs;
 	CL64_Top_ToolBar*		CL_Top_ToolBar;
+	CL64_File*				CL_File;
+
 	CL64_Test*				CL_Test;
 
 	void InitApp(void);
@@ -110,6 +113,7 @@ public:
 	HBRUSH Brush_Tabs;
 	HBRUSH BlackBrush;
 	HBRUSH Brush_White;
+	HBRUSH Brush_Top_ToolBar;
 	HBRUSH Brush_Red;
 	HBRUSH Brush_Green;
 	HBRUSH Brush_Blue;

@@ -21,7 +21,6 @@
 #define IDD_OGRE_WINDOW                 135
 #define IDD_OGRE_CANVAS                 136
 #define IDD_MESSAGE                     137
-#define IDD_DIALOG1                     138
 #define IDD_TOP_TOOLBAR                 138
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
@@ -32,6 +31,7 @@
 #define IDC_BANNER                      1005
 #define IDC_STTEXT                      1006
 #define IDC_STMESSAGE                   1007
+#define IDC_ST_MODELNAME                1008
 #define ID_SYSTEMDATA                   32771
 #define IDC_STATIC                      -1
 
@@ -42,7 +42,7 @@
 #define _APS_NO_MFC                     1
 #define _APS_NEXT_RESOURCE_VALUE        139
 #define _APS_NEXT_COMMAND_VALUE         32772
-#define _APS_NEXT_CONTROL_VALUE         1008
+#define _APS_NEXT_CONTROL_VALUE         1009
 #define _APS_NEXT_SYMED_VALUE           110
 #endif
 #endif

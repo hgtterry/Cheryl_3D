@@ -192,7 +192,7 @@ LRESULT CALLBACK CL64_Views_Com::Proc_Main_Dlg(HWND hDlg, UINT message, WPARAM w
 		if (App->flag_3D_Started == true)
 		{
 			App->CL_Views_Com->Show_Main_Dialog(false);
-			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->AppBackground);
+			FillRect(hdc, &ps.rcPaint, (HBRUSH)App->Brush_Top_ToolBar);
 		}
 		else
 		{
