@@ -42,8 +42,11 @@ public:
 	void Update_Banners();
 
 	void On_Mouse_Move(POINT CursorPosition, HWND hDlg);
+
 	bool Context_Grids_Command(WPARAM wParam);
 	void Context_Grids_Menu(HWND hDlg);
+
+	void Context_3D_Menu(HWND hDlg);
 
 	HMENU hMenu;
 

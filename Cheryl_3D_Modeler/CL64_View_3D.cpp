@@ -27,6 +27,9 @@ THE SOFTWARE.
 #include "CL64_App.h"
 #include "CL64_View_3D.h"
 
+
+#define IDM_3D_Wheel_Speed_VS 135
+
 CL64_View_3D::CL64_View_3D()
 {
 	VCam_3D = { 0 };
@@ -138,8 +141,53 @@ LRESULT CALLBACK CL64_View_3D::Proc_Bottom_Right_Window(HWND hDlg, UINT message,
 
 	}
 	break;
+	case WM_RBUTTONUP:
+	{
+		auto Maths_Lib = CL64_Lib_Maths();
 
+		if (App->flag_3D_Started == true)
+		{
+			/*if (App->flag_Block_Mouse_Buttons == 0)
+			{
+				ReleaseCapture();
+				App->CL_Ogre->Listener_3D->flag_RightMouseDown = 0;
+				SetCursor(App->CUR);
+
+				if (GetAsyncKeyState(VK_CONTROL) < 0)
+				{
+					App->CL_Picking->Mouse_Pick_Entity(true);
+					int index = App->CL_TXL_Editor->GetIndex_From_FileName(App->CL_Picking->m_Texture_FileName);
+
+					if (index > -1)
+					{
+						App->CL_Properties_Textures->Select_With_TextureName(App->CL_TXL_Editor->Texture_List[index]->Name);
+						if (App->CL_Properties_Textures->Dialog_Textures_Visible == 0)
+						{
+							App->CL_Properties_Tabs->Select_Textures_Tab();
+						}
+					}
+				}
+				else
+				{*/
+					Ogre::Vector3 cameraPosition = App->CL_Ogre->Main_Camera_Node->getPosition();
+					int cameraComparison = Maths_Lib.Ogre_Vector3_Compare(&cameraPosition, &App->CL_View_3D->Saved_Cam_Position, 0);
+
+					if (cameraComparison == 1)
+					{
+						auto& Views_Com = App->CL_Views_Com;
+						Views_Com->Context_3D_Menu(hDlg);
+						
+					}
+				//}
+
+				//App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
+				return 1;
+			}
+		}
+
+		return 1;
 	}
+	
 	return FALSE;
 }
 
@@ -402,6 +450,7 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 	{
 		if (App->flag_3D_Started == true)
 		{
+			
 			//if (App->flag_Block_Mouse_Buttons == 0)
 			{
 				ReleaseCapture();
@@ -423,28 +472,18 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 					}
 				}
 				else*/
-				/*{
-					bool isSceneEditorActive = App->CL_Editor_Control->flag_Scene_Editor_Active == 1;
-					bool isPreviewModeRunning = false;
-
-					Ogre::Vector3 cameraPosition = App->CL_Ogre->camNode->getPosition();
-					int cameraComparison = App->CL_X_Maths->Ogre_Vector3_Compare(&cameraPosition, &App->CL_Camera->Saved_Cam_Pos, 0);
+				{
+					auto Maths_Lib = CL64_Lib_Maths();
+					Ogre::Vector3 cameraPosition = App->CL_Ogre->Main_Camera_Node->getPosition();
+					int cameraComparison = Maths_Lib.Ogre_Vector3_Compare(&cameraPosition, &App->CL_View_3D->Saved_Cam_Position, 0);
 
 					if (cameraComparison == 1)
 					{
 						auto& Views_Com = App->CL_Views_Com;
-
-						Views_Com->Current_View = App->CL_View_3D->VCam_3D;
-						if (isSceneEditorActive)
-						{
-							Views_Com->Context_3D_Menu(hDlg);
-						}
-						else if (isPreviewModeRunning)
-						{
-							Views_Com->Context_3D_Menu(hDlg);
-						}
+						Views_Com->Context_3D_Menu(hDlg);
+						
 					}
-				}*/
+				}
 
 				//App->CL_Doc->UpdateAllViews(Enums::UpdateViews_Grids);
 				return 1;
@@ -457,3 +496,4 @@ LRESULT CALLBACK CL64_View_3D::Proc_3D_Window(HWND hDlg, UINT message, WPARAM wP
 
 	return FALSE;
 }
+

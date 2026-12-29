@@ -36,6 +36,8 @@ public:
 
 	HWND RenderWin3D_hWnd;
 
+	Ogre::Vector3 Saved_Cam_Position;
+
 	ViewVars* VCam_3D;
 
 private:

@@ -34,6 +34,7 @@ THE SOFTWARE.
 #define	SPLITTER_BAR_WIDTH		5
 
 #define IDM_GRID_SNAP 1
+#define IDM_3D_OPTIONS 2
 
 CL64_Views_Com::CL64_Views_Com()
 {
@@ -802,5 +803,25 @@ void CL64_Views_Com::Context_Grids_Menu(HWND hDlg)
 
 	TrackPopupMenu(hMenu, TPM_RIGHTBUTTON, pt.x, pt.y, 0, hDlg, NULL);
 	
+	DestroyMenu(hMenu);
+}
+
+// *************************************************************************
+// *			Context_3D_Menu:- Terry Mo and Hazel 2025			 	   *
+// *************************************************************************
+void CL64_Views_Com::Context_3D_Menu(HWND hDlg)
+{
+	RECT rcTree;
+	POINT pt;
+	GetCursorPos(&pt);
+
+	GetWindowRect(hDlg, &rcTree);
+	long xPos = pt.x - rcTree.left; // Convert to client coordinates
+	long yPos = pt.y - rcTree.top;
+
+	HMENU hMenu = CreatePopupMenu();
+
+	AppendMenuW(hMenu, MF_STRING, IDM_3D_OPTIONS, L"&Reset View");
+
 	DestroyMenu(hMenu);
 }
