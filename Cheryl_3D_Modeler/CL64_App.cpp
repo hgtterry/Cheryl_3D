@@ -52,6 +52,8 @@ CL64_App::CL64_App(void)
 	CL_File =				nullptr;
 	CL_Importers =			nullptr;
 	CL_Assimp =				nullptr;
+	CL_Textures =			nullptr;
+	CL_Utilities =			nullptr;
 
 	CL_Test =				nullptr;
 
@@ -128,6 +130,8 @@ void CL64_App::InitApp(void)
 	CL_File =				new CL64_File;
 	CL_Importers =			new CL64_Importers();
 	CL_Assimp =				new CL64_Assimp();
+	CL_Textures =			new CL64_Textures();
+	CL_Utilities =			new CL64_Utilities();
 
 	CL_Test =				new CL64_Test();
 

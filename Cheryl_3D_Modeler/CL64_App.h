@@ -49,6 +49,8 @@ THE SOFTWARE.
 #include "CL64_File.h"
 #include "CL64_Importers.h"
 #include "CL64_Assimp.h"
+#include "CL64_Textures.h"
+#include "CL64_Utilities.h"
 
 #include "CL64_Test.h"
 
@@ -84,6 +86,8 @@ public:
 	CL64_File*				CL_File;
 	CL64_Importers*			CL_Importers;
 	CL64_Assimp*			CL_Assimp;
+	CL64_Textures*			CL_Textures;
+	CL64_Utilities*			CL_Utilities;
 
 	CL64_Test*				CL_Test;
 

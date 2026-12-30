@@ -46,7 +46,7 @@ private:
 	void Render_Loop();
 	void Translate(void);
 
-	void Groups_Render_Faces(void);
-	void Groups_Faces_Parts(int Count);
+	void Mesh_Groups_Faces(void);
+	void Mesh_Group_Faces_Parts(int Count);
 };
 

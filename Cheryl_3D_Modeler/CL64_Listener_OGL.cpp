@@ -159,7 +159,7 @@ void CL64_Listener_OGL::Render_Loop()
 	{
 		glLineWidth(2);
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-		Groups_Render_Faces();
+		Mesh_Groups_Faces();
 	}
 
 	/*if (Render_Mode == Enums::Render_Brushes && flag_Render_Brushes == 1)
@@ -277,7 +277,7 @@ void CL64_Listener_OGL::Translate(void)
 // *************************************************************************
 // *		Groups_Render_Faces:- Terry and Hazel Flanigan 2026		 	   *
 // *************************************************************************
-void CL64_Listener_OGL::Groups_Render_Faces(void)
+void CL64_Listener_OGL::Mesh_Groups_Faces(void)
 {
 	int Count = 0;
 	int GroupCount = App->CL_Model->GroupCount;
@@ -291,7 +291,7 @@ void CL64_Listener_OGL::Groups_Render_Faces(void)
 		Count = 0;
 		while (Count < GroupCount)
 		{
-			Groups_Faces_Parts(Count);
+			Mesh_Group_Faces_Parts(Count);
 			Count++;
 		}
 	}
@@ -299,9 +299,9 @@ void CL64_Listener_OGL::Groups_Render_Faces(void)
 }
 
 // *************************************************************************
-// *		Groups_Face_Part:- Terry and Hazel Flanigan 2026		 	   *
+// *		Mesh_Groups_Faces_Parts:- Terry and Hazel Flanigan 2026		   *
 // *************************************************************************
-void CL64_Listener_OGL::Groups_Faces_Parts(int Count)
+void CL64_Listener_OGL::Mesh_Group_Faces_Parts(int Count)
 {
 	int FaceCount = 0;
 	int A = 0;
