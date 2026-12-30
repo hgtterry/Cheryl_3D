@@ -45,8 +45,14 @@ public:
 	~CL64_Assimp(void);
 
 	bool LoadFile(const char* pFile);
-
+	int mTotalVertices;			// Total Vertice Count of Model
 	Assimp_Options Options;
+
+private:
+	void GetBasicInfo(const aiScene* pScene);
+	void Create_MeshGroups(const aiScene* pScene);
+	void Get_Group_VertCount(const aiScene* pScene);
+	void StoreMeshData(const aiScene* pScene);
 
 };
 

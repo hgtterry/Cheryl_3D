@@ -33,6 +33,7 @@ public:
 	~CL64_Mesh(void);
 
 	void Ogre_To_Mesh_Data(Ogre::Entity* Ogre_Entity);
+	void Create_Mesh_Group(int Index);
 
 	Base_Group* Mesh_Group[5000];
 
@@ -48,10 +49,6 @@ private:
 	bool Ogre_Get_Texture_UV(Ogre::MeshPtr mesh, int SubMesh);
 
 	bool Ogre_Get_Normals(Ogre::MeshPtr mesh, size_t& vertex_count, Ogre::Vector3*& Normals, int SubMesh);
-
-
-
-	void Create_Mesh_Group(int Index);
 
 	bool flag_Has_Shared_Vertices;
 
