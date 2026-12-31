@@ -62,6 +62,8 @@ void CL64_Test::Load_Test_Model(int Model)
 	m_Model_Node->setScale(1, 1, 1);
 	m_Model_Node->setVisible(true);
 
+	//m_Model_Ent->getSubEntity(1)->setVisible(false);
+	
 	App->CL_Model->Model_Type = Enums::Model_Type_Ogre3D;
 
 	App->CL_Model->flag_Model_Loaded = true;

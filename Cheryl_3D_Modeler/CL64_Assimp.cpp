@@ -46,14 +46,13 @@ bool CL64_Assimp::LoadFile(const char* pFile)
 
 	if (!scene)
 	{
-		char buf[1024];
+		char buf[MAX_PATH];
 		strcpy(buf, aiGetErrorString());
 		App->Say_Win(buf);
 		return false;
 	}
 	else
 	{
-		App->Say_Win("Done");;
 		GetBasicInfo(scene);
 
 		Create_MeshGroups(scene);
@@ -62,10 +61,9 @@ bool CL64_Assimp::LoadFile(const char* pFile)
 
 		StoreMeshData(scene);
 
-		App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
 		LoadTextures();
 
-		//App->CL_Model->Set_BondingBox_Model(); // Create
+		App->CL_Model->Set_BondingBox_Model(); // Create
 
 		///*if (Options.Model_Type == Enums::Model_Type_3ds)
 		//{
@@ -324,5 +322,5 @@ void CL64_Assimp::StoreMeshData(const aiScene* pScene)
 // *************************************************************************
 void CL64_Assimp::LoadTextures()
 {
-	//App->CL_Textures->Load_Textures_Assimp();
+	App->CL_Textures->Load_Textures_Assimp();
 }

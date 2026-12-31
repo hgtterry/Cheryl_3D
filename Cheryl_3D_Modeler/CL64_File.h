@@ -36,5 +36,7 @@ public:
 
 	char Loaded_FileName[MAX_PATH];
 	char Loaded_PathFileName[MAX_PATH];
+	char Model_FolderPath[MAX_PATH];
+	char Model_Just_Name[MAX_PATH];
 };
 

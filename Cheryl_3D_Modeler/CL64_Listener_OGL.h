@@ -33,6 +33,7 @@ public:
 	float RZ;
 
 	bool flag_Render_Groups;
+	bool flag_ShowTextured;
 
 private:
 	virtual void renderQueueStarted(Ogre::uint8 queueGroupId, const Ogre::String& invocation,
@@ -48,5 +49,8 @@ private:
 
 	void Mesh_Groups_Faces(void);
 	void Mesh_Group_Faces_Parts(int Count);
+
+	void Groups_Render_Textures(void);
+	void Groups_Textured_Parts(int Count);
 };
 

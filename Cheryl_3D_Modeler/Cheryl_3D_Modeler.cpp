@@ -177,6 +177,27 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 return 1;
             }
 
+            case ID_WAVEFRONT_MAINHALL:
+            {
+                App->CL_Model->Clear_Model();
+
+                strcpy(App->CL_File->Loaded_FileName, "MainHall.obj");
+
+                strcpy(App->CL_File->Loaded_PathFileName, App->App_Directory_FullPath);
+                strcat(App->CL_File->Loaded_PathFileName, "\\Models\\Wavefront_Obj_Models\\MainHall.obj");
+
+                App->CL_Assimp->Options.SelectedPreset = aiProcess_Triangulate |
+                    aiProcess_FlipUVs |
+                    aiProcess_GenSmoothNormals |
+                    aiProcess_PreTransformVertices;
+
+                App->CL_Assimp->Options.Model_Type = Enums::Model_Type_Assimp;
+
+                bool test = App->CL_Importers->Assimp_Loader(false);
+
+                return 1;
+            }
+
             case ID_SYSTEMDATA:
             {
                 if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)

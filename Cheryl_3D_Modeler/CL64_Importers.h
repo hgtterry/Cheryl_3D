@@ -29,6 +29,6 @@ public:
 	CL64_Importers(void);
 	~CL64_Importers(void);
 
-	bool Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const LPCWSTR Extension);
+	bool Assimp_Loader(bool UseDialog, const LPCWSTR Filetype = NULL, const LPCWSTR Extension = NULL);
 };
 

@@ -17,6 +17,7 @@ public:
 	void Reset_Model();
 	void Clear_Model();
 	void Set_BondingBox_Model();
+	void Set_Paths(void);
 
 	// Show Hide the Imported Ogre Model (Imported_Ogre_Ent)
 	void Show_Model(bool Show); 

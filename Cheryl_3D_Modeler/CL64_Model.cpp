@@ -118,10 +118,12 @@ void CL64_Model::Clear_Model()
 	//BoneCount = 0;
 
 	App->CL_Camera->Reset_Camera(0, 5, 35);
-	App->CL_Gizmos->Reset_Grid();
+	App->CL_Gizmos->Reset_Grid_And_Hair();
 
 	App->CL_Model->Model_Type = Enums::Model_Type_None;
 
+	Reset_Model();
+	
 	strcpy(App->CL_File->Loaded_FileName, "None Loaded");	
 	App->CL_Top_ToolBar->Set_Loaded_Filename();
 	
@@ -164,4 +166,39 @@ void CL64_Model::Set_BondingBox_Model()
 	}
 
 	flag_BoundingBox_Created = true;
+}
+
+// *************************************************************************
+// *			Set_Paths:- Terry and Hazel Flanigan 2024				   *
+// *************************************************************************
+void CL64_Model::Set_Paths(void)
+{
+	// Model Folder Path
+	int len1 = strlen(App->CL_File->Loaded_FileName);
+	int len2 = strlen(App->CL_File->Loaded_PathFileName);
+	strcpy(App->CL_File->Model_FolderPath, App->CL_File->Loaded_PathFileName);
+	App->CL_File->Model_FolderPath[len2 - len1] = 0;
+
+	if (_stricmp(App->CL_File->Loaded_FileName + strlen(App->CL_File->Loaded_FileName) - 5, ".mesh") == 0)
+	{
+		strcpy(App->CL_File->Model_Just_Name, App->CL_File->Loaded_FileName);
+		int Len = strlen(App->CL_File->Model_Just_Name);
+		App->CL_File->Model_Just_Name[Len - 5] = 0;
+	}
+	else if (_stricmp(App->CL_File->Loaded_FileName + strlen(App->CL_File->Loaded_FileName) - 5, ".G3ds") == 0)
+	{
+		strcpy(App->CL_File->Loaded_FileName, App->CL_File->Loaded_FileName);
+		int Len = strlen(App->CL_File->Loaded_FileName);
+		App->CL_File->Loaded_FileName[Len - 5] = 0;
+	}
+	else if (_stricmp(App->CL_File->Loaded_FileName + strlen(App->CL_File->Loaded_FileName) - 5, ".Wepf") == 0)
+	{
+
+	}
+	else
+	{
+		strcpy(App->CL_File->Model_Just_Name, App->CL_File->Loaded_FileName);
+		int Len = strlen(App->CL_File->Model_Just_Name);
+		App->CL_File->Model_Just_Name[Len - 4] = 0;
+	}
 }

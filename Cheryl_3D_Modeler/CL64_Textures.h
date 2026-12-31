@@ -28,5 +28,12 @@ class CL64_Textures
 public:
 	CL64_Textures(void);
 	~CL64_Textures(void);
+
+	void Load_Textures_Assimp();
+	bool Load_OpenGL_Textures(char* Texture_Path_And_Name, int TextureID);
+	bool Import_OpenGL_Texture(UINT textureArray[], LPSTR strFileName, int textureID);
+
+	UINT  g_Texture[400]; //Texture IDs for loaded textures OpenGL
+
 };
 

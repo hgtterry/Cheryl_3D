@@ -33,6 +33,8 @@ CL64_File::CL64_File(void)
 {
 	strcpy(Loaded_FileName, "None Loaded");
 	strcpy(Loaded_PathFileName, "No Path");
+	strcpy(Model_FolderPath, "No Path");
+	strcpy(Model_Just_Name, "No Name");
 }
 
 CL64_File::~CL64_File(void)

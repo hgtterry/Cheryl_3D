@@ -253,8 +253,9 @@ void CL64_ImGui_System_Data::Set_OgreWindow()
 	Ogre_MV_CamNode->attachObject(Ogre_MV_Camera);
 	Ogre_MV_CamNode->setPosition(Ogre::Vector3(0, 0, 20));
 
-	vp_ImGui = Ogre_MV_Window->addViewport(Ogre_MV_Camera);
-
+	//vp_ImGui = Ogre_MV_Window->addViewport(Ogre_MV_Camera, 1, 0.5f, 0.0f, 0.5f, 1.0f);
+	vp_ImGui = Ogre_MV_Window->addViewport(Ogre_MV_Camera,1);
+	
 	Ogre_MV_Camera->setAspectRatio(Ogre::Real(vp_ImGui->getActualWidth()) / Ogre::Real(vp_ImGui->getActualHeight()));
 	vp_ImGui->setBackgroundColour(ColourValue(0.0, 0.0, 0.0));
 
@@ -269,7 +270,6 @@ void CL64_ImGui_System_Data::Set_OgreWindow()
 
 	App->CL_ImGui_System_Data->flag_Loop_Enabled = true;
 	App->CL_ImGui_System_Data->flag_Show_System_Data = true;
-
 }
 
 // *************************************************************************
@@ -799,15 +799,19 @@ void CL64_ImGui_System_Data::Data_3D_View(void)
 // *************************************************************************
 void CL64_ImGui_System_Data::Data_File(void)
 {
-	/*ImGui::Text("File Version %f", App->CL_Level->Level_Version);
+	//ImGui::Text("File Version %f", App->CL_Level->Level_Version);
 	ImGui::Text(" ");
 	ImGui::Text("Name %s", App->CL_File->Model_Just_Name);
 	ImGui::Text("File Name %s", App->CL_File->Loaded_FileName);
 
 	ImGui::Text(" ");
-	ImGui::TextWrapped("File Path %s", App->CL_File->Loaded_PathFileName);
+	ImGui::TextWrapped("Path and File %s", App->CL_File->Loaded_PathFileName);
 
 	ImGui::Text(" ");
+	ImGui::TextWrapped("Model Folder %s", App->CL_File->Model_FolderPath);
+
+
+	/*ImGui::Text(" ");
 	ImGui::Text("Model CBF File");
 	ImGui::Text("Name %s", App->CL_File->MTF_Just_Name);
 	ImGui::Text("File Name %s", App->CL_File->MTF_Just_FileName);

@@ -32,6 +32,7 @@ CL64_Listener_OGL::CL64_Listener_OGL(void)
 	RZ = 0;
 
 	flag_Render_Groups = false;
+	flag_ShowTextured = false;
 }
 
 CL64_Listener_OGL::~CL64_Listener_OGL(void)
@@ -129,6 +130,8 @@ void CL64_Listener_OGL::Render_Loop()
 	//HGLRC  test = wglGetCurrentContext();
 	//wglDeleteContext(test);
 
+	//App->CL_Ogre->vp->setMaterialScheme(Ogre::MSN_SHADERGEN);
+
 	GLboolean depthTestEnabled = glIsEnabled(GL_DEPTH_TEST);
 	glDisable(GL_DEPTH_TEST);
 	GLboolean stencilTestEnabled = glIsEnabled(GL_STENCIL_TEST);
@@ -162,96 +165,15 @@ void CL64_Listener_OGL::Render_Loop()
 		Mesh_Groups_Faces();
 	}
 
-	/*if (Render_Mode == Enums::Render_Brushes && flag_Render_Brushes == 1)
-	{
-		glColor4f(0.0f, 1.0f, 0.0f, 0.8f);
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-		Brushes_Render_Faces();
-	}*/
-
-	// ---------------------- Selected Brush
-	//if (flag_Show_Selected_Brush == 1)
-	//{
-	//	glColor3f(0.0f, 1, 1);
-	//	glLineWidth(1);
-
-	//	int BC = App->CL_X_Brush->Get_Brush_Count();
-	//	if (BC > 0)
-	//	{
-	//		glDisable(GL_CULL_FACE);
-	//		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-	//		//Render_Selected_Brush();
-	//		Render_Brush(App->CL_Doc->CurBrush);
-	//	}
-	//}
-
-	// ---------------------- Selected Face
-	/*if (flag_Show_Selected_Face == 1)
-	{
-		glDisable(GL_CULL_FACE);
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-		glLineWidth(5);
-		Render_Selected_Face();
-	}*/
-
-	//----------------------------------------------------------------------------- 
-	// 
-
-	//---------------------- Textured
-	/*if (App->CL_Model->flag_Model_Loaded == true && flag_ShowTextured == true)
+	// ---------------------- Textured
+	if (App->CL_Model->flag_Model_Loaded == true && flag_ShowTextured == true)
 	{
 		glEnable(GL_DEPTH_TEST);
 		glShadeModel(GL_SMOOTH);
 
 		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-		MeshData_Render_Textures();
-	}*/
-
-	// ---------------------- Mesh Material Faces
-	/*if (App->CL_Model->flag_Model_Loaded == true && flag_Show_Material_Faces == true)
-	{
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-		MeshData_Render_Material_Faces();
-	}*/
-
-	// ---------------------- Mesh
-	/*if (App->CL_Model->flag_Model_Loaded == true && flag_ShowFaces == true)
-	{
-		glLineWidth(1);
-
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-		MeshData_Render_Faces();
-	}*/
-
-	// ---------------------- Points
-	/*if (App->CL_Model->flag_Model_Loaded == 1 && flag_ShowPoints == true)
-	{
-		MeshData_Render_Points();
-	}*/
-
-	// ---------------------- Normals
-	/*if (App->CL_Model->flag_Model_Loaded == true && flag_ShowNormals == true)
-	{
-		MeshData_Render_Normals();
-	}*/
-
-	// ---------------------- Bounding Box
-	/*if (App->CL_Model->flag_Model_Loaded && flag_ShowBoundingBox == true)
-	{
-		MeshData_Render_BoundingBox();
-	}*/
-
-	// ---------------------- Bones
-	/*if (App->CL_Model->flag_Model_Loaded == true && flag_ShowBones == true)
-	{
-		MeshData_RenderBones();
-	}*/
-
-	// ---------------------- Crosshair
-	/*if (flag_Show_Bone_Crosshair == true)
-	{
-		RenderCrossHair();
-	}*/
+		Groups_Render_Textures();
+	}
 
 	if (depthTestEnabled)
 	{
@@ -327,5 +249,109 @@ void CL64_Listener_OGL::Mesh_Group_Faces_Parts(int Count)
 		//-----------------------------------------------
 
 		glEnd();
+	}
+}
+
+// *************************************************************************
+// *		Groups_Render_Textures:- Terry and Hazel Flanigan 2025	   	   *
+// *************************************************************************
+void CL64_Listener_OGL::Groups_Render_Textures(void)
+{
+	int Count = 0;
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+	glEnable(GL_TEXTURE_2D);
+	glColor3f(1, 1, 1);
+
+	int GroupCount = App->CL_Model->GroupCount;
+
+	//if (ShowOnlySubMesh == 1) // Show Only Selected SubMesh
+	//{
+	//	Groups_Textured_Parts(Selected_Group);
+	//	glDisable(GL_TEXTURE_2D);
+	//	return;
+	//}
+
+	//Count = 0;
+	//if (Show_HideGroup == 1) // Hide Selected SubMesh
+	//{
+	//	while (Count < GroupCount)
+	//	{
+	//		if (Selected_Group == Count)
+	//		{
+	//		}
+	//		else
+	//		{
+	//			Groups_Textured_Parts(Count);
+	//		}
+	//		Count++;
+	//	}
+
+	//	glDisable(GL_TEXTURE_2D);
+	//	return;
+	//}
+
+	Count = 0;
+	while (Count < GroupCount)
+	{
+		Groups_Textured_Parts(Count);
+		Count++;
+	}
+
+	glDisable(GL_TEXTURE_2D);
+
+}
+
+// *************************************************************************
+// *		Groups_Textured_Part:- Terry and Hazel Flanigan 2026	 	   *
+// *************************************************************************
+void CL64_Listener_OGL::Groups_Textured_Parts(int Count)
+{
+	int VertCount = 0;
+	int A = 0;
+	int B = 0;
+	int C = 0;
+
+	if (App->CL_Mesh->Mesh_Group[Count]->MaterialIndex > -1)
+	{
+		glEnable(GL_TEXTURE_2D);
+		glColor3f(1, 1, 1);
+
+		glBindTexture(GL_TEXTURE_2D, App->CL_Textures->g_Texture[App->CL_Mesh->Mesh_Group[Count]->MaterialIndex]);
+
+	}
+	else
+	{
+		glDisable(GL_TEXTURE_2D);
+	}
+
+	while (VertCount < App->CL_Mesh->Mesh_Group[Count]->GroupFaceCount)
+	{
+		A = App->CL_Mesh->Mesh_Group[Count]->Face_Data[VertCount].a;
+		B = App->CL_Mesh->Mesh_Group[Count]->Face_Data[VertCount].b;
+		C = App->CL_Mesh->Mesh_Group[Count]->Face_Data[VertCount].c;
+
+		glBegin(GL_POLYGON);
+
+		//-----------------------------------------------
+		glTexCoord2f(App->CL_Mesh->Mesh_Group[Count]->MapCord_Data[A].u, App->CL_Mesh->Mesh_Group[Count]->MapCord_Data[A].v);
+		glNormal3fv(&App->CL_Mesh->Mesh_Group[Count]->Normal_Data[A].x);
+		glVertex3fv(&App->CL_Mesh->Mesh_Group[Count]->vertex_Data[A].x);
+
+		//-----------------------------------------------
+		glTexCoord2f(App->CL_Mesh->Mesh_Group[Count]->MapCord_Data[B].u, App->CL_Mesh->Mesh_Group[Count]->MapCord_Data[B].v);
+		glNormal3fv(&App->CL_Mesh->Mesh_Group[Count]->Normal_Data[B].x);
+		glVertex3fv(&App->CL_Mesh->Mesh_Group[Count]->vertex_Data[B].x);
+
+		//-----------------------------------------------
+		glTexCoord2f(App->CL_Mesh->Mesh_Group[Count]->MapCord_Data[C].u, App->CL_Mesh->Mesh_Group[Count]->MapCord_Data[C].v);
+		glNormal3fv(&App->CL_Mesh->Mesh_Group[Count]->Normal_Data[C].x);
+		glVertex3fv(&App->CL_Mesh->Mesh_Group[Count]->vertex_Data[C].x);
+		VertCount++;
+		//-----------------------------------------------
+
+		glEnd();
+
 	}
 }

@@ -56,8 +56,11 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 			return false;
 		}
 
+		App->CL_Model->Clear_Model();
+
 		strcpy(App->CL_File->Loaded_PathFileName, App->CL_File->s_Path_And_File.c_str());
 		strcpy(App->CL_File->Loaded_FileName, App->CL_File->s_Just_FileName.c_str());
+
 	}
 
 	//App->CL_PB->Start_ProgressBar();
@@ -65,7 +68,7 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 
 	//// Clear previous model
 	//App->CL_PB->Nudge((LPSTR)"Clear Model");
-	App->CL_Model->Clear_Model();
+	/*App->CL_Model->Clear_Model();*/
 	//App->CL_Editor_Control->Set_Editor_Import_Model();
 
 	//// Temporary resource management commented out for review
@@ -76,7 +79,7 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 
 	//// Set paths and load file
 	//App->CL_PB->Nudge((LPSTR)"Set_Paths");
-	//App->CL_Model->Set_Paths();
+	App->CL_Model->Set_Paths();
 
 	//App->CL_PB->Nudge((LPSTR)"Load File");
 	if (App->CL_Assimp->LoadFile(App->CL_File->Loaded_PathFileName) == false)
@@ -85,8 +88,8 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 		return false;
 	}
 
-	//App->CL_Model->Model_Type = Enums::Model_Type_Assimp;
-	//App->CL_Model->flag_Model_Loaded = true;
+	App->CL_Model->Model_Type = Enums::Model_Type_Assimp;
+	App->CL_Model->flag_Model_Loaded = true;
 	//App->CL_Properties_Materials->Fill_Materials_ListBox();
 
 	//App->CL_Camera->Reset_View_and_Zoom();
@@ -112,8 +115,12 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 	//}
 
 	//App->CL_PB->Stop_Progress_Bar((LPSTR)"Test");
+	App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
+	App->CL_Ogre->Listener_OGL->flag_ShowTextured = true;
 
 	App->CL_Top_ToolBar->Set_Loaded_Filename();
+	App->CL_Ogre->RenderFrame(7);
 
+	App->Say(App->CL_File->Loaded_FileName);
 	return true;
 }

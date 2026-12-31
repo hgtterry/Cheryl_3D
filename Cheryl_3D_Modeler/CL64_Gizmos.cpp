@@ -229,6 +229,8 @@ void CL64_Gizmos::Enable_Hair(bool Enable)
 // *************************************************************************
 void CL64_Gizmos::Reset_Grid_And_Hair()
 {
+	Grid_Node->setPosition(0, 0, 0);
+	Hair_Node->setPosition(0, 0, 0);
 	Grid_Node->setOrientation(Ogre::Quaternion::IDENTITY);
 	Hair_Node->setOrientation(Ogre::Quaternion::IDENTITY);
 }
