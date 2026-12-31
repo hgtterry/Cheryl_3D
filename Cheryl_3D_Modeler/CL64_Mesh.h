@@ -32,14 +32,16 @@ public:
 	CL64_Mesh(void);
 	~CL64_Mesh(void);
 
-	void Ogre_To_Mesh_Groups(Ogre::Entity* Ogre_Entity);
 	void Create_Mesh_Group(int Index);
 	void Mesh_Group_To_Ogre3D(bool Create);
+	void Ogre_Convert_To_Mesh_Groups(Ogre::Entity* Ogre_Entity);
+
+	Ogre::SceneNode* Internal_Node;
+	Ogre::Entity* Internal_Ent;
 
 	Base_Group* Mesh_Group[5000];
 
 private:
-	void Ogre_Convert_To_Mesh_Groups(Ogre::Entity* Ogre_Entity);
 	void Ogre_Create_MeshGroups(Ogre::Entity* Ogre_Entity);
 
 	void Ogre_Get_Mesh(Ogre::MeshPtr mesh,
@@ -61,10 +63,8 @@ private:
 	int m_Total_Faces;
 
 	Ogre::ManualObject* Export_Manual;
-	Ogre::ManualObject* World_Manual;
-	Ogre::SceneNode* World_Node;
-	Ogre::Entity* World_Ent;
-
+	Ogre::ManualObject* Internal_Manual;
+	
 	Ogre::String World_Resource_Group;
 
 	float nx;
@@ -77,14 +77,6 @@ private:
 	float x;
 	float y;
 	float z;
-
-	//char mJustName[MAX_PATH];
-	//char mFolder_Path[MAX_PATH];
-	//char mSelected_Directory[MAX_PATH];
-	//char mDirectory_Name[MAX_PATH];
-	//char mExport_Path[MAX_PATH];
-	//char mExport_PathAndFile_Mesh[MAX_PATH];
-	//char mExport_PathAndFile_Material[MAX_PATH];
 
 	char mWorld_Mesh_JustName[MAX_PATH];
 	char mWorld_File_PathAndFile[MAX_PATH];

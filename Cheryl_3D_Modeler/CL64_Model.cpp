@@ -74,6 +74,19 @@ void CL64_Model::Clear_Model()
 		App->CL_Model->Imported_Ogre_Node = nullptr;
 	}
 
+	// Check if the Internal entity and node exist
+	if (App->CL_Mesh->Internal_Ent && App->CL_Mesh->Internal_Node)
+	{
+		// Detach all objects from the node and destroy the node and entity
+		App->CL_Mesh->Internal_Node->detachAllObjects();
+		App->CL_Ogre->mSceneMgr->destroySceneNode(App->CL_Mesh->Internal_Node);
+		App->CL_Ogre->mSceneMgr->destroyEntity(App->CL_Mesh->Internal_Ent);
+
+		// Nullify pointers to prevent dangling references
+		App->CL_Mesh->Internal_Ent = nullptr;
+		App->CL_Mesh->Internal_Node = nullptr;
+	}
+
 	// Clear groups
 	for (int Count = 0; Count < GroupCount; ++Count)
 	{

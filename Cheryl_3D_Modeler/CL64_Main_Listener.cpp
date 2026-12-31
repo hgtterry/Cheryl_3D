@@ -165,11 +165,11 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 
 		App->CL_Ogre->Listener_OGL->RZ = App->CL_Ogre->Listener_OGL->RZ + (Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2);
 
-		/*if (App->CL_Mesh_Mgr->World_Node)
+		if (App->CL_Mesh->Internal_Node)
 		{
-			App->CL_Mesh_Mgr->World_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
+			App->CL_Mesh->Internal_Node->yaw(Ogre::Degree(yawAmount), Ogre::Node::TS_LOCAL);
 
-		}*/
+		}
 
 		if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
 		{
@@ -192,10 +192,10 @@ void CL64_Main_Listener::Capture_LeftMouse_Model(void)
 		}
 		App->CL_Ogre->Listener_OGL->RX = App->CL_Ogre->Listener_OGL->RX + (Pl_DeltaMouse * (mMoveSensitivityMouse / 1000) * 2);
 
-		/*if (App->CL_Mesh_Mgr->World_Node)
+		if (App->CL_Mesh->Internal_Node)
 		{
-			App->CL_Mesh_Mgr->World_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
-		}*/
+			App->CL_Mesh->Internal_Node->pitch(Ogre::Degree(pitchAmount), Ogre::Node::TS_PARENT);
+		}
 
 		if (App->CL_Model->Model_Type == Enums::Model_Type_Ogre3D)
 		{

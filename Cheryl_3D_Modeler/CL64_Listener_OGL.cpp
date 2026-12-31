@@ -160,7 +160,8 @@ void CL64_Listener_OGL::Render_Loop()
 
 	if (flag_Render_Groups == true)
 	{
-		glLineWidth(2);
+		glColor3f(1.0f, 1.0f, 1.0f);
+		glLineWidth(1);
 		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 		Mesh_Groups_Faces();
 	}

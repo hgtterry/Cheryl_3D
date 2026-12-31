@@ -103,7 +103,7 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 	//App->CL_Properties_Materials->Update_Dlg_Bmp_Texture();
 	//App->CL_Properties_Materials->Get_First_Texture();
 
-	//Create_Brush();
+	App->CL_Brush_Mgr->Create_Brush_Test();
 
 	//if (App->CL_Editor_Control->flag_Mode_3DEditor_View == true)
 	//{
@@ -115,11 +115,22 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 	//}
 
 	//App->CL_PB->Stop_Progress_Bar((LPSTR)"Test");
-	App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
-	App->CL_Ogre->Listener_OGL->flag_ShowTextured = true;
+	//App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
+	//App->CL_Ogre->Listener_OGL->flag_ShowTextured = true;
 
 	App->CL_Top_ToolBar->Set_Loaded_Filename();
+
+	App->CL_Mesh->Mesh_Group_To_Ogre3D(true);
 	App->CL_Ogre->RenderFrame(7);
+
+	App->CL_Views_Com->Reset_Views_All(1);
+
+	if (App->CL_Model->flag_Model_Loaded == true)
+	{
+		App->CL_View_Top_Left->Zoom_To_Model();
+		App->CL_View_Top_Right->Zoom_To_Model();
+		App->CL_View_Bottom_Left->Zoom_To_Model();
+	}
 
 	App->Say(App->CL_File->Loaded_FileName);
 	return true;

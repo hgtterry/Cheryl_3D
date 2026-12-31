@@ -28,10 +28,10 @@ THE SOFTWARE.
 
 CL64_Mesh::CL64_Mesh(void)
 {
-	World_Node = nullptr;
-	World_Ent = nullptr;
+	Internal_Node = nullptr;
+	Internal_Ent = nullptr;
 	Export_Manual = nullptr;
-	World_Manual = nullptr;
+	Internal_Manual = nullptr;
 
 	flag_Has_Shared_Vertices = false;
 
@@ -44,14 +44,6 @@ CL64_Mesh::CL64_Mesh(void)
 	x, y, z = 0;
 	nx, ny, nz = 0;
 	u, v = 0;
-
-	//mJustName[0] = 0;
-	//mFolder_Path[0] = 0;
-	//mSelected_Directory[0] = 0;
-	//mDirectory_Name[0] = 0;
-	//mExport_Path[0] = 0;
-	//mExport_PathAndFile_Mesh[0] = 0;
-	//mExport_PathAndFile_Material[0] = 0;
 
 	mWorld_Mesh_JustName[0] = 0;
 	mWorld_File_PathAndFile[0] = 0;
@@ -69,23 +61,6 @@ CL64_Mesh::CL64_Mesh(void)
 
 CL64_Mesh::~CL64_Mesh(void)
 {
-}
-
-// *************************************************************************
-// *			Ogre_To_Mesh_Data:- Terry and Hazel Flanigan 2026	   	   *
-// *************************************************************************
-void CL64_Mesh::Ogre_To_Mesh_Groups(Ogre::Entity* Ogre_Entity)
-{
-	Ogre_Convert_To_Mesh_Groups(Ogre_Entity);
-
-	//App->CL_Model->Set_BondingBox_Model();
-
-
-	//Get_SkeletonInstance(Ogre_Entity);
-	//Get_Ogre_Mesh_Data(Ogre_Entity);
-
-	//App->CL_ImGui->flag_Show_Model_Data = 1;
-	//App->CL_ImGui->flag_Show_Ogre_Data = 1;
 }
 
 // *************************************************************************
@@ -460,11 +435,11 @@ void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
 
 	Ogre::Quaternion Saved_Rotation(Ogre::Quaternion::IDENTITY);
 
-	if (World_Ent)
+	if (Internal_Ent)
 	{
-		Saved_Rotation = World_Node->getOrientation();
-		App->CL_Ogre->mSceneMgr->destroyEntity(World_Ent);
-		World_Ent = nullptr;
+		Saved_Rotation = Internal_Node->getOrientation();
+		App->CL_Ogre->mSceneMgr->destroyEntity(Internal_Ent);
+		Internal_Ent = nullptr;
 	}
 
 	if (Ogre::ResourceGroupManager::getSingleton().resourceGroupExists(World_Resource_Group))
@@ -481,19 +456,19 @@ void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
 
 	if (Create == 1)
 	{
-		World_Manual = App->CL_Ogre->mSceneMgr->createManualObject("OgreManual2");
-		World_Manual->setRenderQueueGroup(2);
+		Internal_Manual = App->CL_Ogre->mSceneMgr->createManualObject("OgreManual2");
+		Internal_Manual->setRenderQueueGroup(2);
 	}
 
 	int A = 0;
 	int B = 0;
 	int C = 0;
 
-	World_Manual->setDynamic(false);
-	World_Manual->setCastShadows(false);
+	Internal_Manual->setDynamic(false);
+	Internal_Manual->setCastShadows(false);
 
-	World_Manual->estimateVertexCount(App->CL_Model->VerticeCount);
-	World_Manual->estimateIndexCount(App->CL_Model->FaceCount);
+	Internal_Manual->estimateVertexCount(App->CL_Model->VerticeCount);
+	Internal_Manual->estimateIndexCount(App->CL_Model->FaceCount);
 
 	char MaterialNumber[255];
 	char MatName[255];
@@ -517,7 +492,7 @@ void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
 		strcat(MatName, "_Material_");
 		strcat(MatName, MaterialNumber);
 
-		World_Manual->begin(MatName, Ogre::RenderOperation::OT_TRIANGLE_LIST, World_Resource_Group);
+		Internal_Manual->begin(MatName, Ogre::RenderOperation::OT_TRIANGLE_LIST, World_Resource_Group);
 
 		FaceCount = 0;
 		FaceIndex = 0;
@@ -539,52 +514,52 @@ void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
 
 			Get_Data(Count, A);
 
-			World_Manual->position(Ogre::Vector3(x, y, z));
-			World_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
-			World_Manual->normal(Ogre::Vector3(nx, ny, nz));
-			World_Manual->index(FaceIndex);
+			Internal_Manual->position(Ogre::Vector3(x, y, z));
+			Internal_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
+			Internal_Manual->normal(Ogre::Vector3(nx, ny, nz));
+			Internal_Manual->index(FaceIndex);
 			FaceIndex++;
 
 			Get_Data(Count, B);
 
-			World_Manual->position(Ogre::Vector3(x, y, z));
-			World_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
-			World_Manual->normal(Ogre::Vector3(nx, ny, nz));
-			World_Manual->index(FaceIndex);
+			Internal_Manual->position(Ogre::Vector3(x, y, z));
+			Internal_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
+			Internal_Manual->normal(Ogre::Vector3(nx, ny, nz));
+			Internal_Manual->index(FaceIndex);
 			FaceIndex++;
 
 			Get_Data(Count, C);
 
-			World_Manual->position(Ogre::Vector3(x, y, z));
-			World_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
-			World_Manual->normal(Ogre::Vector3(nx, ny, nz));
-			World_Manual->index(FaceIndex);
+			Internal_Manual->position(Ogre::Vector3(x, y, z));
+			Internal_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
+			Internal_Manual->normal(Ogre::Vector3(nx, ny, nz));
+			Internal_Manual->index(FaceIndex);
 
 			FaceIndex++;
 			FaceCount++;
 		}
 
-		World_Manual->end();
+		Internal_Manual->end();
 
 		Count++;
 	}
 
 	Ogre_Face_Count = m_Total_Faces;
 
-	if (World_Manual->getNumSections() == 0)
+	if (Internal_Manual->getNumSections() == 0)
 	{
 		App->Say("Can not create Ogre Sections");
-		App->CL_Ogre->mSceneMgr->destroyManualObject(World_Manual);
+		App->CL_Ogre->mSceneMgr->destroyManualObject(Internal_Manual);
 		return;
 	}
 
 
-	Ogre::MeshPtr mesh = World_Manual->convertToMesh("TestMesh", World_Resource_Group);
+	Ogre::MeshPtr mesh = Internal_Manual->convertToMesh("TestMesh", World_Resource_Group);
 
 	mesh->setAutoBuildEdgeLists(true);
 	mesh->buildEdgeList();
 
-	App->CL_Ogre->mSceneMgr->destroyManualObject(World_Manual);
+	App->CL_Ogre->mSceneMgr->destroyManualObject(Internal_Manual);
 
 	Ogre::MeshSerializer* ms = new Ogre::MeshSerializer();
 	ms->exportMesh(mesh.get(), mWorld_File_PathAndFile);
@@ -601,18 +576,17 @@ void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
 	char BufPath[MAX_PATH];
 	strcpy(BufPath, App->CL_File->Model_FolderPath);
 
-	Debug
 	//strcat(BufPath, "\\Data\\Room_Builder\\Default.zip");
 
-	if (World_Ent)
+	if (Internal_Ent)
 	{
-		World_Node->detachAllObjects();
+		Internal_Node->detachAllObjects();
 
-		App->CL_Ogre->mSceneMgr->destroySceneNode(World_Node);
-		App->CL_Ogre->mSceneMgr->destroyEntity(World_Ent);
+		App->CL_Ogre->mSceneMgr->destroySceneNode(Internal_Node);
+		App->CL_Ogre->mSceneMgr->destroyEntity(Internal_Ent);
 
-		World_Node = NULL;
-		World_Ent = NULL;
+		Internal_Node = NULL;
+		Internal_Ent = NULL;
 
 		Ogre::ResourceGroupManager::getSingleton().destroyResourceGroup(World_Resource_Group);
 		Ogre::ResourceGroupManager::getSingleton().createResourceGroup(World_Resource_Group);
@@ -633,16 +607,15 @@ void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
 		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(BufPath, "Zip", World_Resource_Group);
 	}
 
-	Debug
-	World_Ent = App->CL_Ogre->mSceneMgr->createEntity(Name);
-	World_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
+	Internal_Ent = App->CL_Ogre->mSceneMgr->createEntity(Name);
+	Internal_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
 
-	World_Node->attachObject(World_Ent);
+	Internal_Node->attachObject(Internal_Ent);
 
-	World_Node->setPosition(0, 0, 0);
-	World_Node->setVisible(true);
-	World_Node->setScale(1, 1, 1);
-	World_Node->setOrientation(Saved_Rotation);
+	Internal_Node->setPosition(0, 0, 0);
+	Internal_Node->setVisible(true);
+	Internal_Node->setScale(1, 1, 1);
+	Internal_Node->setOrientation(Saved_Rotation);
 
 	//App->CL_Ogre->OGL_Listener->RX = 0;
 	//App->CL_Ogre->OGL_Listener->RZ = 0;
@@ -713,11 +686,13 @@ void CL64_Mesh::CreateMaterialFile()
 
 	for (int i = 0; i < numMaterials; ++i)
 	{
+		// Create material name
 		_itoa(i, MaterialNumber, 10);
 		strcpy(MatName, mExport_Just_Name);
 		strcat(MatName, "_Material_");
 		strcat(MatName, MaterialNumber);
 
+		// Get the file name for the current mesh
 		strcpy(File, App->CL_Mesh->Mesh_Group[i]->Assimp_Text_FileName);
 		//App->Say_Win(File);
 
@@ -726,7 +701,7 @@ void CL64_Mesh::CreateMaterialFile()
 
 		Ogre::MaterialPtr ogremat = matMgrSgl.create(OMatName, World_Resource_Group);
 
-
+		// Check if the file name is valid
 		if (0 < strlen(File))
 		{
 			ogremat->getTechnique(0)->getPass(0)->createTextureUnitState(File);
@@ -748,15 +723,21 @@ void CL64_Mesh::CreateMaterialFile()
 // *************************************************************************
 void CL64_Mesh::Get_Data(int Index, int FaceIndex)
 {
-	x = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex].x;
-	y = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex].y;
-	z = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex].z;
+	// Retrieve vertex data
+	const auto& vertex = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex];
+	x = vertex.x;
+	y = vertex.y;
+	z = vertex.z;
 
-	u = App->CL_Mesh->Mesh_Group[Index]->MapCord_Data[FaceIndex].u;
-	v = App->CL_Mesh->Mesh_Group[Index]->MapCord_Data[FaceIndex].v;
+	// Retrieve texture coordinates
+	const auto& mapCoord = App->CL_Mesh->Mesh_Group[Index]->MapCord_Data[FaceIndex];
+	u = mapCoord.u;
+	v = mapCoord.v;
 
-	nx = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex].x;
-	ny = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex].y;
-	nz = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex].z;
+	// Retrieve normal data
+	const auto& normal = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex];
+	nx = normal.x;
+	ny = normal.y;
+	nz = normal.z;
 }
 

@@ -551,6 +551,13 @@ void CL64_ImGui_System_Data::Data_Test(void)
 		App->CL_Gizmos->Reset_Grid_And_Hair();
 		App->CL_Model->Reset_Model();
 	}
+
+	ImGui::Text("Convert to Ogre:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Test22", ImVec2(40, 0)))
+	{
+		App->CL_Mesh->Mesh_Group_To_Ogre3D(true);
+	}
 }
 
 // *************************************************************************
@@ -571,7 +578,11 @@ void CL64_ImGui_System_Data::Data_Model(void)
 
 	// Check if the Ogre entity is imported
 	strcpy(Buff, App->CL_Model->Imported_Ogre_Ent ? "  -- Loaded -- " : "  -- Nothing -- ");
-	ImGui::Text("Imported_Ogre_Ent %s", Buff);
+	ImGui::Text("Imported_Ogre_Entity %s", Buff);
+
+	// Check if the Internal entity is being used
+	strcpy(Buff, App->CL_Mesh->Internal_Ent ? "  -- Loaded -- " : "  -- Nothing -- ");
+	ImGui::Text("Internal_Entity %s", Buff);
 
 	
 	ImGui::Text(" ");
@@ -652,14 +663,6 @@ void CL64_ImGui_System_Data::Data_Model(void)
 			App->CL_Model->Show_Model(true);
 		}
 	}
-
-	ImGui::Text("Test:   ");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Test", ImVec2(40, 0)))
-	{
-		App->CL_Mesh->Mesh_Group_To_Ogre3D(true);
-	}
-
 }
 
 // *************************************************************************

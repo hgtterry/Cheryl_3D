@@ -70,7 +70,7 @@ void CL64_Test::Load_Test_Model(int Model)
 
 	App->CL_Camera->Reset_View_and_Zoom();
 
-	App->CL_Mesh->Ogre_To_Mesh_Groups(m_Model_Ent);
+	App->CL_Mesh->Ogre_Convert_To_Mesh_Groups(m_Model_Ent);
 
 	App->CL_Brush_Mgr->Create_Brush_Test();
 

@@ -200,14 +200,19 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
             case ID_SYSTEMDATA:
             {
+                App->CL_ImGui_System_Data->Selected_System_Page = 6;
+
                 if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)
                 {
-                    App->CL_ImGui_System_Data->Selected_System_Page = 6;
                     App->CL_ImGui_System_Data->Start_Ogre_Window();
+                    Sleep(300);
                 }
                 else
                 {
-
+                    App->CL_ImGui_System_Data->flag_System_Viewer_Active = false;
+                    App->CL_ImGui_System_Data->Close_OgreWindow();
+                    EndDialog(App->CL_ImGui_System_Data->SD_Dlg_hWnd, 0);
+                    Sleep(300);
                 }
 
                 return 1;

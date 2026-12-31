@@ -67,11 +67,20 @@ void CL64_Ogre3D_Setup::Init_3D(void)
 	ModelNode = mSceneMgr->getRootSceneNode()->createChildSceneNode();
 	ModelNode->attachObject(manObj);
 
+
 	// Init Gizmos
 	App->CL_Gizmos->Init_Gizmos(mSceneMgr);
 
 	// Initialize ImGui
 	App->CL_ImGui->Init_ImGui();
+
+	Ogre::Entity* Crosshair_Ent = mSceneMgr->createEntity("Crosshair", "Cube.mesh", "App_Resource_Group");
+	SceneNode* Crosshair_Node = mSceneMgr->getRootSceneNode()->createChildSceneNode();
+	Crosshair_Node->attachObject(Crosshair_Ent);
+
+	Crosshair_Node->setPosition(0, 0, 0);
+	Crosshair_Node->setScale(0.1,0.1, 0.1);
+	Crosshair_Node->setVisible(false);
 }
 
 // *************************************************************************
