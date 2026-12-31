@@ -828,7 +828,7 @@ void CL64_Views_Com::Context_3D_Menu(HWND hDlg)
 
 	HMENU hMenu = CreatePopupMenu();
 
-	AppendMenuW(hMenu, MF_STRING, IDM_3D_OPTIONS, L"&Reset View");
+	AppendMenuW(hMenu, MF_STRING, IDM_3D_OPTIONS, L"&3D View Options");
 	TrackPopupMenu(hMenu, TPM_RIGHTBUTTON, pt.x, pt.y, 0, hDlg, NULL);
 
 	DestroyMenu(hMenu);
@@ -843,7 +843,15 @@ bool CL64_Views_Com::Context_3D_Command(WPARAM wParam)
 	{
 	case IDM_3D_OPTIONS:
 	{
-		App->Say_Win("here");
+		if (App->CL_ImGui_System_Data->flag_System_Viewer_Active == false)
+		{
+			App->CL_ImGui_System_Data->Selected_System_Page = 7;
+			App->CL_ImGui_System_Data->Start_Ogre_Window();
+		}
+		else
+		{
+
+		}
 		return TRUE;
 	}
 

@@ -552,6 +552,27 @@ void CL64_ImGui_System_Data::Data_Test(void)
 		App->CL_Model->Reset_Model();
 	}
 
+	ImGui::Text("Test Load: Room");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Model1", ImVec2(40, 0)))
+	{
+		App->CL_Test->Load_Test_Model(1);
+	}
+
+	ImGui::Text("Test Load: Cube");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Model2", ImVec2(40, 0)))
+	{
+		App->CL_Test->Load_Test_Model(2);
+	}
+
+	ImGui::Text("Test Load: Sinbad");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Load Mode3", ImVec2(40, 0)))
+	{
+		App->CL_Test->Load_Test_Model(3);
+	}
+
 	ImGui::Text("Convert to Ogre:   ");
 	ImGui::SameLine(Space);
 	if (ImGui::Button("##Test22", ImVec2(40, 0)))
@@ -595,27 +616,6 @@ void CL64_ImGui_System_Data::Data_Model(void)
 	
 	ImGui::Text(" ");
 	ImGui::Text(" ");
-
-	ImGui::Text("Test Load: Room");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Load Model1", ImVec2(40, 0)))
-	{
-		App->CL_Test->Load_Test_Model(1);
-	}
-
-	ImGui::Text("Test Load: Cube");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Load Model2", ImVec2(40, 0)))
-	{
-		App->CL_Test->Load_Test_Model(2);
-	}
-
-	ImGui::Text("Test Load: Sinbad");
-	ImGui::SameLine(Space);
-	if (ImGui::Button("##Load Mode3", ImVec2(40, 0)))
-	{
-		App->CL_Test->Load_Test_Model(3);
-	}
 
 	ImGui::Text("Clear Model:   ");
 	ImGui::SameLine(Space);
