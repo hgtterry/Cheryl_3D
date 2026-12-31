@@ -653,6 +653,13 @@ void CL64_ImGui_System_Data::Data_Model(void)
 		}
 	}
 
+	ImGui::Text("Test:   ");
+	ImGui::SameLine(Space);
+	if (ImGui::Button("##Test", ImVec2(40, 0)))
+	{
+		App->CL_Mesh->Mesh_Group_To_Ogre3D(true);
+	}
+
 }
 
 // *************************************************************************

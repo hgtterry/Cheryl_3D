@@ -28,7 +28,36 @@ THE SOFTWARE.
 
 CL64_Mesh::CL64_Mesh(void)
 {
+	World_Node = nullptr;
+	World_Ent = nullptr;
+	Export_Manual = nullptr;
+	World_Manual = nullptr;
+
 	flag_Has_Shared_Vertices = false;
+
+	Ogre_Face_Count = 0;
+	NameIndex = 0;
+	m_Total_Faces = 0;
+
+	World_Resource_Group = "World_Resource_Group";
+
+	x, y, z = 0;
+	nx, ny, nz = 0;
+	u, v = 0;
+
+	//mJustName[0] = 0;
+	//mFolder_Path[0] = 0;
+	//mSelected_Directory[0] = 0;
+	//mDirectory_Name[0] = 0;
+	//mExport_Path[0] = 0;
+	//mExport_PathAndFile_Mesh[0] = 0;
+	//mExport_PathAndFile_Material[0] = 0;
+
+	mWorld_Mesh_JustName[0] = 0;
+	mWorld_File_PathAndFile[0] = 0;
+	mWorld_File_Path[0] = 0;
+	mExport_Just_Name[0] = 0;
+	Material_PathAndFile[0] = 0;
 
 	int Count = 0;
 	while (Count < 4999)
@@ -45,9 +74,9 @@ CL64_Mesh::~CL64_Mesh(void)
 // *************************************************************************
 // *			Ogre_To_Mesh_Data:- Terry and Hazel Flanigan 2026	   	   *
 // *************************************************************************
-void CL64_Mesh::Ogre_To_Mesh_Data(Ogre::Entity* Ogre_Entity)
+void CL64_Mesh::Ogre_To_Mesh_Groups(Ogre::Entity* Ogre_Entity)
 {
-	Ogre_Convert_To_Mesh_Data(Ogre_Entity);
+	Ogre_Convert_To_Mesh_Groups(Ogre_Entity);
 
 	//App->CL_Model->Set_BondingBox_Model();
 
@@ -60,9 +89,9 @@ void CL64_Mesh::Ogre_To_Mesh_Data(Ogre::Entity* Ogre_Entity)
 }
 
 // *************************************************************************
-// *	Ogre_Convert_To_Mesh_Data:- Terry and Hazel Flanigan 2026	   	   *
+// *	Ogre_Convert_To_Mesh_Groups:- Terry and Hazel Flanigan 2026	   	   *
 // *************************************************************************
-void CL64_Mesh::Ogre_Convert_To_Mesh_Data(Ogre::Entity* Ogre_Entity)
+void CL64_Mesh::Ogre_Convert_To_Mesh_Groups(Ogre::Entity* Ogre_Entity)
 {
 	flag_Has_Shared_Vertices = false;
 	int SubMeshCount = Ogre_Entity->getNumSubEntities();
@@ -420,5 +449,314 @@ void CL64_Mesh::Create_Mesh_Group(int Index)
 	}
 
 	Mesh_Group[Index] = new Base_Group();
+}
+
+// *************************************************************************
+// *	  		Mesh_Group_To_Ogre3D:- Terry and Hazel Flanigan 2026	   *
+// *************************************************************************
+void CL64_Mesh::Mesh_Group_To_Ogre3D(bool Create)
+{
+	Ogre_Face_Count = 0;
+
+	Ogre::Quaternion Saved_Rotation(Ogre::Quaternion::IDENTITY);
+
+	if (World_Ent)
+	{
+		Saved_Rotation = World_Node->getOrientation();
+		App->CL_Ogre->mSceneMgr->destroyEntity(World_Ent);
+		World_Ent = nullptr;
+	}
+
+	if (Ogre::ResourceGroupManager::getSingleton().resourceGroupExists(World_Resource_Group))
+	{
+		Ogre::ResourceGroupManager::getSingleton().destroyResourceGroup(World_Resource_Group);
+	}
+
+	Ogre::ResourceGroupManager::getSingleton().createResourceGroup(World_Resource_Group);
+	Ogre::ResourceGroupManager::getSingleton().initialiseResourceGroup(World_Resource_Group);
+
+	Set_World_Paths();
+
+	CreateMaterialFile();
+
+	if (Create == 1)
+	{
+		World_Manual = App->CL_Ogre->mSceneMgr->createManualObject("OgreManual2");
+		World_Manual->setRenderQueueGroup(2);
+	}
+
+	int A = 0;
+	int B = 0;
+	int C = 0;
+
+	World_Manual->setDynamic(false);
+	World_Manual->setCastShadows(false);
+
+	World_Manual->estimateVertexCount(App->CL_Model->VerticeCount);
+	World_Manual->estimateIndexCount(App->CL_Model->FaceCount);
+
+	char MaterialNumber[255];
+	char MatName[255];
+
+	int GroupCountTotal = App->CL_Model->GroupCount;
+	int Count = 0;
+	int FaceCount = 0;
+	int FaceIndex = 0;
+	m_Total_Faces = 0;
+
+	if (App->CL_Model->GroupCount == 0)
+	{
+		App->Say("No Groups");
+		return;
+	}
+
+	while (Count < GroupCountTotal)
+	{
+		_itoa(Count, MaterialNumber, 10);
+		strcpy(MatName, mWorld_Mesh_JustName);
+		strcat(MatName, "_Material_");
+		strcat(MatName, MaterialNumber);
+
+		World_Manual->begin(MatName, Ogre::RenderOperation::OT_TRIANGLE_LIST, World_Resource_Group);
+
+		FaceCount = 0;
+		FaceIndex = 0;
+
+		m_Total_Faces = m_Total_Faces + App->CL_Mesh->Mesh_Group[Count]->GroupFaceCount;
+
+		if (App->CL_Mesh->Mesh_Group[Count]->GroupFaceCount == 0)
+		{
+			//App->Say("No Faces"); hgtterry Debug
+		}
+
+		while (FaceCount < App->CL_Mesh->Mesh_Group[Count]->GroupFaceCount)
+		{
+			A = App->CL_Mesh->Mesh_Group[Count]->Face_Data[FaceCount].a;
+			B = App->CL_Mesh->Mesh_Group[Count]->Face_Data[FaceCount].b;
+			C = App->CL_Mesh->Mesh_Group[Count]->Face_Data[FaceCount].c;
+
+			// --------------------------------------------------
+
+			Get_Data(Count, A);
+
+			World_Manual->position(Ogre::Vector3(x, y, z));
+			World_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
+			World_Manual->normal(Ogre::Vector3(nx, ny, nz));
+			World_Manual->index(FaceIndex);
+			FaceIndex++;
+
+			Get_Data(Count, B);
+
+			World_Manual->position(Ogre::Vector3(x, y, z));
+			World_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
+			World_Manual->normal(Ogre::Vector3(nx, ny, nz));
+			World_Manual->index(FaceIndex);
+			FaceIndex++;
+
+			Get_Data(Count, C);
+
+			World_Manual->position(Ogre::Vector3(x, y, z));
+			World_Manual->textureCoord(Ogre::Vector2(u, 1 - v));
+			World_Manual->normal(Ogre::Vector3(nx, ny, nz));
+			World_Manual->index(FaceIndex);
+
+			FaceIndex++;
+			FaceCount++;
+		}
+
+		World_Manual->end();
+
+		Count++;
+	}
+
+	Ogre_Face_Count = m_Total_Faces;
+
+	if (World_Manual->getNumSections() == 0)
+	{
+		App->Say("Can not create Ogre Sections");
+		App->CL_Ogre->mSceneMgr->destroyManualObject(World_Manual);
+		return;
+	}
+
+
+	Ogre::MeshPtr mesh = World_Manual->convertToMesh("TestMesh", World_Resource_Group);
+
+	mesh->setAutoBuildEdgeLists(true);
+	mesh->buildEdgeList();
+
+	App->CL_Ogre->mSceneMgr->destroyManualObject(World_Manual);
+
+	Ogre::MeshSerializer* ms = new Ogre::MeshSerializer();
+	ms->exportMesh(mesh.get(), mWorld_File_PathAndFile);
+	delete(ms);
+
+	char OutputFolder[MAX_PATH];
+	strcpy(OutputFolder, mWorld_File_Path);
+	strcat(OutputFolder, "\\");
+
+	char Name[MAX_PATH];
+	strcpy(Name, mWorld_Mesh_JustName);
+	strcat(Name, ".mesh");
+
+	char BufPath[MAX_PATH];
+	strcpy(BufPath, App->CL_File->Model_FolderPath);
+
+	Debug
+	//strcat(BufPath, "\\Data\\Room_Builder\\Default.zip");
+
+	if (World_Ent)
+	{
+		World_Node->detachAllObjects();
+
+		App->CL_Ogre->mSceneMgr->destroySceneNode(World_Node);
+		App->CL_Ogre->mSceneMgr->destroyEntity(World_Ent);
+
+		World_Node = NULL;
+		World_Ent = NULL;
+
+		Ogre::ResourceGroupManager::getSingleton().destroyResourceGroup(World_Resource_Group);
+		Ogre::ResourceGroupManager::getSingleton().createResourceGroup(World_Resource_Group);
+
+		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(BufPath, "FileSystem", World_Resource_Group);
+		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(mWorld_File_Path, "FileSystem", World_Resource_Group);
+
+		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(BufPath, "Zip", World_Resource_Group);
+
+		Ogre::ResourceGroupManager::getSingleton().clearResourceGroup(World_Resource_Group);
+		Ogre::ResourceGroupManager::getSingleton().initialiseResourceGroup(World_Resource_Group);
+
+	}
+	else
+	{
+		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(BufPath, "FileSystem", World_Resource_Group);
+		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(mWorld_File_Path, "FileSystem", World_Resource_Group);
+		Ogre::ResourceGroupManager::getSingleton().addResourceLocation(BufPath, "Zip", World_Resource_Group);
+	}
+
+	Debug
+	World_Ent = App->CL_Ogre->mSceneMgr->createEntity(Name);
+	World_Node = App->CL_Ogre->mSceneMgr->getRootSceneNode()->createChildSceneNode();
+
+	World_Node->attachObject(World_Ent);
+
+	World_Node->setPosition(0, 0, 0);
+	World_Node->setVisible(true);
+	World_Node->setScale(1, 1, 1);
+	World_Node->setOrientation(Saved_Rotation);
+
+	//App->CL_Ogre->OGL_Listener->RX = 0;
+	//App->CL_Ogre->OGL_Listener->RZ = 0;
+
+	remove(mWorld_File_PathAndFile);
+	remove(Material_PathAndFile);
+
+	//Get_Timer
+}
+
+// *************************************************************************
+// *		Set_World_Paths:- Terry and Hazel Flanigan 2026			 	   *
+// *************************************************************************
+void CL64_Mesh::Set_World_Paths(void)
+{
+	char Num[100];
+	_itoa(NameIndex, Num, 10);
+
+	strcpy(mWorld_Mesh_JustName, "World");
+	strcat(mWorld_Mesh_JustName, Num);
+
+	strcpy(mWorld_File_PathAndFile, App->App_Directory_FullPath);
+	strcat(mWorld_File_PathAndFile, "\\");
+	strcat(mWorld_File_PathAndFile, "Media");
+	strcat(mWorld_File_PathAndFile, "\\");
+	strcat(mWorld_File_PathAndFile, "World_Test");
+
+	strcpy(mWorld_File_Path, mWorld_File_PathAndFile);
+
+	strcat(mWorld_File_PathAndFile, "\\");
+	strcat(mWorld_File_PathAndFile, mWorld_Mesh_JustName);
+	strcat(mWorld_File_PathAndFile, ".mesh");
+
+	strcpy(mExport_Just_Name, mWorld_Mesh_JustName);
+
+	NameIndex++;
+
+	x, y, z = 0;
+	nx, ny, nz = 0;
+	u, v = 0;
+}
+
+// *************************************************************************
+// *		CreateMaterialFile:- Terry and Hazel Flanigan 2025		   	   *
+// *************************************************************************
+void CL64_Mesh::CreateMaterialFile()
+{
+	Material_PathAndFile[0] = 0;
+
+	strcpy(Material_PathAndFile, mWorld_File_Path);
+	strcat(Material_PathAndFile, "\\");
+	strcat(Material_PathAndFile, mWorld_Mesh_JustName);
+	strcat(Material_PathAndFile, ".material");
+
+	char MatName[255];
+	char File[255];
+	char MaterialNumber[255];
+
+	Ogre::String OMatFileName = Material_PathAndFile;
+	Ogre::String OFile;
+	Ogre::String OMatName;
+
+	int numMaterials = App->CL_Model->GroupCount;
+
+	Ogre::MaterialManager& matMgrSgl = Ogre::MaterialManager::getSingleton();
+
+	Ogre::MaterialSerializer matSer;
+
+	for (int i = 0; i < numMaterials; ++i)
+	{
+		_itoa(i, MaterialNumber, 10);
+		strcpy(MatName, mExport_Just_Name);
+		strcat(MatName, "_Material_");
+		strcat(MatName, MaterialNumber);
+
+		strcpy(File, App->CL_Mesh->Mesh_Group[i]->Assimp_Text_FileName);
+		//App->Say_Win(File);
+
+		OMatName = MatName;
+		OFile = File;
+
+		Ogre::MaterialPtr ogremat = matMgrSgl.create(OMatName, World_Resource_Group);
+
+
+		if (0 < strlen(File))
+		{
+			ogremat->getTechnique(0)->getPass(0)->createTextureUnitState(File);
+
+			if (App->CL_Mesh->Mesh_Group[i]->Has_Alpha == 1)
+			{
+				ogremat->getTechnique(0)->getPass(0)->setAlphaRejectSettings(Ogre::CMPF_GREATER, 128);
+			}
+		}
+
+		matSer.queueForExport(ogremat);
+	}
+
+	matSer.exportQueued(OMatFileName);
+}
+
+// *************************************************************************
+// *			Get_Data:- Terry and Hazel Flanigan 2026  			   	   *
+// *************************************************************************
+void CL64_Mesh::Get_Data(int Index, int FaceIndex)
+{
+	x = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex].x;
+	y = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex].y;
+	z = App->CL_Mesh->Mesh_Group[Index]->vertex_Data[FaceIndex].z;
+
+	u = App->CL_Mesh->Mesh_Group[Index]->MapCord_Data[FaceIndex].u;
+	v = App->CL_Mesh->Mesh_Group[Index]->MapCord_Data[FaceIndex].v;
+
+	nx = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex].x;
+	ny = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex].y;
+	nz = App->CL_Mesh->Mesh_Group[Index]->Normal_Data[FaceIndex].z;
 }
 

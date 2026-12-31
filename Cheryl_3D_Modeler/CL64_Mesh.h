@@ -32,13 +32,14 @@ public:
 	CL64_Mesh(void);
 	~CL64_Mesh(void);
 
-	void Ogre_To_Mesh_Data(Ogre::Entity* Ogre_Entity);
+	void Ogre_To_Mesh_Groups(Ogre::Entity* Ogre_Entity);
 	void Create_Mesh_Group(int Index);
+	void Mesh_Group_To_Ogre3D(bool Create);
 
 	Base_Group* Mesh_Group[5000];
 
 private:
-	void Ogre_Convert_To_Mesh_Data(Ogre::Entity* Ogre_Entity);
+	void Ogre_Convert_To_Mesh_Groups(Ogre::Entity* Ogre_Entity);
 	void Ogre_Create_MeshGroups(Ogre::Entity* Ogre_Entity);
 
 	void Ogre_Get_Mesh(Ogre::MeshPtr mesh,
@@ -47,10 +48,49 @@ private:
 		int SubMesh, Ogre::int16*& BoneIndices);
 
 	bool Ogre_Get_Texture_UV(Ogre::MeshPtr mesh, int SubMesh);
-
 	bool Ogre_Get_Normals(Ogre::MeshPtr mesh, size_t& vertex_count, Ogre::Vector3*& Normals, int SubMesh);
+	void Get_Data(int Index, int FaceIndex);
+	void Set_World_Paths(void);
+	void CreateMaterialFile();
 
 	bool flag_Has_Shared_Vertices;
+
+	bool Ogre_Face_Count;
+
+	int NameIndex;
+	int m_Total_Faces;
+
+	Ogre::ManualObject* Export_Manual;
+	Ogre::ManualObject* World_Manual;
+	Ogre::SceneNode* World_Node;
+	Ogre::Entity* World_Ent;
+
+	Ogre::String World_Resource_Group;
+
+	float nx;
+	float ny;
+	float nz;
+
+	float u;
+	float v;
+
+	float x;
+	float y;
+	float z;
+
+	//char mJustName[MAX_PATH];
+	//char mFolder_Path[MAX_PATH];
+	//char mSelected_Directory[MAX_PATH];
+	//char mDirectory_Name[MAX_PATH];
+	//char mExport_Path[MAX_PATH];
+	//char mExport_PathAndFile_Mesh[MAX_PATH];
+	//char mExport_PathAndFile_Material[MAX_PATH];
+
+	char mWorld_Mesh_JustName[MAX_PATH];
+	char mWorld_File_PathAndFile[MAX_PATH];
+	char mWorld_File_Path[MAX_PATH];
+	char mExport_Just_Name[MAX_PATH];
+	char Material_PathAndFile[MAX_PATH];
 
 	std::vector<Ogre::Vector2> MeshTextureCoords;
 };
