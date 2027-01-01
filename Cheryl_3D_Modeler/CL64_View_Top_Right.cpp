@@ -484,11 +484,12 @@ void CL64_View_Top_Right::Draw_Screen_TR(HWND hwnd)
 
 
 		// Draw camera if tracking
-		/*if (App->CL_Doc->flag_Track_Camera == true)
+		bool Tracking = true;
+		if (Tracking == true)
 		{
 			SelectObject(m_MemoryhDC_TR, Pen_Camera);
-			App->CL_Render->Render_Camera(m_MemoryhDC_TR);
-		}*/
+			Render_Map.Render_Camera(m_MemoryhDC_TR);
+		}
 
 	}
 

@@ -720,7 +720,7 @@ void CL64_Views_Com::Resize_Windows(HWND hDlg, int newWidth, int newDepth)
 }
 
 // ************************************************************************
-// *			Resize_OgreWin:- Terry Mo and Hazel 2025				  *
+// *			Resize_OgreWin:- Terry Mo and Hazel 2026				  *
 // ************************************************************************
 void CL64_Views_Com::ResizeOgreWindow()
 {

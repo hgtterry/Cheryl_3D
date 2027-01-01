@@ -476,12 +476,13 @@ void CL64_View_Bottom_Left::Draw_Screen_BL(HWND hwnd)
 		//App->CL_X_Brush->BrushList_EnumLeafBrushes(BList, &m_brushDrawData_BL, BrushDrawSelFacesOrtho);
 
 
-		//// Draw camera if tracking
-		//if (App->CL_Doc->flag_Track_Camera == true)
-		//{
-		//	SelectObject(m_MemoryhDC_BL, Pen_Camera);
-		//	App->CL_Render->Render_Camera(m_MemoryhDC_BL);
-		//}
+		// Draw camera if tracking
+		bool Tracking = true;
+		if (Tracking == true)
+		{
+			SelectObject(m_MemoryhDC_BL, Pen_Camera);
+			Render_Map.Render_Camera(m_MemoryhDC_BL);
+		}
 
 	}
 

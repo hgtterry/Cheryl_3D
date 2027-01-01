@@ -22,6 +22,8 @@
 #define IDD_OGRE_CANVAS                 136
 #define IDD_MESSAGE                     137
 #define IDD_TOP_TOOLBAR                 138
+#define IDD_DIALOG1                     139
+#define IDD_DLG_YESNO                   139
 #define IDC_LIST1                       1000
 #define IDC_LIST_ABOUT_VERSIONS         1000
 #define IDC_ST_TL_TITLE                 1001
@@ -45,7 +47,7 @@
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NO_MFC                     1
-#define _APS_NEXT_RESOURCE_VALUE        139
+#define _APS_NEXT_RESOURCE_VALUE        140
 #define _APS_NEXT_COMMAND_VALUE         32777
 #define _APS_NEXT_CONTROL_VALUE         1009
 #define _APS_NEXT_SYMED_VALUE           110

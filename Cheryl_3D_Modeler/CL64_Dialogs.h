@@ -30,9 +30,16 @@ public:
 	~CL64_Dialogs(void);
 
 	void Message(char* pString, char* pString2);
+	void YesNo(const char* Text, const char* Text2);
+
+	bool flag_Dlg_Canceled;
+
+	char MessageString[MAX_PATH];
+	char MessageString2[MAX_PATH];
 
 private:
 	static LRESULT CALLBACK Proc_Message(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
+	static LRESULT CALLBACK Proc_YesNo(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
 	char Message_Text_Header[MAX_PATH];
 	char Message_Text_Message[MAX_PATH];

@@ -118,10 +118,9 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 	//App->CL_Ogre->Listener_OGL->flag_Render_Groups = true;
 	//App->CL_Ogre->Listener_OGL->flag_ShowTextured = true;
 
-	App->CL_Top_ToolBar->Set_Loaded_Filename();
+	
 
 	App->CL_Mesh->Mesh_Group_To_Ogre3D(true);
-	App->CL_Ogre->RenderFrame(7);
 
 	App->CL_Views_Com->Reset_Views_All(1);
 
@@ -131,6 +130,10 @@ bool CL64_Importers::Assimp_Loader(bool UseDialog, const LPCWSTR Filetype, const
 		App->CL_View_Top_Right->Zoom_To_Model();
 		App->CL_View_Bottom_Left->Zoom_To_Model();
 	}
+
+	App->CL_Ogre->RenderFrame(7);
+
+	App->CL_Top_ToolBar->Set_Loaded_Filename();
 
 	App->Say(App->CL_File->Loaded_FileName);
 	return true;

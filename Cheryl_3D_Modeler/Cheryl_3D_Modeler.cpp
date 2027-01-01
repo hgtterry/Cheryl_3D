@@ -221,9 +221,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             case IDM_ABOUT:
                 DialogBox(App->hInst, MAKEINTRESOURCE(IDD_ABOUTBOX), hWnd, About);
                 break;
+
             case IDM_EXIT:    
             {
-                App->Say_Win("Exit");
+                App->CL_Dialogs->YesNo("Close Cheryl Modeller", "Are you sure");
+
+                if (App->CL_Dialogs->flag_Dlg_Canceled == true)
+                {
+                    return 1;
+                }
 
                 if (App->CL_Ogre->Main_Listener->flag_StopOgre == false)
                 {
@@ -242,7 +248,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     case WM_CLOSE:
     {
-        App->Say_Win("Exit");
+        App->CL_Dialogs->YesNo("Close Cheryl Modeller", "Are you sure");
+
+        if (App->CL_Dialogs->flag_Dlg_Canceled == true)
+        {
+            return 1;
+        }
 
         if (App->CL_Ogre->Main_Listener->flag_StopOgre == false)
         {
